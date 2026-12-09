@@ -307,6 +307,11 @@ jobs:
       # 2026.10.x is older than min_version, so min_version itself is installed.
       MIN_VERSION_AGE: 2026-10-10
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
