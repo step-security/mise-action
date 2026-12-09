@@ -1,3 +1,7 @@
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch ReDoS-style DoS via globparts amplification. Pulled in only by @actions/glob@0.7.0 (latest), which pins minimatch ^10.2.5, so the fixed 11.x cannot be installed without an override. The action only passes its own fixed mise config-file patterns to hashFiles, never untrusted glob input."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch is pinned to ^10 by @actions/glob (latest); fix needs 11.x. minimatch.escape() is not used."

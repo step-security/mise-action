@@ -27,4 +27,4 @@ jobs:
         uses: actions/dependency-review-action@789feb0d345fabae66e2f42aa6c3e49ff814c35a # v4
         with:
           # minimatch 10.2.6 is pinned by @actions/glob@0.7.0 (latest); see osv-scanner.toml
-          allow-ghsas: GHSA-g3hv-75wg-m249
+          allow-ghsas: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
