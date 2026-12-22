@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "jdx/mise-action",
-    "synced_tag": "v5.6.0",
-    "synced_commit": "138657d3802327733c2c415677eb495ff96a46ca",
+    "synced_tag": "v5.6.2",
+    "synced_commit": "409a78585f16b1cb5a75497118d8054c35839b01",
     "archived": false
   },
   "build": {
