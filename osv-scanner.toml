@@ -5,3 +5,7 @@ reason = "minimatch ReDoS-style DoS via globparts amplification. Pulled in only 
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 reason = "minimatch is pinned to ^10 by @actions/glob (latest); fix needs 11.x. minimatch.escape() is not used."
+
+[[IgnoredVulns]]
+id = "GHSA-2gwh-2hvc-7qgh"
+reason = "No fixed @actions/glob release exists (0.7.0 is latest and affected). globEscape is applied to runner paths such as cwd and home, not to untrusted input."
