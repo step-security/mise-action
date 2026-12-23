@@ -7,7 +7,7 @@ branding:
 inputs:
   version:
     required: false
-    description: The version of mise to use. If not specified, uses the newest release satisfying minimum_release_age.
+    description: The version of mise to use. If not specified, uses the newest release satisfying minimum_release_age, which must be 2025.11.11 or later.
   auto_update:
     required: false
     default: "false"
@@ -25,7 +25,9 @@ inputs:
       Accepts relative durations such as 24h, 7d, 6mo, or 1y, and absolute ISO dates or timestamps.
   sha256:
     required: false
-    description: The SHA256 checksum of the mise binary to verify the download.
+    description: |
+      The SHA256 checksum of the mise binary (the extracted mise executable, not the archive) to verify the download.
+      The binary is checked before it is installed. On Windows, mise-shim.exe is installed only when the release archive also verifies against the release's signed checksums; otherwise the action warns and mise uses file shims.
   mise_dir:
     required: false
     description: |
@@ -89,7 +91,7 @@ inputs:
   cache_tasks:
     required: false
     default: "false"
-    description: "[experimental] Also restore and save mise's task artifact cache (MISE_TASK_CACHE_DIR, else the task-artifacts directory under mise's cache directory) when `cache` is true. It is restored after mise is installed and saved in the post step, after your tasks have run. mise still decides whether a cached entry applies. Task outputs and logs are stored, so don't enable it for tasks that write secrets."
+    description: "[experimental] Also restore and save mise's task artifact cache (MISE_TASK_CACHE_DIR, else the task-artifacts directory under mise's cache directory) when `cache` is true. It is restored after mise is installed and saved in the post step, after your tasks have run. mise still decides whether a cached entry applies. Task outputs and logs are stored, so don't enable it for tasks that write secrets. The task cache is skipped, with a warning, when its directory is inside the mise data directory (or contains it) or its path contains a line break, leading or trailing whitespace, one of `* ? [ ]`, or (on Linux and macOS) a backslash. A directory that reaches the mise data directory through a symlink counts as inside it."
   cache_tasks_key:
     required: false
     default: ""
@@ -144,21 +146,37 @@ inputs:
     required: false
     description: |
       GitHub token for API authentication to avoid rate limits when installing GitHub-hosted tools.
-      Defaults to the automatic GitHub token. Used only during this action unless persist_github_token is set.
+      Defaults to the automatic GitHub token on github.com. On GitHub Enterprise Server and other hosts it
+      defaults to empty, because their token is not valid on github.com; pass a github.com token to avoid rate limits.
+      Used only during this action unless persist_github_token is set.
+    default: ${{ github.server_url == 'https://github.com' && github.token || '' }}
+  github_server_token:
+    required: false
+    description: |
+      Token for your own GitHub server, passed to mise as MISE_GITHUB_ENTERPRISE_TOKEN, which mise never sends
+      to github.com. Defaults to the automatic GitHub token outside github.com, and to empty on github.com.
+      An existing env.MISE_GITHUB_ENTERPRISE_TOKEN takes precedence. Set to "" to not give mise the automatic token.
+    default: ${{ github.server_url != 'https://github.com' && github.token || '' }}
+  github_job_token:
+    required: false
+    description: |
+      Internal, do not set. The automatic GitHub token, used only to recognize it in GITHUB_TOKEN and
+      GITHUB_API_TOKEN outside github.com so that it is not sent to github.com.
     default: ${{ github.token }}
   persist_github_token:
     required: false
     default: "false"
     description: |
       Persist MISE_GITHUB_TOKEN for subsequent steps. false (default) keeps github_token local to this action.
-      true exports the token used by this action (env.MISE_GITHUB_TOKEN takes precedence over github_token).
+      true exports the token used by this action (env.MISE_GITHUB_TOKEN takes precedence over github_token),
+      and the server token as MISE_GITHUB_ENTERPRISE_TOKEN.
       A token value exports that credential instead, while this action continues to use github_token or env.MISE_GITHUB_TOKEN.
   fetch_from_github:
     required: false
     default: "true"
     description: If true (default), fetch the mise binary from GitHub, falling back to mise.jdx.dev when the latest version is requested and the GitHub download fails. If false and using the latest version, fetch from mise.jdx.dev first and fall back to GitHub. A pinned version is only ever fetched from GitHub. Downloads are verified against the signed checksums either way.
   env:
-    description: Automatically load mise environment variables for subsequent steps.
+    description: Automatically load mise environment variables for subsequent steps. Values mise marks as redacted are masked (needs mise 2025.8.18 or later).
     required: false
     default: "true"
   export_path:

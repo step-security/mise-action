@@ -3,7 +3,7 @@ import os__default from 'os';
 import * as crypto$1 from 'crypto';
 import crypto__default from 'crypto';
 import * as fs from 'fs';
-import fs__default, { promises, existsSync, writeFileSync } from 'fs';
+import fs__default$1, { promises, existsSync, writeFileSync } from 'fs';
 import * as path$2 from 'path';
 import path__default, { resolve, isAbsolute, relative } from 'path';
 import * as http from 'http';
@@ -33,7 +33,8 @@ import zlib from 'node:zlib';
 import require$$5$2 from 'node:perf_hooks';
 import require$$8$1 from 'node:util/types';
 import require$$1$3 from 'node:worker_threads';
-import require$$10, { createHmac, createHash } from 'node:crypto';
+import * as require$$10 from 'node:crypto';
+import require$$10__default, { createHmac, createHash } from 'node:crypto';
 import require$$6$2 from 'node:http2';
 import require$$5$3 from 'node:url';
 import require$$5$4 from 'node:async_hooks';
@@ -51,17 +52,19 @@ import os$1, { EOL as EOL$1 } from 'node:os';
 import process$1 from 'node:process';
 import https$1 from 'node:https';
 import require$$1$6 from 'tty';
-import fs$1, { createReadStream } from 'node:fs';
+import * as fs$1 from 'node:fs';
+import fs__default, { createReadStream } from 'node:fs';
 import http2 from 'http2';
 import zlib$1 from 'zlib';
-import path$3 from 'node:path';
+import require$$1$7, { spawn } from 'node:child_process';
+import * as path$3 from 'node:path';
+import path__default$1 from 'node:path';
 import require$$2$3 from 'node:string_decoder';
 import * as require$$0$7 from 'dns';
 import require$$0__default$3 from 'dns';
 import require$$0$g from 'fs/promises';
 import require$$8$2 from 'node:fs/promises';
 import require$$3$1 from 'timers/promises';
-import require$$1$7 from 'node:child_process';
 
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -5808,7 +5811,7 @@ function requireUtil$9 () {
 	/** @type {import('crypto')} */
 	let crypto;
 	try {
-	  crypto = require$$10;
+	  crypto = require$$10__default;
 	  const possibleRelevantHashes = ['sha256', 'sha384', 'sha512'];
 	  supportedHashes = crypto.getHashes().filter((hash) => possibleRelevantHashes.includes(hash));
 	/* c8 ignore next 3 */
@@ -8344,7 +8347,7 @@ function requireBody$1 () {
 	let random;
 
 	try {
-	  const crypto = require$$10;
+	  const crypto = require$$10__default;
 	  random = (max) => crypto.randomInt(0, max);
 	} catch {
 	  random = (max) => Math.floor(Math.random(max));
@@ -25588,7 +25591,7 @@ function requireFrame () {
 	let bufIdx = BUFFER_SIZE;
 
 	try {
-	  crypto = require$$10;
+	  crypto = require$$10__default;
 	/* c8 ignore next 3 */
 	} catch {
 	  crypto = {
@@ -25702,7 +25705,7 @@ function requireConnection () {
 	/** @type {import('crypto')} */
 	let crypto;
 	try {
-	  crypto = require$$10;
+	  crypto = require$$10__default;
 	/* c8 ignore next 3 */
 	} catch {
 
@@ -29451,7 +29454,7 @@ var __awaiter$h = (undefined && undefined.__awaiter) || function (thisArg, _argu
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
-const { chmod, copyFile, lstat, mkdir, open, readdir, rename, rm: rm$1, rmdir, stat, symlink, unlink } = fs.promises;
+const { chmod, copyFile, lstat: lstat$1, mkdir, open, readdir, rename, rm: rm$1, rmdir, stat, symlink, unlink } = fs.promises;
 // export const {open} = 'fs'
 const IS_WINDOWS$c = process.platform === 'win32';
 fs.constants.O_RDONLY;
@@ -29471,7 +29474,7 @@ function exists(fsPath) {
 }
 function isDirectory(fsPath_1) {
     return __awaiter$h(this, arguments, void 0, function* (fsPath, useStat = false) {
-        const stats = useStat ? yield stat(fsPath) : yield lstat(fsPath);
+        const stats = useStat ? yield stat(fsPath) : yield lstat$1(fsPath);
         return stats.isDirectory();
     });
 }
@@ -75760,7 +75763,7 @@ async function streamToBuffer(stream, buffer, offset, end, encoding) {
  */
 async function readStreamToLocalFile(rs, file) {
     return new Promise((resolve, reject) => {
-        const ws = fs$1.createWriteStream(file);
+        const ws = fs__default.createWriteStream(file);
         rs.on("error", (err) => {
             reject(err);
         });
@@ -75776,8 +75779,8 @@ async function readStreamToLocalFile(rs, file) {
  *
  * Promisified version of fs.stat().
  */
-const fsStat = require$$0$d.promisify(fs$1.stat);
-const fsCreateReadStream = fs$1.createReadStream;
+const fsStat = require$$0$d.promisify(fs__default.stat);
+const fsCreateReadStream = fs__default.createReadStream;
 
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
@@ -96524,7 +96527,7 @@ function requireLib$c () {
 
 	// Publish a Node.js require() handler for .handlebars and .hbs files
 	function extension(module, filename) {
-	  var fs = fs__default;
+	  var fs = fs__default$1;
 	  var templateString = fs.readFileSync(filename, 'utf8');
 	  module.exports = handlebars.compile(templateString);
 	}
@@ -111453,7 +111456,7 @@ function requireForm_data () {
 	var http = http__default;
 	var https = https__default;
 	var parseUrl = require$$0$f.parse;
-	var fs = fs__default;
+	var fs = fs__default$1;
 	var Stream = stream__default.Stream;
 	var crypto = crypto__default;
 	var mime = requireMimeTypes();
@@ -114621,7 +114624,7 @@ function requireFollowRedirects () {
 var followRedirectsExports = requireFollowRedirects();
 var followRedirects = /*@__PURE__*/getDefaultExportFromCjs(followRedirectsExports);
 
-const VERSION$1 = "1.22.0";
+const VERSION$2 = "1.22.0";
 
 function parseProtocol(url) {
   const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
@@ -116992,7 +116995,7 @@ var httpAdapter = isHttpAdapterSupported &&
       // See https://github.com/axios/axios/issues/69
       // User-Agent is specified; handle case where no UA header is desired
       // Only set header if it hasn't been set in config
-      headers.set('User-Agent', 'axios/' + VERSION$1, false);
+      headers.set('User-Agent', 'axios/' + VERSION$2, false);
 
       const { onUploadProgress, onDownloadProgress } = config;
       const maxRate = config.maxRate;
@@ -117009,7 +117012,7 @@ var httpAdapter = isHttpAdapterSupported &&
             headers.set(formHeaders);
           },
           {
-            tag: `axios-${VERSION$1}-boundary`,
+            tag: `axios-${VERSION$2}-boundary`,
             boundary: (userBoundary && userBoundary[1]) || undefined,
           }
         );
@@ -119384,7 +119387,7 @@ const factory = (env) => {
       }
 
       // Set User-Agent header if not already set (fetch defaults to 'node' in Node.js)
-      headers.set('User-Agent', 'axios/' + VERSION$1, false);
+      headers.set('User-Agent', 'axios/' + VERSION$2, false);
 
       const safeFetchOptions =
         fetchOptions == null ? fetchOptions : Object.assign(Object.create(null), fetchOptions);
@@ -120030,7 +120033,7 @@ validators$1.transitional = function transitional(validator, version, message) {
   function formatMessage(opt, desc) {
     return (
       '[Axios v' +
-      VERSION$1 +
+      VERSION$2 +
       "] Transitional option '" +
       opt +
       "'" +
@@ -120751,7 +120754,7 @@ axios.Axios = Axios$1;
 axios.CanceledError = CanceledError$1;
 axios.CancelToken = CancelToken$1;
 axios.isCancel = isCancel$1;
-axios.VERSION = VERSION$1;
+axios.VERSION = VERSION$2;
 axios.toFormData = toFormData$1;
 
 // Expose AxiosError class
@@ -120792,7 +120795,7 @@ const {
   CanceledError,
   isCancel,
   CancelToken,
-  VERSION,
+  VERSION: VERSION$1,
   all,
   Cancel,
   isAxiosError,
@@ -120974,6 +120977,139 @@ function configFileGlobs(cwd) {
 }
 
 /**
+ * What the runner skips before it looks for `::` at the start of a line: it
+ * trims with .NET's `TrimStart`, which also drops vertical tab, form feed, the
+ * separators U+001C to U+001F, U+0085, the no-break space and the other
+ * Unicode spaces.
+ */
+const LEADING = '[\\s\\u0085\\u001c-\\u001f]*';
+const AFTER_BREAK = new RegExp(`([\\r\\n]${LEADING})::`, 'g');
+const AT_LINE_START = new RegExp(`(^|[\\r\\n])(${LEADING})::`, 'g');
+/**
+ * `@actions/core` writes each workflow command as a write of its own that
+ * starts with `::`, with newlines in its data escaped. So inside one string
+ * chunk, a line after the first that starts with `::` can only come from text
+ * we do not control, such as a cache key logged by `@actions/cache`.
+ *
+ * The runner also reads the older `##[command]` form, and finds that marker
+ * anywhere in a line. `@actions/core` never writes it, so it is broken up
+ * wherever it appears, the first line included.
+ */
+function neutralizeWorkflowCommands(chunk) {
+    const text = chunk.replaceAll('##[', '## [');
+    const nl = text.search(/[\r\n]/);
+    if (nl === -1)
+        return text;
+    return text.slice(0, nl) + text.slice(nl).replace(AFTER_BREAK, '$1: :');
+}
+/**
+ * Whole lines of a child process's output. None of it is ours, so a command
+ * at the start of any line is broken up, the first line included. With debug
+ * logging on, `@actions/cache` has tar list the archive, and an entry can be
+ * named `::error::...`.
+ */
+function neutralizeChildOutput(lines) {
+    return lines.replaceAll('##[', '## [').replace(AT_LINE_START, '$1$2: :');
+}
+/**
+ * A value from outside (a cache key the service returned) as one log line:
+ * JSON quoting escapes line breaks, and the `##[` marker is broken up.
+ */
+function quoteForLog(value) {
+    return JSON.stringify(value).replaceAll('##[', '## [');
+}
+/** A partial line of child output is written out once it grows past this. */
+const MAX_HELD_BYTES = 64 * 1024;
+/**
+ * How many bytes at the end of a forced flush to keep for the next read: up to
+ * two `#` or `:`, which `[` or `:` could turn into a marker, and an unfinished
+ * UTF-8 character, which would otherwise be written as a replacement
+ * character. The next read then starts with the whole of either.
+ */
+function heldTail(bytes) {
+    let n = 0;
+    while (n < 2 &&
+        n < bytes.length &&
+        (bytes[bytes.length - 1 - n] === 0x23 ||
+            bytes[bytes.length - 1 - n] === 0x3a)) {
+        n++;
+    }
+    if (n > 0)
+        return n;
+    // Back over continuation bytes to the lead byte of the last character.
+    let i = bytes.length - 1;
+    while (i >= 0 && bytes.length - i <= 4 && (bytes[i] & 0xc0) === 0x80)
+        i--;
+    if (i < 0)
+        return 0;
+    const lead = bytes[i];
+    const size = lead >= 0xf0 ? 4 : lead >= 0xe0 ? 3 : lead >= 0xc0 ? 2 : 1;
+    const have = bytes.length - i;
+    return have < size ? have : 0;
+}
+/**
+ * Run `fn` with stdout writes guarded. A string is one write from
+ * `@actions/core` or `@actions/exec` and goes through
+ * `neutralizeWorkflowCommands`. Bytes are a child process's output, which
+ * `@actions/exec` copies as it arrives: they are held until a line is
+ * complete, so a marker split across two reads is still seen whole, and go
+ * through `neutralizeChildOutput`.
+ */
+async function withGuardedStdout(fn, stream = process.stdout) {
+    const original = stream.write;
+    const write = (...args) => original.call(stream, ...args);
+    let held = [];
+    let heldBytes = 0;
+    const flush = () => {
+        if (heldBytes === 0)
+            return;
+        const text = Buffer$1.concat(held).toString('utf8');
+        held = [];
+        heldBytes = 0;
+        write(neutralizeChildOutput(text));
+    };
+    const guarded = function (chunk, ...args) {
+        if (typeof chunk === 'string') {
+            flush();
+            return write(neutralizeWorkflowCommands(chunk), ...args);
+        }
+        if (!(chunk instanceof Uint8Array))
+            return write(chunk, ...args);
+        const bytes = Buffer$1.from(chunk.buffer, chunk.byteOffset, chunk.byteLength);
+        const done = args.find(a => typeof a === 'function');
+        // Copied, since the caller may reuse the chunk before it is written.
+        held.push(Buffer$1.from(bytes));
+        heldBytes += bytes.length;
+        const end = bytes.lastIndexOf(0x0a);
+        if (end === -1 && heldBytes <= MAX_HELD_BYTES) {
+            if (done)
+                queueMicrotask(done);
+            return true;
+        }
+        const all = Buffer$1.concat(held);
+        // Everything up to the last line break; with none, the line is too long
+        // to keep holding and goes out, less a tail that could start a marker the
+        // next read completes.
+        const cut = end === -1
+            ? all.length - heldTail(all)
+            : all.length - (bytes.length - end - 1);
+        const rest = all.subarray(cut);
+        held = rest.length > 0 ? [rest] : [];
+        heldBytes = rest.length;
+        const text = neutralizeChildOutput(all.subarray(0, cut).toString('utf8'));
+        return done ? write(text, done) : write(text);
+    };
+    stream.write = guarded;
+    try {
+        return await fn();
+    }
+    finally {
+        flush();
+        stream.write = original;
+    }
+}
+
+/**
  * Retry cache restores and saves that GitHub throttles with HTTP 429.
  *
  * `@actions/cache` swallows the 429: it logs a warning and reports a miss
@@ -121099,6 +121235,12 @@ const BASE_DELAY_MS = 2000;
 const MAX_DELAY_MS = 30_000;
 /** A failure that another attempt cannot fix. */
 class NonRetryableError extends Error {
+    /** HTTP status of the failed download, when it had one. */
+    status;
+}
+/** Whether `err` is a download that failed with HTTP 404. */
+function isNotFoundError(err) {
+    return err instanceof NonRetryableError && err.status === 404;
 }
 /**
  * Whether another attempt could succeed. `undefined` means no HTTP response; a
@@ -121134,6 +121276,7 @@ function describeUrl(url) {
     }
 }
 const CURL_EXIT_REASONS = {
+    1: 'unsupported protocol',
     5: 'could not resolve proxy',
     6: 'could not resolve host',
     7: 'could not connect',
@@ -121146,6 +121289,7 @@ const CURL_EXIT_REASONS = {
     55: 'send failed',
     56: 'receive failed',
     60: 'TLS certificate not trusted',
+    63: 'larger than the size limit',
     92: 'HTTP/2 stream error'
 };
 const WGET_EXIT_REASONS = {
@@ -121212,7 +121356,25 @@ function downloadError(failure) {
     const msg = `Could not download ${describeUrl(failure.url)} (${where})${detail}`;
     return isRetryableStatus(failure.status) && !failure.localError
         ? new Error(msg)
-        : new NonRetryableError(msg);
+        : Object.assign(new NonRetryableError(msg), { status: failure.status });
+}
+function describeSize(bytes) {
+    const mib = bytes / (1024 * 1024);
+    return mib >= 1024 ? `${mib / 1024} GiB` : `${mib} MiB`;
+}
+/**
+ * The error for a download stopped by a limit. Running out of time is
+ * retried like any timeout; a body over the size limit or a redirect away
+ * from https will be the same on the next attempt.
+ */
+function refusalError(url, refusal, limits) {
+    const what = `Could not download ${describeUrl(url)}`;
+    if (refusal === 'time') {
+        return new Error(`${what}: it did not finish within ${limits.timeoutMs / 1000} seconds`);
+    }
+    return new NonRetryableError(refusal === 'size'
+        ? `${what}: the response is larger than the ${describeSize(limits.maxBytes)} limit`
+        : `${what}: a redirect left https`);
 }
 /** Run `attempt` until it succeeds, throws a `NonRetryableError`, or the retries are spent. */
 async function retryDownload(attempt, opts = {}) {
@@ -121244,21 +121406,276 @@ function parseCurlTrailer(stdout) {
     return { status: Number(code) || undefined, effectiveUrl };
 }
 
+/**
+ * Runs curl or wget for one download with limits enforced in node as well as
+ * by the tool: a wall-clock deadline and a cap on the size of the body, so a
+ * stalled or endless response can neither hang the job nor fill the disk.
+ */
+const MiB = 1024 * 1024;
+/** VERSION, releases.tsv, checksums, signatures and the packslip bundle (all under 50 KiB today). */
+const TEXT_LIMITS = {
+    maxBytes: 8 * MiB,
+    timeoutMs: 2 * 60_000
+};
+/** Release archives and the CDN binary (the Windows binary is about 290 MB today). */
+const FILE_LIMITS = {
+    maxBytes: 3 * 1024 * MiB,
+    timeoutMs: 20 * 60_000
+};
+/** stdout and stderr carry only curl's status line or wget's response headers. */
+const OUTPUT_CAP = MiB;
+/**
+ * curl arguments for one attempt. Only https is allowed, also after a
+ * redirect; a transfer that stays below 1 KiB/s for a minute counts as
+ * stalled. `-q` is not passed, so a runner's ~/.curlrc proxy or CA settings
+ * still apply.
+ */
+function curlArgs(url, outPath, writeOut, limits) {
+    return [
+        '-sSL',
+        '--proto',
+        '=https',
+        '--proto-redir',
+        '=https',
+        '--connect-timeout',
+        '30',
+        '--speed-limit',
+        '1024',
+        '--speed-time',
+        '60',
+        '--max-time',
+        String(Math.ceil(limits.timeoutMs / 1000)),
+        '--max-filesize',
+        String(limits.maxBytes),
+        '-w',
+        writeOut,
+        '--output',
+        outPath,
+        url
+    ];
+}
+/**
+ * wget arguments for one attempt. GNU wget reads ~/.netrc and would send its
+ * logins to whatever host a redirect names, so it gets `--no-netrc`; BusyBox
+ * wget has no netrc support and rejects unknown long options, so it only gets
+ * its read timeout.
+ */
+function wgetArgs(url, outPath, flavor) {
+    const extra = flavor === 'gnu'
+        ? ['--no-netrc', '--timeout=60', '--max-redirect=10']
+        : flavor === 'busybox'
+            ? ['-T', '60']
+            : [];
+    return ['-q', '--tries=1', '--server-response', ...extra, '-O', outPath, url];
+}
+/** The installed wget, from the output of `wget --version`. */
+function wgetFlavor(versionOutput) {
+    if (/BusyBox/.test(versionOutput))
+        return 'busybox';
+    if (/GNU Wget/i.test(versionOutput))
+        return 'gnu';
+    return 'unknown';
+}
+/**
+ * Whether following `locations` (the `Location:` headers of a redirect chain,
+ * possibly relative) from `url` reached anything but https. wget follows such
+ * a redirect, so the response is rejected afterwards.
+ */
+function leftHttps(url, locations) {
+    try {
+        let current = new URL(url);
+        if (current.protocol !== 'https:')
+            return true;
+        for (const location of locations) {
+            current = new URL(location, current);
+            if (current.protocol !== 'https:')
+                return true;
+        }
+        return false;
+    }
+    catch {
+        return true;
+    }
+}
+/**
+ * The `Location:` headers of the redirects wget followed, from its
+ * `--server-response` output. Every 3xx but 304 counts: GNU wget also follows
+ * a 300 that names a `Location:`, and counting a status wget does not follow
+ * can only refuse a download, never accept one. A `Location:` on any other
+ * response (a 200, say) is not followed and is ignored.
+ */
+function redirectLocations(serverResponse) {
+    const followed = (code) => code >= 300 && code < 400 && code !== 304;
+    const locations = [];
+    let following = false;
+    for (const line of serverResponse.split(/\r?\n/)) {
+        const status = /^\s*HTTP\/\S+\s+(\d{3})/.exec(line);
+        if (status) {
+            following = followed(Number(status[1]));
+            continue;
+        }
+        const location = /^\s*Location:\s*(\S+)/i.exec(line);
+        if (location && following)
+            locations.push(location[1]);
+    }
+    return locations;
+}
+/**
+ * The file names to look up for a downloader. On Windows the lookup names the
+ * native executable outright: a PATH search for the bare name returns one
+ * match per directory in PATHEXT order, so a `curl.cmd` beside `curl.exe`
+ * could hide the executable when PATHEXT lists `.CMD` first.
+ */
+function nativeToolNames(name, platform) {
+    return platform === 'win32' ? [`${name}.exe`, `${name}.com`] : [name];
+}
+/**
+ * The first candidate that `spawn` can start without a shell. On Windows that
+ * is a `.exe` or `.com` file: `.cmd`, `.bat` and `.ps1` wrappers need a shell,
+ * and running them through one reopens argument escaping.
+ */
+function pickNativeTool(candidates, platform) {
+    if (platform !== 'win32')
+        return candidates[0];
+    return candidates.find(c => /\.(exe|com)$/i.test(c));
+}
+async function statSize(p) {
+    try {
+        return (await fs__default.promises.stat(p)).size;
+    }
+    catch {
+        return undefined;
+    }
+}
+/**
+ * Run `command` with `args`, which write the body to `outPath`, and stop it
+ * when it exceeds `limits`. On a limit the partial file is removed. The tools'
+ * own limits do most of the work; these catch what they can't, such as wget
+ * receiving a slow trickle or curl not knowing the size in advance.
+ */
+async function runDownloadTool(command, args, outPath, limits, deps = {}) {
+    const spawn$1 = deps.spawn ?? spawn;
+    const fileSize = deps.fileSize ?? statSize;
+    const removeFile = deps.removeFile ?? ((p) => fs__default.promises.rm(p, { force: true }));
+    const pollMs = deps.pollMs ?? 100;
+    const child = spawn$1(command, args, {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: true
+    });
+    let limit;
+    const stop = (why) => {
+        if (limit)
+            return;
+        limit = why;
+        child.kill('SIGKILL');
+    };
+    const collect = (stream) => {
+        const chunks = [];
+        let size = 0;
+        stream?.on('data', (chunk) => {
+            size += chunk.length;
+            if (size > OUTPUT_CAP)
+                return stop('size');
+            chunks.push(chunk);
+        });
+        return () => Buffer.concat(chunks).toString('utf8');
+    };
+    const stdout = collect(child.stdout);
+    const stderr = collect(child.stderr);
+    const timer = setTimeout(() => stop('time'), limits.timeoutMs);
+    let polling = false;
+    const poll = setInterval(() => {
+        if (!outPath || polling || limit)
+            return;
+        polling = true;
+        void fileSize(outPath).then(size => {
+            polling = false;
+            if (size !== undefined && size > limits.maxBytes)
+                stop('size');
+        });
+    }, pollMs);
+    let exitCode;
+    try {
+        exitCode = await new Promise((resolve, reject) => {
+            child.once('error', reject);
+            child.once('close', code => resolve(code ?? -1));
+        });
+    }
+    finally {
+        clearTimeout(timer);
+        clearInterval(poll);
+    }
+    // The tool may have written the last chunk between two polls.
+    if (!limit && outPath) {
+        const size = await fileSize(outPath);
+        if (size !== undefined && size > limits.maxBytes)
+            limit = 'size';
+    }
+    if (limit && outPath)
+        await removeFile(outPath);
+    return { exitCode, stdout: stdout(), stderr: stderr(), limit };
+}
+
+const MAX_SHASUMS_BYTES$1 = 1024 * 1024;
+const MAX_MINISIG_BYTES$1 = 16 * 1024;
+/**
+ * A regular file's text, or undefined when there is none within `limit`
+ * bytes. Files in the mise bin directory may come from the cache, so a link,
+ * FIFO, directory or huge file there is never opened.
+ */
+function readRegularFile(p, limit) {
+    try {
+        const st = fs__default.lstatSync(p, { throwIfNoEntry: false });
+        if (!st?.isFile() || st.size > limit)
+            return undefined;
+        return fs__default.readFileSync(p, 'utf8');
+    }
+    catch {
+        return undefined;
+    }
+}
+/**
+ * Write `data` to a new file beside `dest` and rename it over `dest`, so a
+ * link the cache left at `dest` is replaced rather than written through.
+ */
+function writeFileReplacing(dest, data) {
+    const tmp = path__default$1.join(path__default$1.dirname(dest), `.${path__default$1.basename(dest)}.${require$$10__default.randomBytes(6).toString('hex')}.tmp`);
+    try {
+        fs__default.writeFileSync(tmp, data, { flag: 'wx' });
+        fs__default.renameSync(tmp, dest);
+    }
+    catch (err) {
+        fs__default.rmSync(tmp, { force: true });
+        throw err;
+    }
+}
 function shasumsPaths(dir, version) {
-    const file = path$3.join(dir, `SHASUMS256-${version}.txt`);
+    const file = path__default$1.join(dir, `SHASUMS256-${version}.txt`);
     return [file, `${file}.minisig`];
+}
+/** Whether a checksum list has an entry for one of `version`'s assets. */
+function listsVersion(shasums, version) {
+    const prefix = `mise-v${version}-`;
+    return shasums.split(/\r?\n/).some(line => {
+        const match = line.match(/^[a-fA-F0-9]{64}\s+\*?(.+)$/);
+        return match !== null && path__default$1.posix.basename(match[1]).startsWith(prefix);
+    });
 }
 /**
  * The signed checksums saved beside the mise binary by an earlier run, or
  * undefined when there are none or the signature no longer verifies. The
- * cache is untrusted, so the signature is checked again on every read.
+ * cache is untrusted, so the signature is checked again on every read, and a
+ * correctly signed list for another release is not accepted for this one.
  */
 function readCachedShasums(dir, version, verify) {
     const [shasumsPath, minisigPath] = shasumsPaths(dir, version);
     try {
-        const shasums = fs$1.readFileSync(shasumsPath, 'utf8');
-        verify(shasums, fs$1.readFileSync(minisigPath, 'utf8'));
-        return shasums;
+        const shasums = readRegularFile(shasumsPath, MAX_SHASUMS_BYTES$1);
+        const minisig = readRegularFile(minisigPath, MAX_MINISIG_BYTES$1);
+        if (shasums === undefined || minisig === undefined)
+            return undefined;
+        verify(shasums, minisig);
+        return listsVersion(shasums, version) ? shasums : undefined;
     }
     catch {
         return undefined;
@@ -121268,18 +121685,34 @@ function readCachedShasums(dir, version, verify) {
 function writeCachedShasums(dir, version, shasums, minisig) {
     const [shasumsPath, minisigPath] = shasumsPaths(dir, version);
     try {
-        fs$1.mkdirSync(dir, { recursive: true });
-        fs$1.writeFileSync(shasumsPath, shasums);
-        fs$1.writeFileSync(minisigPath, minisig);
+        fs__default.mkdirSync(dir, { recursive: true });
+        // Replace rather than write through whatever the cache left at these names.
+        writeFileReplacing(shasumsPath, shasums);
+        writeFileReplacing(minisigPath, minisig);
     }
     catch {
         // Best effort: without the files the next run downloads them again.
     }
 }
 
+/**
+ * Read the token inputs and remove them from the environment, so that child
+ * processes (plugins, hooks, tasks, `mise env` templates) never inherit them
+ * from these inputs.
+ */
+function takeActionTokens() {
+    const tokens = {
+        jobToken: getInput('github_job_token'),
+        githubToken: getInput('github_token'),
+        serverToken: getInput('github_server_token')
+    };
+    delete process.env.INPUT_GITHUB_JOB_TOKEN;
+    delete process.env.INPUT_GITHUB_TOKEN;
+    delete process.env.INPUT_GITHUB_SERVER_TOKEN;
+    return tokens;
+}
 /** Authenticate this action; persist a token only when explicitly requested. */
-function setupGitHubToken() {
-    const githubToken = getInput('github_token');
+function setupGitHubToken({ jobToken, githubToken, serverToken: serverTokenInput } = takeActionTokens()) {
     const actionToken = process.env.MISE_GITHUB_TOKEN || githubToken;
     const persist = getInput('persist_github_token');
     const persistedToken = /^true$/i.test(persist)
@@ -121294,6 +121727,31 @@ function setupGitHubToken() {
     }
     else {
         warning('No MISE_GITHUB_TOKEN provided. You may hit GitHub API rate limits when installing tools from GitHub.');
+    }
+    // mise falls back to these for github.com. Outside it, drop a copy of the
+    // server's token so this action's mise does not send it there.
+    if (process.env.GITHUB_SERVER_URL !== 'https://github.com' && !actionToken) {
+        const serverTokens = [
+            // github_server_token may be overridden, so the job's token is separate.
+            jobToken,
+            serverTokenInput,
+            process.env.MISE_GITHUB_ENTERPRISE_TOKEN
+        ].filter(Boolean);
+        for (const name of ['GITHUB_API_TOKEN', 'GITHUB_TOKEN']) {
+            if (serverTokens.includes(process.env[name]))
+                delete process.env[name];
+        }
+    }
+    // Outside github.com the workflow token only works on its own server, so it
+    // goes in the variable mise never sends to github.com.
+    const serverToken = process.env.MISE_GITHUB_ENTERPRISE_TOKEN || serverTokenInput;
+    if (serverToken) {
+        setSecret(serverToken);
+        process.env.MISE_GITHUB_ENTERPRISE_TOKEN = serverToken;
+        if (/^true$/i.test(persist)) {
+            info('Persisting MISE_GITHUB_ENTERPRISE_TOKEN for subsequent steps');
+            exportVariable('MISE_GITHUB_ENTERPRISE_TOKEN', serverToken);
+        }
     }
     if (persistedToken) {
         setSecret(persistedToken);
@@ -146589,7 +147047,7 @@ function requireLib$6 () {
 	hasRequiredLib$6 = 1;
 	const { Minipass } = requireCommonjs$6();
 	const EE = require$$0__default$1.EventEmitter;
-	const fs = fs__default;
+	const fs = fs__default$1;
 
 	const writev = fs.writev;
 
@@ -147700,7 +148158,7 @@ function requireIndex_min$1 () {
 	hasRequiredIndex_min$1 = 1;
 	(function (exports) {
 var C=(r,t)=>()=>{try{return t||r((t={exports:{}}).exports,t),t.exports}catch(e){throw t=0,e}};var ms=C(tt=>{"use strict";Object.defineProperty(tt,"__esModule",{value:!0});tt.range=tt.balanced=void 0;var Ei=(r,t,e)=>{let s=r instanceof RegExp?ps(r,e):r,i=t instanceof RegExp?ps(t,e):t,n=s!==null&&i!=null&&(0,tt.range)(s,i,e);return n&&{start:n[0],end:n[1],pre:e.slice(0,n[0]),body:e.slice(n[0]+s.length,n[1]),post:e.slice(n[1]+i.length)}};tt.balanced=Ei;var ps=(r,t)=>{let e=t.match(r);return e?e[0]:null},Oi=(r,t,e)=>{let s,i,n,o,h,a=e.indexOf(r),l=e.indexOf(t,a+1),c=a;if(a>=0&&l>0){if(r===t)return [a,l];for(s=[],n=e.length;c>=0&&!h;){if(c===a)s.push(c),a=e.indexOf(r,c+1);else if(s.length===1){let u=s.pop();u!==void 0&&(h=[u,l]);}else i=s.pop(),i!==void 0&&i<n&&(n=i,o=l),l=e.indexOf(t,c+1);c=a<l&&a>=0?a:l;}s.length&&o!==void 0&&(h=[n,o]);}return h};tt.range=Oi;});var vs=C(T=>{"use strict";Object.defineProperty(T,"__esModule",{value:!0});T.EXPANSION_MAX_REWRITES=T.EXPANSION_MAX_DEPTH=T.EXPANSION_MAX_LENGTH=T.EXPANSION_MAX=void 0;T.expand=Wi;var gs=ms(),ws="\0SLASH"+Math.random()+"\0",bs="\0OPEN"+Math.random()+"\0",xe="\0CLOSE"+Math.random()+"\0",ys="\0COMMA"+Math.random()+"\0",Ss="\0PERIOD"+Math.random()+"\0",xi=new RegExp(ws,"g"),Ci=new RegExp(bs,"g"),Mi=new RegExp(xe,"g"),ki=new RegExp(ys,"g"),Ai=new RegExp(Ss,"g"),Ri=/\\\\/g,Pi=/\\{/g,Ti=/\\}/g,Fi=/\\,/g,ji=/\\\./g;T.EXPANSION_MAX=1e5;T.EXPANSION_MAX_LENGTH=4e6;T.EXPANSION_MAX_DEPTH=1e3;T.EXPANSION_MAX_REWRITES=1e3;function _e(r){return isNaN(r)?r.charCodeAt(0):parseInt(r,10)}function Ni(r){return r.replace(Ri,ws).replace(Pi,bs).replace(Ti,xe).replace(Fi,ys).replace(ji,Ss)}function Di(r){return r.replace(xi,"\\").replace(Ci,"{").replace(Mi,"}").replace(ki,",").replace(Ai,".")}function Ee(r,t){for(let e=0;e<t.length;e++)r.push(t[e]);}function Li(r){let t=[],e="";for(;;){let s=(0,gs.balanced)("{","}",r);if(!s){let a=r.split(",");return a[0]=e+a[0],Ee(t,a),t}let{pre:i,body:n,post:o}=s,h=i.split(",");if(h[0]=e+h[0],h[h.length-1]+="{"+n+"}",!o.length)return Ee(t,h),t;e=h.pop(),Ee(t,h),r=o;}}function Wi(r,t={}){if(!r)return [];let{max:e=T.EXPANSION_MAX,maxLength:s=T.EXPANSION_MAX_LENGTH,maxDepth:i=T.EXPANSION_MAX_DEPTH,maxRewrites:n=T.EXPANSION_MAX_REWRITES}=t;return r.slice(0,2)==="{}"&&(r="\\{\\}"+r.slice(2)),Oe(Ni(r),e,s,i,0,n,!0).map(Di)}function zi(r){return "{"+r+"}"}function Bi(r){return /^-?0\d/.test(r)}function Gi(r,t){return r<=t}function Ii(r,t){return r>=t}function ct(r,t,e,s,i,n){let o=[],h=0;for(let a=0;a<r.length;a++)for(let l=0;l<e.length;l++){if(o.length>=s)return o;let c=r[a]+t+e[l];if(!(n&&!c)){if(h+c.length>i)return o;o.push(c),h+=c.length;}}return o}function $i(r,t,e,s){let i=r.split(/\.\./),n=[];if(i[0]===void 0||i[1]===void 0)return n;let o=_e(i[0]),h=_e(i[1]),a=Math.max(i[0].length,i[1].length),l=i.length===3&&i[2]!==void 0?Math.max(Math.abs(_e(i[2])),1):1,c=Gi;h<o&&(l*=-1,c=Ii);let f=i.some(Bi),p=0;for(let g=o;c(g,h)&&n.length<e;g+=l){let d;if(t)d=String.fromCharCode(g),d==="\\"&&(d="");else if(d=String(g),f){let b=a-d.length;if(b>0){let m=new Array(b+1).join("0");g<0?d="-"+m+d.slice(1):d=m+d;}}if(p+d.length>s)break;n.push(d),p+=d.length;}return n}function Oe(r,t,e,s,i,n,o){if(i>s)return [r];let h=[""],a=0,l=!1,c=!0;for(;;){let u=(0,gs.balanced)("{","}",r);if(!u)return ct(h,r,[""],t,e,l);let f=u.pre;if(/\$$/.test(f)){if(h=ct(h,f+"{"+u.body+"}",[""],t,e,l&&!u.post.length),c=!1,!u.post.length)break;r=u.post;continue}let p=/^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(u.body),g=/^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(u.body),d=p||g,b=u.body.indexOf(",")>=0;if(!d&&!b){if(a<n&&u.post.match(/,(?!,).*\}/)){a++,r=u.pre+"{"+u.body+xe+u.post,o=!0;continue}return ct(h,f+"{"+u.body+"}"+u.post,[""],t,e,l)}c&&(l=o&&!d,c=!1);let m;if(d)m=$i(u.body,g,t,e);else {let y=Li(u.body);if(y.length===1&&y[0]!==void 0&&(y=Oe(y[0],t,e,s,i+1,n,!1).map(zi),y.length===1)){if(h=ct(h,f+y[0],[""],t,e,l&&!u.post.length),!u.post.length)break;r=u.post;continue}let _=l&&!u.post.length&&!f;for(let S=0;_&&S<h.length;S++)h[S]&&(_=!1);m=[];let v=0;t:for(let S=0;S<y.length;S++){let K=Oe(y[S],t,e,s,i+1,n,!1);for(let B=0;B<K.length;B++){let U=K[B];if(!(_&&!U)){if(m.length>=t||v+U.length>e)break t;m.push(U),v+=U.length;}}}}if(h=ct(h,f,m,t,e,l&&!u.post.length),!u.post.length)break;r=u.post;}return h}});var Es=C(jt=>{"use strict";Object.defineProperty(jt,"__esModule",{value:!0});jt.numericRange=void 0;var Me=(r,t)=>r===t?{t:"lit",ch:String(r)}:{t:"class",re:new RegExp(`^[${r}-${t}]$`)},Ce=(r,t)=>t.map(e=>[Me(r,r),...e]),ut=(r,t)=>{if(!r)return [[]];let e=+r[0],s=+t[0],i=r.slice(1),n=t.slice(1);if(e===s)return Ce(e,ut(i,n));let o="0".repeat(i.length),h="9".repeat(i.length),a=[];i!==o&&a.push(...Ce(e++,ut(i,h)));let l=n===h?[]:Ce(s--,ut(o,n));return e<=s&&a.push([Me(e,s),...Array.from(i,()=>Me(0,9))]),a.push(...l),a},_s=(r,t,e)=>{if(e)return ut(String(r).padStart(e,"0"),String(t).padStart(e,"0"));let s=[];for(let i=String(r).length;i<=String(t).length;i++){let n=Math.max(r,i===1?0:10**(i-1)),o=Math.min(t,10**i-1);s.push(...ut(String(n),String(o)));}return s},Ui=(r,t)=>{let e=Number(r),s=Number(t);if(!Number.isSafeInteger(e)||!Number.isSafeInteger(s))return;e>s&&([e,s]=[s,e]);let n=/^-?0\d/.test(r)||/^-?0\d/.test(t)?Math.max(r.length,t.length):0,o=[];if(e<0){let h=_s(Math.max(-s,1),-e,n&&n-1);o.push(...h.map(a=>[{t:"lit",ch:"-"},...a]));}return s>=0&&o.push(..._s(Math.max(e,0),s,n)),o};jt.numericRange=Ui;});var Os=C(Nt=>{"use strict";Object.defineProperty(Nt,"__esModule",{value:!0});Nt.parseClass=void 0;var qi={"[:alnum:]":["\\p{L}\\p{Nl}\\p{Nd}"],"[:alpha:]":["\\p{L}\\p{Nl}"],"[:ascii:]":["\\x00-\\x7f"],"[:blank:]":["\\p{Zs}\\t"],"[:cntrl:]":["\\p{Cc}"],"[:digit:]":["\\p{Nd}"],"[:graph:]":["\\p{Z}\\p{C}",!0],"[:lower:]":["\\p{Ll}"],"[:print:]":["\\p{C}",!0],"[:punct:]":["\\p{P}\\p{S}"],"[:space:]":["\\p{Z}\\t\\r\\n\\v\\f"],"[:upper:]":["\\p{Lu}"],"[:word:]":["\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}"],"[:xdigit:]":["A-Fa-f0-9"]},ft=r=>r.replace(/[[\]\\-]/g,"\\$&"),ke=/$./,Hi=(r,t,e=!1,s)=>{let i=m=>{let y=s?m.normalize(s):m;return [...y].length===1?y:m},n=t;if(r.charAt(n)!=="[")throw new Error("not in a brace expression");let o=[],h=[],a=n+1,l=!1,c=!1,u=!1,f=n,p="";t:for(;a<r.length;){let m=String.fromCodePoint(r.codePointAt(a));if((m==="!"||m==="^")&&a===n+1){u=!0,a++;continue}if(m==="]"&&l&&!c){f=a+1;break}if(l=!0,m==="\\"&&!c){c=!0,a++;continue}if(m==="["&&!c){for(let[_,[v,S]]of Object.entries(qi))if(r.startsWith(_,a)){if(p)return [ke,r.length-n];a+=_.length,S?h.push(v):o.push(v);continue t}}c=!1;let y=i(m);if(p){y.codePointAt(0)>p.codePointAt(0)?o.push(ft(p)+"-"+ft(y)):y===p&&o.push(ft(y)),p="",a+=m.length;continue}if(r.startsWith("-]",a+m.length)){o.push(ft(y+"-")),a+=m.length+1;continue}if(r.startsWith("-",a+m.length)){p=y,a+=m.length+1;continue}o.push(ft(y)),a+=m.length;}if(f<a)return [ke,0];if(!o.length&&!h.length)return [ke,r.length-n];let g="["+(u?"^":"")+o.join("")+"]",d="["+(u?"":"^")+h.join("")+"]",b="^"+(o.length&&h.length?"("+g+"|"+d+")":o.length?g:d);return [new RegExp(b,e?"iu":"u"),f-n]};Nt.parseClass=Hi;});var Ns=C(Wt=>{"use strict";Object.defineProperty(Wt,"__esModule",{value:!0});Wt.Matcher=void 0;var Xi=Es(),Ki=Os(),Ae={t:"match",id:0},Vi="!?+*@",et=r=>({t:"lit",ch:r}),Yi=r=>r.replace(/[\\^$.*+?()[\]{}|/]/g,"\\$&"),ks=r=>new RegExp(`^${Yi(r)}$`,"iu"),Dt=new Map,As=r=>{let t=Dt.get(r);return t||(t=ks(r),Dt.size>=1e3&&Dt.clear(),Dt.set(r,t)),t},Fe=(r,t)=>{if(t===r.ch)return !0;if(!r.re)return !1;let e=t.charCodeAt(0);if(e>=128)return r.re.test(t);let s=r.ascii??=new Uint8Array(128);return s[e]||=r.re.test(t)?1:2,s[e]===1},Ji=(r,t,e,s,i)=>{let n=[];for(let o=0;o<r.length;){let h=String.fromCodePoint(r.codePointAt(o));if(i){let a=h==="\\"&&r.startsWith(i,o+1)?1:0;if(a||h===i){let l=o+a+i.length,c=r.indexOf(i,l),u=/^(-?\d+)\.\.(-?\d+)$/.exec(r.slice(l,c)),f=c!==-1&&u&&(0,Xi.numericRange)(u[1],u[2]);if(f){n.push({t:"ext",type:"@",alts:f}),o=c+i.length;continue}}}if(h==="\\"){let a=r.codePointAt(o+1),l=a===void 0?h:String.fromCodePoint(a);n.push(et(l)),o+=1+l.length;continue}if(h==="["){let[a,l]=(0,Ki.parseClass)(r,o,t,s);if(l){n.push({t:"class",re:a}),o+=l;continue}}if(!e&&Vi.includes(h)&&r[o+1]==="("){n.push({t:"open",type:h}),o+=2;continue}n.push(!e&&h==="|"?{t:"bar"}:!e&&h===")"?{t:"close"}:h==="*"?{t:"star"}:h==="?"?{t:"any"}:et(h)),o+=h.length;}return n},Zi=r=>{let t=new Map,e=[];return r.forEach((s,i)=>{s.t==="open"?e.push(i):s.t==="close"&&e.length&&t.set(e.pop(),i);}),t},Rs=(r,t,e,s,i)=>{let n=[],o=[n];for(let h=e;h<s;h++){let a=r[h],l=t.get(h);if(a.t==="open"&&l!==void 0){let c=Rs(r,t,h+1,l,!1);n.push({t:"ext",type:a.type,alts:c}),h=l;}else a.t==="bar"&&!i?o.push(n=[]):a.t==="open"?n.push(et(a.type),et("(")):a.t==="bar"?n.push(et("|")):a.t==="close"?n.push(et(")")):n.push(a);}return o},Ps=(r,t)=>{let e=[],s="",i=()=>{for(let n of s.normalize(t))e.push(et(n));s="";};for(let n of r){if(n.t==="lit"){s+=n.ch;continue}i(),e.push(n.t==="ext"?{...n,alts:n.alts.map(o=>Ps(o,t))}:n);}return i(),e},Qi=(r,t)=>{let e=1,s=h=>({t:"split",id:e++,out:h}),i=(h,a)=>h.reduceRight((l,c)=>n(c,l),a),n=(h,a)=>{switch(h.t){case "lit":let f=t?As(h.ch):void 0;return {t:"lit",id:e++,ch:h.ch,re:f,next:a};case "any":case "star":return {t:h.t,id:e++,next:a};case "class":return {t:"class",id:e++,re:h.re,next:a}}let l=f=>h.alts.map(p=>i(p,f));switch(h.type){case "@":return s(l(a));case "?":return s([a,...l(a)]);case "!":return {t:"neg",id:e++,sub:s(l(Ae)),next:a}}let c=s([]),u=s(l(c));return c.out.push(a,u),h.type==="*"?c:u};return [i(r,Ae),e]},tn=r=>{let t=[],e=new Set,s=n=>n.t==="match"?"match":String(n.id),i=(n,o)=>{if(n.t==="match"||e.has(n))return;e.add(n);let h=a=>t.push(`${o}${n.id}: ${a}`);switch(n.t){case "split":h(`split -> ${n.out.map(s).join(", ")}`);for(let a of n.out)i(a,o);return;case "neg":return h(`!(${s(n.sub)}) -> ${s(n.next)}`),i(n.sub,o+"  "),i(n.next,o);case "lit":h(`${JSON.stringify(n.ch)} -> ${s(n.next)}`);break;case "class":h(`${n.re} -> ${s(n.next)}`);break;default:h(`${n.t==="any"?"?":"*"} -> ${s(n.next)}`);}i(n.next,o);};return i(r,""),[`start -> ${s(r)}`,...t].join(`
-`)},Re=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(t){this.gen=t;}get dead(){return !this.threads.length&&!this.match&&!this.runs.length}},Ts=(r,t)=>r.ids.length!==t.ids.length||r.runs.length!==t.runs.length||r.ids.some((e,s)=>e!==t.ids[s])?!1:r.runs.every(e=>t.runs.some(s=>s.neg===e.neg&&Ts(s.state,e.state))),xs=r=>({has:new Float64Array(r),seen:new Float64Array(r),gen:0}),dt=class{dots;dotStart;#t;constructor(t,e,s){this.dots=t,this.dotStart=e,this.#t=s;}state(){return new Re(++this.#t.gen)}done(t){return t.ids=t.threads.map(e=>e.id).sort((e,s)=>e-s),t.match&&t.ids.unshift(Ae.id),t}#n(t,e){let{seen:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,!0)}#i(t,e){let{has:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,t.threads.push(e),!0)}restricted(t,e){return e&&(this.dots||this.dotStart&&t===0)}add(t,e,s,i){switch(e.t){case "split":if(!this.#n(t,e))return;for(let o of e.out)this.add(t,o,s,i);return;case "neg":if(!this.#n(t,e))return;let n=this.state();return this.add(n,e.sub,s,!1),this.done(n),this.addRun(t,{t:"run",neg:e,state:n},s,i);case "star":if(this.restricted(s,i))return;this.#i(t,e)&&this.add(t,e.next,s,i);return;case "match":t.match=!0;return;default:this.#i(t,e);}}addRun(t,e,s,i){for(let n of t.runs)if(n.neg===e.neg&&Ts(n.state,e.state))return;t.runs.push(e),e.state.match||this.add(t,e.neg.next,s,i);}step(t,e,s,i){let n=this.state();for(let o of t.threads)switch(o.t){case "lit":Fe(o,e)&&this.add(n,o.next,s+1,i);break;case "any":this.restricted(s,i)||this.add(n,o.next,s+1,i);break;case "class":!this.restricted(s,i)&&o.re.test(e)&&this.add(n,o.next,s+1,i);break;case "star":this.restricted(s,i)||this.add(n,o,s+1,i);}if(!this.restricted(s,i))for(let o of t.runs){if(o.state.dead){this.addRun(n,o,s+1,i);continue}let h=this.step(o.state,e,s,!1);this.addRun(n,{t:"run",neg:o.neg,state:h},s+1,i);}return this.done(n)}},Fs=r=>{let t=r.ids.join();if(!r.runs.length)return t;let e=r.runs.map(s=>`${s.neg.id}(${Fs(s.state)})`);return `${t}|${e.sort().join("|")}`},en=1<<18,Pe=class{#t;#n=new Map;#i=0;#o;#r;#d;#f;constructor(t,e){this.#t=t,this.#d=new dt(!1,!1,e),this.#f=new dt(!1,!0,e);}#u(t){return {state:t,match:t.match,dead:t.dead,next:new Map}}#h(t){let e=Fs(t),s=this.#n.get(e);if(s)return s;this.#i>en&&this.#m();let i=this.#u(t);return this.#n.set(e,i),this.#i+=e.length+1,i}#m(){this.#n.clear(),this.#i=0,this.#o=void 0,this.#r=void 0;}start(t){if(t){if(this.#r)return this.#r;let s=this.#f.state();return this.#f.add(s,this.#t,0,!0),this.#r=this.#u(this.#f.done(s))}if(this.#o)return this.#o;let e=this.#d.state();return this.#d.add(e,this.#t,0,!0),this.#o=this.#h(this.#d.done(e))}next(t,e){let s=e.charCodeAt(0),i=s<128?void 0:t.next.get(e);if(i)return i;let n=t===this.#r?this.#h(this.#f.step(t.state,e,0,!0)):this.#h(this.#d.step(t.state,e,1,!0));return s<128?(t.ascii||(t.ascii=new Array(128),this.#i+=128),t.ascii[s]=n):t.next.set(e,n),this.#i++,n}},sn=r=>{let t=[];for(let e=r;e.t!=="match";e=e.next){if(e.t==="split"||e.t==="neg")return;t.push(e);}return t},nn=(r,t,e,s)=>{let i=0,n=e,o=-1,h=0;for(;n<s;){let a=r[i];if(a?.t==="star"){o=i++,h=n;continue}let l=t[n];if(a&&(a.t==="any"||a.t==="lit"&&Fe(a,l)||a.t==="class"&&a.re.test(l))){i++,n++;continue}if(o===-1)return !1;i=o+1,n=++h;}for(;r[i]?.t==="star";)i++;return i===r.length},js=r=>{let t=0,e=0;for(let s of r){let[i,n]=rn(s);t+=i,e+=n;}return [t,e]},rn=r=>{if(r.t==="star")return [0,1/0];if(r.t!=="ext")return [1,1];if(r.type==="!")return [0,1/0];let t=r.alts.map(js),e=Math.min(...t.map(n=>n[0])),s=Math.max(...t.map(n=>n[1])),i=s===0?0:1/0;return r.type==="@"?[e,s]:r.type==="?"?[0,s]:r.type==="*"?[0,i]:[e,i]},Cs=(r,t,e)=>{for(let s=0;s<r.length;s++)if(!Fe(r[s],t[e+s]))return !1;return !0},on=/[/\ud800-\udfff]/,hn=/[\ud800-\udfff]/,Lt=r=>hn.test(r)?[...r]:r,Ms=r=>{if(r.includes("/"))throw new Error("can only match a single path portion, got: "+r)},Te=class{pattern;options;#t;#n;#i;#o;#r;#d=!1;#f;#u;#h=!1;#m=0;#l=1/0;#a=[];#s=[];#b;#E;#y=!1;#g;#w;constructor(t,e={}){if(t.includes("/"))throw new Error("can only match a single path portion, got pattern: "+t);this.pattern=t,this.options=e;let{nocase:s=!1,noext:i=!1,normalize:n}=e;this.#w=n===!0?"NFC":n||void 0;let o=/^[?*+@]\(\)$/.test(t),h=Ji(t,s,i||o,this.#w,e.rangeMark),[a]=Rs(h,Zi(h),0,h.length,!0);this.#w&&(a=Ps(a,this.#w));let[l,c]=Qi(a,s);if(this.#t=l,this.#n=c,a.every(u=>u.t==="lit"))this.#r=a.map(u=>u.ch).join(""),this.#d=s;else {let u=g=>g.t!=="lit"?void 0:s?{ch:g.ch,re:As(g.ch)}:{ch:g.ch};for(let g of a){let d=u(g);if(!d)break;this.#a.push(d);}for(let g=a.length-1;g>=0;g--){let d=u(a[g]);if(!d)break;this.#s.unshift(d);}this.#y=!!(this.#a.length||this.#s.length),s||(this.#b=this.#a.map(g=>g.ch).join(""),this.#E=this.#s.map(g=>g.ch).join("")),this.#u=sn(this.#t)?.slice(this.#a.length,-this.#s.length||void 0),this.#h=!!this.#u?.every(g=>g.t==="star"||g.t==="any");let[f,p]=js(a);this.#m=f,this.#l=p;}}test(t){return this.#w?(Ms(t),this.#p(t.normalize(this.#w))):on.test(t)?(Ms(t),this.#p(t,[...t])):this.#p(t,t)}testUnchecked(t){return this.#p(this.#w?t.normalize(this.#w):t)}#p(t,e){if(this.#r!==void 0)return this.#d?(this.#f??=ks(this.#r)).test(t):t===this.#r;let s=this.#m,i=this.#l;if(e===void 0){let c=t.length,u=c+1>>1;if(c<s||u>i)return !1;(u<s||c>i)&&(e=Lt(t));}if(e!==void 0&&(e.length<s||e.length>i))return !1;let n=this.#a.length;if(this.#y)if(this.#b!==void 0&&this.#E!==void 0){if(!t.startsWith(this.#b)||!t.endsWith(this.#E))return !1}else {e??=Lt(t);let c=e.length-this.#s.length;if(!Cs(this.#a,e,0)||!Cs(this.#s,e,c))return !1}let o=!this.options.dot&&t.startsWith(".");if(this.#u){if(t==="."||t===".."||o&&!n)return !1;if(this.#h)return !0;e??=Lt(t);let c=e.length-this.#s.length;return nn(this.#u,e,n,c)}if(e??=Lt(t),t==="."||t===".."){this.#i??=xs(this.#n);let c=this.#o??=new dt(!0,!1,this.#i),u=c.state();c.add(u,this.#t,0,!0);let f=c.done(u);for(let p=0;p<e.length;p++)f=c.step(f,e[p],p,!0);return f.match}this.#i??=xs(this.#n);let h=this.#g??=new Pe(this.#t,this.#i),a=h.start(o),l=e===t;for(let c=0;c<e.length;c++){if(a.dead)return !1;let u=l?t.charCodeAt(c):e[c].charCodeAt(0);a=a.ascii?.[u]??h.next(a,e[c]);}return a.match}toString(){return tn(this.#t)}};Wt.Matcher=Te;});var Ds=C(zt=>{"use strict";Object.defineProperty(zt,"__esModule",{value:!0});zt.assertValidPattern=void 0;var an=1024*64,ln=r=>{if(typeof r!="string")throw new TypeError("invalid pattern");if(r.length>an)throw new TypeError("pattern is too long")};zt.assertValidPattern=ln;});var je=C(Bt=>{"use strict";Object.defineProperty(Bt,"__esModule",{value:!0});Bt.escape=void 0;var cn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!1}={})=>e?t?r.replace(/[?*()[\]{}]/g,"[$&]"):r.replace(/[?*()[\]\\{}]/g,"\\$&"):t?r.replace(/[?*()[\]]/g,"[$&]"):r.replace(/[?*()[\]\\]/g,"\\$&");Bt.escape=cn;});var Ne=C(Gt=>{"use strict";Object.defineProperty(Gt,"__esModule",{value:!0});Gt.unescape=void 0;var un=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!0}={})=>e?t?r.replace(/\[([^/\\])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\])\]/g,"$1$2").replace(/\\([^/])/g,"$1"):t?r.replace(/\[([^/\\{}])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\{}])\]/g,"$1$2").replace(/\\([^/{}])/g,"$1");Gt.unescape=un;});var Y=C(w=>{"use strict";Object.defineProperty(w,"__esModule",{value:!0});w.unescape=w.escape=w.Minimatch=w.match=w.braceExpand=w.defaults=w.filter=w.GLOBSTAR=w.sep=w.minimatch=void 0;var fn=vs(),Ls=Ns(),Ut=Ds(),dn=je(),pn=Ne(),mn=(r,t,e={})=>((0,Ut.assertValidPattern)(t),!e.nocomment&&t.charAt(0)==="#"?!1:wn(t,e).match(r));w.minimatch=mn;var ot=new Map,gn=256,wn=(r,t)=>{let e=r+"\0"+JSON.stringify(t),s=ot.get(e);return s?ot.delete(e):(s=new ht(r,{...t}),ot.size>=gn&&ot.delete(ot.keys().next().value)),ot.set(e,s),s},$s=typeof process=="object"&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:"posix",Ws={win32:{sep:"\\"},posix:{sep:"/"}};w.sep=$s==="win32"?Ws.win32.sep:Ws.posix.sep;w.minimatch.sep=w.sep;w.GLOBSTAR=Symbol("globstar **");w.minimatch.GLOBSTAR=w.GLOBSTAR;var bn=(r,t={})=>e=>(0,w.minimatch)(e,r,t);w.filter=bn;w.minimatch.filter=w.filter;var q=(r,t={})=>Object.assign({},r,t),yn=r=>{if(!r||typeof r!="object"||!Object.keys(r).length)return w.minimatch;let t=w.minimatch;return Object.assign((s,i,n={})=>t(s,i,q(r,n)),{Minimatch:class extends t.Minimatch{constructor(i,n={}){super(i,q(r,n));}static defaults(i){return t.defaults(q(r,i)).Minimatch}},unescape:(s,i={})=>t.unescape(s,q(r,i)),escape:(s,i={})=>t.escape(s,q(r,i)),filter:(s,i={})=>t.filter(s,q(r,i)),defaults:s=>t.defaults(q(r,s)),braceExpand:(s,i={})=>t.braceExpand(s,q(r,i)),match:(s,i,n={})=>t.match(s,i,q(r,n)),sep:t.sep,GLOBSTAR:w.GLOBSTAR})};w.defaults=yn;w.minimatch.defaults=w.defaults;var Sn=(r,t={})=>((0,Ut.assertValidPattern)(r),t.nobrace||!/\{(?:(?!\{).)*\}/.test(r)?[r]:(0,fn.expand)(r,{max:t.braceExpandMax}));w.braceExpand=Sn;w.minimatch.braceExpand=w.braceExpand;var vn=100,_n=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,En=(r,t,e={})=>{let s=new ht(t,e);return r=r.filter(i=>s.match(i)),s.options.nonull&&!r.length&&r.push(t),r};w.match=En;w.minimatch.match=w.match;var zs=/[?*]|[+@!]\(.*?\)|\[|\]/,Us=(r,t)=>{let e=t+1;(r.charAt(e)==="!"||r.charAt(e)==="^")&&e++;let s=!1;for(;e<r.length;e++){let i=r.charAt(e);if(i==="]"&&s)return e;s=!0,i==="\\"&&e++;}return -1},On=(r,t)=>{if(!t&&(r==="+()"||r==="@()"))return r;let e="";for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")e+=r.charAt(++s)||i;else {if(i==="*"||i==="?")return;if(i==="["){let n=Us(r,s);if(n===-1){e+=i;continue}let o=r.slice(s+1,n);if(o.startsWith("\\")&&(o=o.slice(1)),[...o].length!==1||"!^".includes(r.charAt(s+1)))return;e+=o,s=n;}else {if(!t&&"+@!".includes(i)&&r.charAt(s+1)==="("&&r.includes(")",s+2))return;e+=i;}}}return e},xn=r=>{if(/^[?*+@]\(\)$/.test(r)||r.includes("[:"))return !1;let t=0;for(let e=0;e<r.length;e++){let s=r.charAt(e);if(s==="\\"){if(++e===r.length)return !1}else if(s==="["){let i=Us(r,e);i!==-1&&(e=i);}else if("+@!?*".includes(s)&&r.charAt(e+1)==="(")t++,e++;else if(s===")"){if(!t--)return !1}else if(s==="|"&&!t)return !1}return !t},De,Bs,V=(r,t)=>typeof r=="string"?t===r:t!==""&&r.testUnchecked(t),Gs=(r,t,e,s,i)=>V(r,t)?e:s!==void 0&&V(r,s)?i:-1,Be=r=>r==="."||r==="..",Le=r=>typeof r=="string"&&/^[a-z]:$/i.test(r),$t=r=>typeof r=="string"&&/^unc$/i.test(r),We=r=>{if(r[0]!==""||r[1]!=="")return -1;let t=r[2]!=="?"?2:$t(r[3])?4:-1,e=r[t],s=r[t+1];return t!==-1&&e!==void 0&&e!==""&&e!==w.GLOBSTAR&&s!==void 0&&s!==""&&s!==w.GLOBSTAR?t:-1},It=(r,t)=>!Be(r)&&(t||!r.startsWith(".")),pt=(r,t,e,s,i)=>{for(let n=t;n<e;){if(r.charCodeAt(n)===46){if(!s)return !0;let h=r.charCodeAt(n+1)===46?n+2:n+1;if(h>=e||qt(r.charCodeAt(h),i))return !0}let o=Ge(r,n,i);if(o===-1)return !1;for(n=o+1;n<e&&qt(r.charCodeAt(n),i);)n++;}return !1},qt=(r,t)=>t==="/"?r===47:t==="\\"?r===92:r===47||r===92,Ge=(r,t,e)=>{if(e!=="both")return r.indexOf(e,t);let s=r.indexOf("/",t),i=r.indexOf("\\",t);return s===-1?i:i===-1?s:Math.min(s,i)},Is=(r,t,e)=>e!=="both"?r.lastIndexOf(e,t):Math.max(r.lastIndexOf("/",t),r.lastIndexOf("\\",t)),ze={},ht=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#t;#n;#i;#o;#r=[];#d=[];#f=[];#u=new Map;#h=!1;#m;#l=new WeakMap;constructor(t,e={}){(0,Ut.assertValidPattern)(t),e=e||{},this.options=e,this.maxGlobstarRecursion=e.maxGlobstarRecursion??200,this.pattern=t,this.platform=e.platform||$s,this.isWindows=this.platform==="win32";let s="allowWindowsEscape";this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e[s]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,"/")),this.preserveMultipleSlashes=!!e.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!e.nonegate,this.comment=!1,this.empty=!1,this.partial=!!e.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=e.windowsNoMagicRoot!==void 0?e.windowsNoMagicRoot:!!(this.isWindows&&this.nocase),this.globSet=[],this.globParts=[],this.set=[],this.#t=!this.preserveMultipleSlashes,this.#i=(e.optimizationLevel??1)>=2;let i=e.normalize;this.#o=i===!0?"NFC":i||void 0,this.make();let n=this.set.map(o=>this.#s(o));this.#f=this.set.map((o,h)=>this.#t&&o.length-1>n[h]),this.#r=this.set.map((o,h)=>{let a=this.#f[h]?o.length-1:o.length,l=o.slice(n[h]+1,a).filter(c=>typeof c=="string"&&!!c);return [...new Set(l)]}),this.#n=this.#r.some(o=>o.length),this.#d=this.set.map((o,h)=>{let[a,l,c]=o;if(this.#f[h]&&o.length===2&&a===w.GLOBSTAR&&l!==w.GLOBSTAR)return "tail";if(this.#f[h]&&e.matchBase&&o.length===1&&a!==w.GLOBSTAR&&a!=="")return "base";if(!(!this.#t||n[h]!==-1)){if(o.length===3&&a===w.GLOBSTAR&&c===w.GLOBSTAR&&l!==w.GLOBSTAR&&l!==""&&this.maxGlobstarRecursion>0)return "mid";if(o.length===2&&l===w.GLOBSTAR&&a!==w.GLOBSTAR&&a!=="")return "head"}});}#a(t){return this.#o?t.normalize(this.#o):t}#s(t){if(!this.isWindows)return -1;if(Le(t[0]))return 0;if(t[0]===""&&t[1]===""&&t[2]==="?"&&Le(t[3]))return 3;let s=We(t);return s===-1?-1:s+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return !0;for(let t of this.set)for(let e of t)if(typeof e!="string")return !0;return !1}make(){let t=this.pattern,e=this.options;if(!e.nocomment&&t.charAt(0)==="#"){this.comment=!0;return}if(!t){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#M())];let s=this.globSet.map(n=>this.#e(n));this.globParts=this.preprocess(s),this.#h=!0;let i=this.globParts.map((n,o,h)=>{if(this.isWindows&&this.windowsNoMagicRoot){let a=n[2]==="?"&&$t(n[3])?6:4,l=n[0]===""&&n[1]===""&&(n[2]==="?"||!zs.test(n[2]))&&n.slice(3,a).every(u=>!zs.test(u)),c=/^[a-z]:/i.test(n[0]);if(l)return [...n.slice(0,a).map(u=>this.#a(u)),...n.slice(a).map(u=>this.parse(u))];if(c)return [this.#a(n[0]),...n.slice(1).map(u=>this.parse(u))]}return n.map(a=>this.parse(a))});if(this.set=i.filter(n=>n.indexOf(!1)===-1),this.isWindows)for(let n=0;n<this.set.length;n++){let o=this.set[n];o[0]===""&&o[1]===""&&this.globParts[n][2]==="?"&&(Le(o[3])||$t(this.globParts[n][3]))&&($t(this.globParts[n][3])&&(o[3]="UNC"),o[2]="?");}e.noext||this.mergeRows(),this.#h=!1,this.set.forEach((n,o)=>{for(let h=0;h<n.length;h++)n[h]===ze&&(n[h]=this.parse(this.globParts[o][h]));});}mergeRows(){let t=!0;for(;t;){t=!1;let e=Math.max(0,...this.set.map(s=>s.length));for(let s=0;s<e;s++){let i=new Map;this.set.forEach((o,h)=>{if(!(o[s]instanceof Ls.Matcher||o[s]===ze)||!xn(this.globParts[h][s]))return;let a=[...this.globParts[h]];a[s]="";let l=`${o.length}/${a.join("/")}`,c=i.get(l);c?c.push(h):i.set(l,[h]);});let n=new Set;for(let o of i.values()){if(o.length<2)continue;let[h,...a]=o,c=`@(${o.map(u=>this.globParts[u][s]).join("|")})`;this.globParts[h][s]=c,this.set[h][s]=this.parse(c);for(let u of a)n.add(u);}n.size&&(t=!0,this.set=this.set.filter((o,h)=>!n.has(h)),this.globParts=this.globParts.filter((o,h)=>!n.has(h)));}}}preprocess(t){if(this.options.noglobstar)for(let s of t)for(let i=0;i<s.length;i++)s[i]==="**"&&(s[i]="*");let{optimizationLevel:e=1}=this.options;return e>=2?(t=this.firstPhasePreProcess(t),t=this.secondPhasePreProcess(t)):e>=1?t=this.levelOneOptimize(t):t=this.adjascentGlobstarOptimize(t),t}adjascentGlobstarOptimize(t){return t.map(e=>{let s=-1;for(;(s=e.indexOf("**",s+1))!==-1;){let i=s;for(;e[i+1]==="**";)i++;i!==s&&e.splice(s,i-s);}return e})}levelOneOptimize(t){return t.map(e=>{let s=this.#s(e)+1;return e=e.reduce((i,n)=>{let o=i[i.length-1];return n==="**"&&o==="**"?i:n===".."&&i.length>s&&o&&o!==".."&&o!=="."&&o!=="**"?(i.pop(),i):(i.push(n),i)},[]),e.length===0?[""]:e})}#b(t){let e=!this.isWindows||!t.includes("\\")?"/":t.includes("/")?"both":"\\",s=this.#t?0:-1,i="",n=0,o,h=0,a=!!this.options.dot;t:for(let l=0;l<this.set.length;l++){let c=this.set[l],u=c[c.length-1],f=s!==-1&&this.#f[l]&&u!==w.GLOBSTAR;if(f&&s===0){let d=Is(t,t.length,e);if(n=d+1,i=t.slice(n),i===""&&d>=0){let m=d;for(;m>0&&qt(t.charCodeAt(m-1),e);)m--;h=m===0?0:Is(t,m-1,e)+1,o=t.slice(h,m);}let b=this.#i&&(Be(i)||i===""&&o!==void 0&&Be(o));s=b?-1:1,f=!b;}let p=-1;if(f&&typeof u=="string"&&(p=Gs(u,i,n,o,h),p===-1))continue;if(this.#n){for(let d of this.#r[l])if(!t.includes(d))continue t}if(f&&typeof u=="object"&&(p=Gs(u,i,n,o,h),p===-1))continue;let g=this.#d[l];if(g==="base"&&f)return "yes";if(g==="tail"&&f){if(this.#i&&pt(t,0,p,!0,e))return "maybe";if(!pt(t,0,p,a,e))return "yes";continue}if(g==="mid"||g==="head"){let d=this.#y(t,c,g==="head",a,e);if(d!=="no")return d;continue}return "maybe"}return "no"}#E(t,e,s){let i=!!this.options.dot,n=t.length;if(s==="head"){if(n<2||!V(e[0],t[0]))return !1;for(let h=1;h<n;h++)if(!It(t[h],i))return !1;return !0}let o=e[1];if(s==="tail"){let h=n-1;if(!V(o,t[h])&&(t[h]!==""||n===1||!V(o,t[--h])))return !1;for(let a=0;a<h;a++)if(!It(t[a],i))return !1;return !0}for(let h=0;h<n;h++){if(V(o,t[h])&&h+1<n){let a=h+1;for(;a<n&&It(t[a],i);)a++;if(a===n)return !0}if(!It(t[h],i))return !1}return !1}#y(t,e,s,i,n){if(this.#i&&pt(t,0,t.length,!0,n))return "maybe";let o=e[s?0:1],h=0;for(let a=Ge(t,h,n);a!==-1;a=Ge(t,h,n)){let l=a+1;for(;l<t.length&&qt(t.charCodeAt(l),n);)l++;if((typeof o=="string"?a-h===o.length&&t.startsWith(o,h):a>h&&o.testUnchecked(t.slice(h,a)))&&!pt(t,l,t.length,i,n))return "yes";if(s||pt(t,h,l,i,n))return "no";h=l;}return "no"}#g(t){let e=De;return e?.f===t&&e.isWindows===this.isWindows&&e.preserveMultipleSlashes===this.preserveMultipleSlashes&&e.normalize===this.#o?e:void 0}#w(t){let{isWindows:e,preserveMultipleSlashes:s}=this,i=this.#e(e?t.split("\\").join("/"):t),n=this.#o;return n&&(i=i.map(o=>o.normalize(n))),De={f:t,isWindows:e,preserveMultipleSlashes:s,normalize:n,parts:i},De}#p(t){let e=[...t],s=!1;do{if(s=!1,!this.preserveMultipleSlashes){for(let o=1;o<e.length-1;o++){let h=e[o];o===1&&h===""&&e[0]===""||(h==="."||h==="")&&(s=!0,e.splice(o,1),o--);}e[0]==="."&&e.length===2&&(e[1]==="."||e[1]==="")&&(s=!0,e.pop());}let i=this.#s(e)+1,n=i;for(;(n=e.indexOf("..",n+1))!==-1;){let o=e[n-1];o&&o!=="."&&o!==".."&&o!=="**"&&(s=!0,e.splice(n-1,2),n=Math.max(n-2,i));}}while(s);return e.length===0?[""]:e}firstPhasePreProcess(t){let{braceExpandMax:e=1e5}=this.options,s=0,i=1e6,n=!1;do{n=!1;for(let o of t){let h=-1;for(;(h=o.indexOf("**",h+1))!==-1;){let c=h;for(;o[c+1]==="**";)c++;c>h&&o.splice(h+1,c-h);let u=o[h+1],f=o[h+2],p=o[h+3];if(u!==".."||!f||f==="."||f===".."||!p||p==="."||p==="..")continue;let g=o.length-1;if(t.length>=e||s+g>i)throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");n=!0,o.splice(h,1);let d=o.slice(0);d[h]="**",s+=g,t.push(d),h--;}if(!this.preserveMultipleSlashes){for(let c=1;c<o.length-1;c++){let u=o[c];c===1&&u===""&&o[0]===""||(u==="."||u==="")&&(n=!0,o.splice(c,1),c--);}o[0]==="."&&o.length===2&&(o[1]==="."||o[1]==="")&&(n=!0,o.pop());}let a=this.#s(o)+1,l=a;for(;(l=o.indexOf("..",l+1))!==-1;){let c=o[l-1];if(c&&c!=="."&&c!==".."&&c!=="**"){n=!0;let f=l===1&&o[l+1]==="**"?["."]:[];o.splice(l-1,2,...f),o.length===0&&o.push(""),l=Math.max(l-2,a);}}}}while(n);return t}secondPhasePreProcess(t){let e=new Set,s=t.filter(o=>{let h=o.join("/");return e.has(h)?!1:(e.add(h),!0)}),i=new Map;for(let o of s){let h=[];for(let a=0;a<o.length;a++)o[a]==="*"&&h.push(a);h.length&&i.set(h.join(","),h);}if(!i.size||s.length*i.size>1e5)return s;let{dot:n}=this.options;return s.filter(o=>{for(let h of i.values()){if(h[h.length-1]>=o.length)continue;let a=[...o],l=!0,c=!1;for(let u of h){let f=o[u];if(f!=="*"){if(!f||f==="**"||!n&&f.startsWith(".")){l=!1;break}a[u]="*",c=!0;}}if(l&&c&&e.has(a.join("/")))return !1}return !0})}parseNegate(){if(this.nonegate)return;let t=this.pattern,e=!1,s=0;for(let i=0;i<t.length&&t.charAt(i)==="!";i++)e=!e,s++;s&&(this.pattern=t.slice(s)),this.negate=e;}#O(t,e,s,i){let n=0,o=0,h=this.isWindows?We(e):-1,a=h===-1?-1:We(s);if(a!==-1){let l=s[a],c=s[a+1];typeof l!="string"||typeof c!="string"?(n=h,o=a):e[h].toLowerCase()===l.toLowerCase()&&e[h+1].toLowerCase()===c.toLowerCase()&&(n=h+2,o=a+2);}else if(this.isWindows){let l=typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0]),c=!l&&t[0]===""&&t[1]===""&&t[2]==="?"&&/^[a-z]:$/i.test(t[3]),u=typeof s[0]=="string"&&/^[a-z]:$/i.test(s[0]),f=!u&&s[0]===""&&s[1]===""&&s[2]==="?"&&typeof s[3]=="string"&&/^[a-z]:$/i.test(s[3]),p=c?3:l?0:void 0,g=f?3:u?0:void 0;if(typeof p=="number"&&typeof g=="number"){let[d,b]=[t[p],s[g]];d.toLowerCase()===b.toLowerCase()&&(o=g+1,n=p+1);}}return t=e,s.includes(w.GLOBSTAR)?this.#x(t,s,i,n,o):this.#S(t,s,i,n,o)}#x(t,e,s,i,n){let{head:o,body:h,tail:a,segments:l}=this.#v(e,s,n);if(o.length){let u=i+o.length;if(!this.#S(t,o,s,i,0,u))return !1;i+=o.length,n+=o.length;}let c=0;if(a.length){if(a.length+i>t.length)return !1;let u=t.length-a.length;if(this.#S(t,a,s,u,0))c=a.length;else {if(t[t.length-1]!==""||i+a.length===t.length||(u--,!this.#S(t,a,s,u,0)))return !1;c=a.length+1;}}if(!h.length){let u=!!c;for(let f=i;f<t.length-c;f++){let p=String(t[f]);if(u=!0,p==="."||p===".."||!this.options.dot&&p.startsWith("."))return !1}return s||u}return !!this.#_(t,l,t.length-c,i,0,s,0,!!c,new Set)}#v(t,e,s){let i=this.#l.get(t);i||(i=[],this.#l.set(t,i));let n=s*2+(e?1:0),o=i[n];if(o)return o;let h=t.indexOf(w.GLOBSTAR,s),a=t.lastIndexOf(w.GLOBSTAR),l=t.slice(s,h),c=t.slice(h+1,e?void 0:a),u=e?[]:t.slice(a+1),f=[[[],0]],p=f[0],g=0,d=[0];for(let m of c)m===w.GLOBSTAR?(d.push(g),p=[[],0],f.push(p)):(p[0].push(m),g++);f.forEach((m,y)=>{m[1]=g-d[y];});let b={head:l,body:c,tail:u,segments:f};return i[n]=b,b}#_(t,e,s,i,n,o,h,a,l){let c=e[n];if(!c){if(o)return i>=s||i===s-1&&t[i]==="";for(let g=i;g<s;g++){a=!0;let d=t[g];if(d==="."||d===".."||!this.options.dot&&d.startsWith("."))return !1}return a}let[u,f]=c,p=o?s:s-f;for(;i<=p;){let g=n*(t.length+1)+i;if(l.has(g))return !1;if(l.add(g),this.#S(t,u,o,i,0,i+u.length)&&h<this.maxGlobstarRecursion){let m=this.#_(t,e,s,i+u.length,n+1,o,h+1,a,l);if(m!==!1)return m}if(i===p)break;let b=t[i];if(b==="."||b===".."||!this.options.dot&&b.startsWith("."))return !1;i++;}return o||null}#S(t,e,s,i,n,o=t.length){let h,a,l,c;for(h=i,a=n,c=Math.min(o,t.length),l=e.length;h<c&&a<l;h++,a++){let u=e[a],f=t[h];if(u===!1||u===w.GLOBSTAR||!V(u,f))return !1}if(h===c&&a===l)return !0;if(h===c)return s;if(a===l)return h===c-1&&t[h]==="";throw new Error("wtf?")}braceExpand(){return (0,w.braceExpand)(this.pattern,this.options)}#M(){let{pattern:t}=this;if(this.options.nobrace)return this.braceExpand();let e=57344;for(;t.includes(String.fromCharCode(e));)if(++e>63743)return this.braceExpand();let s=String.fromCharCode(e),i=!1,n=t.replace(_n,(h,a,l)=>{let c=Number(a),u=Number(l);return !Number.isSafeInteger(c)||!Number.isSafeInteger(u)||Math.abs(c-u)+1<vn?h:(i=!0,`${s}${a}..${l}${s}`)});if(!i)return this.braceExpand();let o=(0,w.braceExpand)(n,this.options);for(let h of o)for(let a of h.split("/")){let l=a.indexOf("[");if(l!==-1&&l<a.lastIndexOf(s))return this.braceExpand()}return this.#m=s,o}parse(t){(0,Ut.assertValidPattern)(t);let e=this.options;if(t==="**")return w.GLOBSTAR;if(t==="")return "";let{nocase:s,nocaseMagicOnly:i,noext:n=!1,dot:o,normalize:h}=e,a=this.#m,l=a&&t.includes(a)?void 0:On(t,n);if(l!==void 0&&!(s&&!i&&t.toUpperCase()!==t.toLowerCase()))return this.#a(l);if(this.#h)return ze;let c=this.#u.get(t);return c||(c=new Ls.Matcher(t,{nocase:s,noext:n,dot:o,normalize:h,...a&&{rangeMark:a}}),this.#u.set(t,c)),c}#e(t){return this.preserveMultipleSlashes?t.split("/"):this.isWindows&&/^\/\/[^/]+/.test(t)?["",...t.split(/\/+/)]:t.split(/\/+/)}match(t,e=this.partial){if(this.comment)return !1;if(this.empty)return t==="";if(t==="/"&&e)return !0;let s=this.options,i=this.#g(t);if(!i){if(!e&&!this.#o&&(this.#t||this.#n)&&Bs!==t){Bs=t;let l=this.#b(t);if(l==="no")return s.flipNegate?!1:this.negate;if(l==="yes")return s.flipNegate?!0:!this.negate}i=this.#w(t);}let n=i.parts,o=this.#i?i.resolved??=this.#p(n):n,h=this.set,a=n[n.length-1];if(!a)for(let l=n.length-2;!a&&l>=0;l--)a=n[l];for(let l=0;l<h.length;l++){let c=h[l],u=e?void 0:this.#d[l];if(u==="base"?V(c[0],a):u?this.#E(o,c,u):s.matchBase&&c.length===1?this.#O([a],[a],c,e):this.#O(n,o,c,e))return s.flipNegate?!0:!this.negate}return s.flipNegate?!1:this.negate}static defaults(t){return w.minimatch.defaults(t).Minimatch}};w.Minimatch=ht;var Cn=je();Object.defineProperty(w,"escape",{enumerable:!0,get:function(){return Cn.escape}});var Mn=Ne();Object.defineProperty(w,"unescape",{enumerable:!0,get:function(){return Mn.unescape}});w.minimatch.Minimatch=ht;w.minimatch.escape=dn.escape;w.minimatch.unescape=pn.unescape;});var Ys=C(Xt=>{"use strict";var Hs=(r,t)=>()=>(t||r((t={exports:{}}).exports,t),t.exports),kn=Hs(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.tracing=r.metrics=void 0;var t=require$$0$e;r.metrics=(0,t.channel)("lru-cache:metrics"),r.tracing=(0,t.tracingChannel)("lru-cache");}),An=Hs(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.defaultPerf=void 0,r.defaultPerf=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date;});Object.defineProperty(Xt,"__esModule",{value:!0});Xt.LRUCache=void 0;var O=kn(),Rn=An(),Ie=()=>O.metrics.hasSubscribers||O.tracing.hasSubscribers,Xs=new Set,qs=typeof process=="object"&&process?process:{},Pn=(r,t,e,s)=>{typeof qs.emitWarning=="function"?qs.emitWarning(r,t,e,s):console.error(`[${e}] ${t}: ${r}`);},Tn=r=>!Xs.has(r),J=r=>!!r&&r===Math.floor(r)&&r>0&&isFinite(r),Ks=r=>J(r)?r<=Math.pow(2,8)?Uint8Array:r<=Math.pow(2,16)?Uint16Array:r<=Math.pow(2,32)?Uint32Array:r<=Number.MAX_SAFE_INTEGER?Ht:null:null,Ht=class extends Array{constructor(r){super(r),this.fill(0);}},Fn=class mt{heap;length;static#t=!1;static create(t){let e=Ks(t);if(!e)return [];mt.#t=!0;let s=new mt(t,e);return mt.#t=!1,s}constructor(t,e){if(!mt.#t)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new e(t),this.length=0;}push(t){this.heap[this.length++]=t;}pop(){return this.heap[--this.length]}},jn=class Vs{#t;#n;#i;#o;#r;#d;#f;#u;get perf(){return this.#u}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#h;#m;#l;#a;#s;#b;#E;#y;#g;#w;#p;#O;#x;#v;#_;#S;#M;#e;#P;static unsafeExposeInternals(t){return {starts:t.#x,ttls:t.#v,autopurgeTimers:t.#_,sizes:t.#O,keyMap:t.#l,keyList:t.#a,valList:t.#s,next:t.#b,prev:t.#E,get head(){return t.#y},get tail(){return t.#g},free:t.#w,isBackgroundFetch:e=>t.#c(e),backgroundFetch:(e,s,i,n)=>t.#L(e,s,i,n),moveToTail:e=>t.#K(e),indexes:e=>t.#A(e),rindexes:e=>t.#R(e),isStale:e=>t.#C(e)}}get max(){return this.#t}get maxSize(){return this.#n}get calculatedSize(){return this.#m}get size(){return this.#h}get fetchMethod(){return this.#d}get memoMethod(){return this.#f}get dispose(){return this.#i}get onInsert(){return this.#o}get disposeAfter(){return this.#r}constructor(t){let{max:e=0,ttl:s,ttlResolution:i=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:h,allowStale:a,dispose:l,onInsert:c,disposeAfter:u,noDisposeOnSet:f,noUpdateTTL:p,maxSize:g=0,maxEntrySize:d=0,sizeCalculation:b,fetchMethod:m,memoMethod:y,noDeleteOnFetchRejection:_,noDeleteOnStaleGet:v,allowStaleOnFetchRejection:S,allowStaleOnFetchAbort:K,ignoreFetchAbort:B,backgroundFetchSize:U=1,perf:rt}=t;if(this.backgroundFetchSize=U,rt!==void 0&&typeof rt?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#u=rt??Rn.defaultPerf,e!==0&&!J(e))throw new TypeError("max option must be a nonnegative integer");let Se=e?Ks(e):Array;if(!Se)throw new Error("invalid max value: "+e);if(this.#t=e,this.#n=g,this.maxEntrySize=d||this.#n,this.sizeCalculation=b,this.sizeCalculation){if(!this.#n&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(y!==void 0&&typeof y!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#f=y,m!==void 0&&typeof m!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#d=m,this.#M=!!m,this.#l=new Map,this.#a=Array.from({length:e}).fill(void 0),this.#s=Array.from({length:e}).fill(void 0),this.#b=new Se(e),this.#E=new Se(e),this.#y=0,this.#g=0,this.#w=Fn.create(e),this.#h=0,this.#m=0,typeof l=="function"&&(this.#i=l),typeof c=="function"&&(this.#o=c),typeof u=="function"?(this.#r=u,this.#p=[]):(this.#r=void 0,this.#p=void 0),this.#S=!!this.#i,this.#P=!!this.#o,this.#e=!!this.#r,this.noDisposeOnSet=!!f,this.noUpdateTTL=!!p,this.noDeleteOnFetchRejection=!!_,this.allowStaleOnFetchRejection=!!S,this.allowStaleOnFetchAbort=!!K,this.ignoreFetchAbort=!!B,this.maxEntrySize!==0){if(this.#n!==0&&!J(this.#n))throw new TypeError("maxSize must be a positive integer if specified");if(!J(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#U();}if(this.allowStale=!!a,this.noDeleteOnStaleGet=!!v,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!h,this.ttlResolution=J(i)||i===0?i:1,this.ttlAutopurge=!!n,this.ttl=s||0,this.ttl){if(!J(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#T();}if(this.#t===0&&this.ttl===0&&this.#n===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#t&&!this.#n){let ve="LRU_CACHE_UNBOUNDED";Tn(ve)&&(Xs.add(ve),Pn("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",ve,Vs));}}getRemainingTTL(t){return this.#l.has(t)?1/0:0}#T(){let t=new Ht(this.#t),e=new Ht(this.#t);this.#v=t,this.#x=e;let s=this.ttlAutopurge?Array.from({length:this.#t}):void 0;this.#_=s,this.#z=(a,l,c=this.#u.now())=>{e[a]=l!==0?c:0,t[a]=l,i(a,l);},this.#k=a=>{e[a]=t[a]!==0?this.#u.now():0,i(a,t[a]);};let i=this.ttlAutopurge?(a,l)=>{if(s?.[a]&&(clearTimeout(s[a]),s[a]=void 0),l&&l!==0&&s){let c=setTimeout(()=>{this.#C(a)?(this.#W(this.#a[a],"expire"),s[a]=void 0):i(a,h(a));},l+1);c.unref&&c.unref(),s[a]=c;}}:()=>{};this.#F=(a,l)=>{if(t[l]){let c=t[l],u=e[l];if(!c||!u)return;a.ttl=c,a.start=u,a.now=n||o();let f=a.now-u;a.remainingTTL=c-f;}};let n=0,o=()=>{let a=this.#u.now();if(this.ttlResolution>0){n=a;let l=setTimeout(()=>n=0,this.ttlResolution);l.unref&&l.unref();}return a};this.getRemainingTTL=a=>{let l=this.#l.get(a);return l===void 0?0:h(l)};let h=a=>{let l=t[a],c=e[a];if(!l||!c)return 1/0;let u=(n||o())-c;return l-u};this.#C=a=>{let l=e[a],c=t[a];return !!c&&!!l&&(n||o())-l>c};}#k=()=>{};#F=()=>{};#z=()=>{};#C=()=>!1;#U(){let t=new Ht(this.#t);this.#m=0,this.#O=t,this.#N=e=>{this.#m-=t[e],t[e]=0;},this.#B=(e,s,i,n)=>{if(!J(i)){if(this.#c(s))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(i=n(s,e),!J(i))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return i},this.#j=(e,s,i)=>{if(t[e]=s,this.#n){let n=this.#n-t[e];for(;this.#m>n;)this.#$(!0);}this.#m+=t[e],i&&(i.entrySize=s,i.totalCalculatedSize=this.#m);};}#N=t=>{};#j=(t,e,s)=>{};#B=(t,e,s,i)=>{if(s||i)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#A({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#g;this.#G(e)&&((t||!this.#C(e))&&(yield e),e!==this.#y);)e=this.#E[e];}*#R({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#y;this.#G(e)&&((t||!this.#C(e))&&(yield e),e!==this.#g);)e=this.#b[e];}#G(t){return t!==void 0&&this.#l.get(this.#a[t])===t}*entries(){for(let t of this.#A())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield [this.#a[t],this.#s[t]]);}*rentries(){for(let t of this.#R())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield [this.#a[t],this.#s[t]]);}*keys(){for(let t of this.#A()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e);}}*rkeys(){for(let t of this.#R()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e);}}*values(){for(let t of this.#A())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t]);}*rvalues(){for(let t of this.#R())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t]);}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(t,e={}){for(let s of this.#A()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;if(n!==void 0&&t(n,this.#a[s],this))return this.#X(this.#a[s],e)}}forEach(t,e=this){for(let s of this.#A()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this);}}rforEach(t,e=this){for(let s of this.#R()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this);}}purgeStale(){let t=!1;for(let e of this.#R({allowStale:!0}))this.#C(e)&&(this.#W(this.#a[e],"expire"),t=!0);return t}info(t){let e=this.#l.get(t);if(e===void 0)return;let s=this.#s[e],i=this.#c(s)?s.__staleWhileFetching:s;if(i===void 0)return;let n={value:i};if(this.#v&&this.#x){let o=this.#v[e],h=this.#x[e];if(o&&h){let a=o-(this.#u.now()-h);n.ttl=a,n.start=Date.now();}}return this.#O&&(n.size=this.#O[e]),n}dump(){let t=[];for(let e of this.#A({allowStale:!0})){let s=this.#a[e],i=this.#s[e],n=this.#c(i)?i.__staleWhileFetching:i;if(n===void 0||s===void 0)continue;let o={value:n};if(this.#v&&this.#x){o.ttl=this.#v[e];let h=this.#u.now()-this.#x[e];o.start=Math.floor(Date.now()-h);}this.#O&&(o.size=this.#O[e]),t.unshift([s,o]);}return t}load(t){this.clear();for(let[e,s]of t){if(s.start){let i=Date.now()-s.start;s.start=this.#u.now()-i;}this.#D(e,s.value,s);}}set(t,e,s={}){let{status:i=O.metrics.hasSubscribers?{}:void 0}=s;s.status=i,i&&(i.op="set",i.key=t,e!==void 0&&(i.value=e),i.cache=this);let n=this.#D(t,e,s);return i&&O.metrics.hasSubscribers&&O.metrics.publish(i),n}#D(t,e,s,i){let{ttl:n=this.ttl,start:o,noDisposeOnSet:h=this.noDisposeOnSet,sizeCalculation:a=this.sizeCalculation,status:l}=s,c=this.#c(e);if(e===void 0)return l&&(l.set="deleted"),this.delete(t),this;let{noUpdateTTL:u=this.noUpdateTTL}=s;l&&!c&&(l.value=e);let f=this.#B(t,e,s.size||0,a,l);if(this.maxEntrySize&&f>this.maxEntrySize)return this.#W(t,"set"),l&&(l.set="miss",l.maxEntrySizeExceeded=!0),this;let p=this.#h===0?void 0:this.#l.get(t);if(p===void 0)p=this.#h===0?this.#g:this.#w.length!==0?this.#w.pop():this.#h===this.#t?this.#$(!1):this.#h,this.#a[p]=t,this.#s[p]=e,this.#l.set(t,p),this.#b[this.#g]=p,this.#E[p]=this.#g,this.#g=p,this.#h++,this.#j(p,f,l),l&&(l.set="add"),u=!1,this.#P&&!c&&this.#o?.(e,t,"add");else {this.#K(p);let g=this.#s[p];if(e!==g){if(!h)if(this.#c(g)){g!==i&&g.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:d}=g;d!==void 0&&d!==e&&(this.#S&&this.#i?.(d,t,"set"),this.#e&&this.#p?.push([d,t,"set"]));}else this.#S&&this.#i?.(g,t,"set"),this.#e&&this.#p?.push([g,t,"set"]);if(this.#N(p),this.#j(p,f,l),this.#s[p]=e,!c){let d=g&&this.#c(g)?g.__staleWhileFetching:g,b=d===void 0?"add":e!==d?"replace":"update";l&&(l.set=b,d!==void 0&&(l.oldValue=d)),this.#P&&this.onInsert?.(e,t,b);}}else c||(l&&(l.set="update"),this.#P&&this.onInsert?.(e,t,"update"));}if(n!==0&&!this.#v&&this.#T(),this.#v&&(u||this.#z(p,n,o),l&&this.#F(l,p)),!h&&this.#e&&this.#p){let g=this.#p,d;for(;d=g?.shift();)this.#r?.(...d);}return this}pop(){try{for(;this.#h;){let t=this.#s[this.#y];if(this.#$(!0),this.#c(t)){if(t.__staleWhileFetching)return t.__staleWhileFetching}else if(t!==void 0)return t}}finally{if(this.#e&&this.#p){let t=this.#p,e;for(;e=t?.shift();)this.#r?.(...e);}}}#$(t){let e=this.#y,s=this.#a[e],i=this.#s[e],n=this.#c(i);n&&i.__abortController.abort(new Error("evicted"));let o=n?i.__staleWhileFetching:i;return (this.#S||this.#e)&&o!==void 0&&(this.#S&&this.#i?.(o,s,"evict"),this.#e&&this.#p?.push([o,s,"evict"])),this.#N(e),this.#_?.[e]&&(clearTimeout(this.#_[e]),this.#_[e]=void 0),t&&(this.#a[e]=void 0,this.#s[e]=void 0,this.#w.push(e)),this.#h===1?(this.#y=this.#g=0,this.#w.length=0):this.#y=this.#b[e],this.#l.delete(s),this.#h--,e}has(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="has",s.key=t,s.cache=this);let i=this.#V(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#V(t,e={}){let{updateAgeOnHas:s=this.updateAgeOnHas,status:i}=e,n=this.#l.get(t);if(n!==void 0){let o=this.#s[n];if(this.#c(o)&&o.__staleWhileFetching===void 0)return !1;if(this.#C(n))i&&(i.has="stale",this.#F(i,n));else return s&&this.#k(n),i&&(i.has="hit",this.#F(i,n)),!0}else i&&(i.has="miss");return !1}peek(t,e={}){let{status:s=Ie()?{}:void 0}=e;s&&(s.op="peek",s.key=t,s.cache=this),e.status=s;let i=this.#q(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#q(t,e){let{status:s,allowStale:i=this.allowStale}=e,n=this.#l.get(t);if(n===void 0||!i&&this.#C(n)){s&&(s.peek=n===void 0?"miss":"stale");return}let o=this.#s[n],h=this.#c(o)?o.__staleWhileFetching:o;return s&&(h!==void 0?(s.peek="hit",s.value=h):s.peek="miss"),h}#L(t,e,s,i){let n=e===void 0?void 0:this.#s[e];if(this.#c(n))return n;let o=new AbortController,{signal:h}=s;h?.addEventListener("abort",()=>o.abort(h.reason),{signal:o.signal});let a={signal:o.signal,options:s,context:i},l=(d,b=!1)=>{let{aborted:m}=o.signal,y=s.ignoreFetchAbort&&d!==void 0,_=s.ignoreFetchAbort||!!(s.allowStaleOnFetchAbort&&d!==void 0);if(s.status&&(m&&!b?(s.status.fetchAborted=!0,s.status.fetchError=o.signal.reason,y&&(s.status.fetchAbortIgnored=!0)):s.status.fetchResolved=!0),m&&!y&&!b)return u(o.signal.reason,_);let v=p,S=this.#s[e];return (S===p||S===void 0&&y&&b)&&(d===void 0?v.__staleWhileFetching!==void 0?this.#s[e]=v.__staleWhileFetching:this.#W(t,"fetch"):(s.status&&(s.status.fetchUpdated=!0),this.#D(t,d,a.options,v))),d},c=d=>(s.status&&(s.status.fetchRejected=!0,s.status.fetchError=d),u(d,!1)),u=(d,b)=>{let{aborted:m}=o.signal,y=m&&s.allowStaleOnFetchAbort,_=y||s.allowStaleOnFetchRejection,v=_||s.noDeleteOnFetchRejection,S=p;if(this.#s[e]===p&&(!v||!b&&S.__staleWhileFetching===void 0?this.#W(t,"fetch"):y||(this.#s[e]=S.__staleWhileFetching)),_)return s.status&&S.__staleWhileFetching!==void 0&&(s.status.returnedStale=!0),S.__staleWhileFetching;if(S.__returned===S)throw d},f=(d,b)=>{let m=this.#d?.(t,n,a);o.signal.addEventListener("abort",()=>{(!s.ignoreFetchAbort||s.allowStaleOnFetchAbort)&&(d(void 0),s.allowStaleOnFetchAbort&&(d=y=>l(y,!0)));}),m&&m instanceof Promise?m.then(y=>d(y===void 0?void 0:y),b):m!==void 0&&d(m);};s.status&&(s.status.fetchDispatched=!0);let p=new Promise(f).then(l,c),g=Object.assign(p,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return e===void 0?(this.#D(t,g,{...a.options,status:void 0}),e=this.#l.get(t)):this.#s[e]=g,g}#c(t){if(!this.#M)return !1;let e=t;return !!e&&e instanceof Promise&&e.hasOwnProperty("__staleWhileFetching")&&e.__abortController instanceof AbortController}fetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Ie()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#H(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#H(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:h=this.noDisposeOnSet,size:a=0,sizeCalculation:l=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:u=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:f=this.allowStaleOnFetchRejection,ignoreFetchAbort:p=this.ignoreFetchAbort,allowStaleOnFetchAbort:g=this.allowStaleOnFetchAbort,context:d,forceRefresh:b=!1,status:m,signal:y}=e;if(m&&(m.op="fetch",m.key=t,b&&(m.forceRefresh=!0),m.cache=this),!this.#M)return m&&(m.fetch="get"),this.#X(t,{allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,status:m});let _={allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:h,size:a,sizeCalculation:l,noUpdateTTL:c,noDeleteOnFetchRejection:u,allowStaleOnFetchRejection:f,allowStaleOnFetchAbort:g,ignoreFetchAbort:p,status:m,signal:y},v=this.#l.get(t);if(v===void 0){m&&(m.fetch="miss");let S=this.#L(t,v,_,d);return S.__returned=S}else {let S=this.#s[v];if(this.#c(S)){let rt=s&&S.__staleWhileFetching!==void 0;return m&&(m.fetch="inflight",rt&&(m.returnedStale=!0)),rt?S.__staleWhileFetching:S.__returned=S}let K=this.#C(v);if(!b&&!K)return m&&(m.fetch="hit"),this.#K(v),i&&this.#k(v),m&&this.#F(m,v),S;let B=this.#L(t,v,_,d),U=B.__staleWhileFetching!==void 0&&s;return m&&(m.fetch=K?"stale":"refresh",U&&K&&(m.returnedStale=!0)),U?B.__staleWhileFetching:B.__returned=B}}forceFetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Ie()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#I(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#I(t,e={}){let s=await this.#H(t,e);if(s===void 0)throw new Error("fetch() returned undefined");return s}memo(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="memo",s.key=t,e.context&&(s.context=e.context),s.cache=this);let i=this.#Z(t,e);return s&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s),i}#Z(t,e={}){let s=this.#f;if(!s)throw new Error("no memoMethod provided to constructor");let{context:i,status:n,forceRefresh:o,...h}=e;n&&o&&(n.forceRefresh=!0);let a=this.#X(t,h),l=o||a===void 0;if(n&&(n.memo=l?"miss":"hit",l||(n.value=a)),!l)return a;let c=s(t,a,{options:h,context:i});return n&&(n.value=c),this.#D(t,c,h),c}get(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="get",s.key=t,s.cache=this);let i=this.#X(t,e);return s&&(i!==void 0&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s)),i}#X(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=e,h=this.#l.get(t);if(h===void 0){o&&(o.get="miss");return}let a=this.#s[h],l=this.#c(a);return o&&this.#F(o,h),this.#C(h)?l?(o&&(o.get="stale-fetching"),s&&a.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),a.__staleWhileFetching):void 0):(n||this.#W(t,"expire"),o&&(o.get="stale"),s?(o&&(o.returnedStale=!0),a):void 0):(o&&(o.get=l?"fetching":"hit"),this.#K(h),i&&this.#k(h),l?a.__staleWhileFetching:a)}#Y(t,e){this.#E[e]=t,this.#b[t]=e;}#K(t){t!==this.#g&&(t===this.#y?this.#y=this.#b[t]:this.#Y(this.#E[t],this.#b[t]),this.#Y(this.#g,t),this.#g=t);}delete(t){return this.#W(t,"delete")}#W(t,e){O.metrics.hasSubscribers&&O.metrics.publish({op:"delete",delete:e,key:t,cache:this});let s=!1;if(this.#h!==0){let i=this.#l.get(t);if(i!==void 0)if(this.#_?.[i]&&(clearTimeout(this.#_[i]),this.#_[i]=void 0),s=!0,this.#h===1)this.#J(e);else {this.#N(i);let n=this.#s[i];if(this.#c(n)?n.__abortController.abort(new Error("deleted")):(this.#S||this.#e)&&(this.#S&&this.#i?.(n,t,e),this.#e&&this.#p?.push([n,t,e])),this.#l.delete(t),this.#a[i]=void 0,this.#s[i]=void 0,i===this.#g)this.#g=this.#E[i];else if(i===this.#y)this.#y=this.#b[i];else {let o=this.#E[i];this.#b[o]=this.#b[i];let h=this.#b[i];this.#E[h]=this.#E[i];}this.#h--,this.#w.push(i);}}if(this.#e&&this.#p?.length){let i=this.#p,n;for(;n=i?.shift();)this.#r?.(...n);}return s}clear(){return this.#J("delete")}#J(t){for(let e of this.#R({allowStale:!0})){let s=this.#s[e];if(this.#c(s))s.__abortController.abort(new Error("deleted"));else {let i=this.#a[e];this.#S&&this.#i?.(s,i,t),this.#e&&this.#p?.push([s,i,t]);}}if(this.#l.clear(),this.#s.fill(void 0),this.#a.fill(void 0),this.#v&&this.#x){this.#v.fill(0),this.#x.fill(0);for(let e of this.#_??[])e!==void 0&&clearTimeout(e);this.#_?.fill(void 0);}if(this.#O&&this.#O.fill(0),this.#y=0,this.#g=0,this.#w.length=0,this.#m=0,this.#h=0,this.#e&&this.#p){let e=this.#p,s;for(;s=e?.shift();)this.#r?.(...s);}}};Xt.LRUCache=jn;});var Ye=C(j=>{"use strict";var Nn=j&&j.__importDefault||function(r){return r&&r.__esModule?r:{default:r}};Object.defineProperty(j,"__esModule",{value:!0});j.Minipass=j.isWritable=j.isReadable=j.isStream=void 0;var Js=typeof process=="object"&&process?process:{stdout:null,stderr:null},Ve=require$$0$9,ei=Nn(require$$0$b),Dn=require$$2$3,Ln=r=>!!r&&typeof r=="object"&&(r instanceof te||r instanceof ei.default||(0,j.isReadable)(r)||(0,j.isWritable)(r));j.isStream=Ln;var Wn=r=>!!r&&typeof r=="object"&&r instanceof Ve.EventEmitter&&typeof r.pipe=="function"&&r.pipe!==ei.default.Writable.prototype.pipe;j.isReadable=Wn;var zn=r=>!!r&&typeof r=="object"&&r instanceof Ve.EventEmitter&&typeof r.write=="function"&&typeof r.end=="function";j.isWritable=zn;var H=Symbol("EOF"),X=Symbol("maybeEmitEnd"),Z=Symbol("emittedEnd"),Kt=Symbol("emittingEnd"),gt=Symbol("emittedError"),Vt=Symbol("closed"),Zs=Symbol("read"),Yt=Symbol("flush"),Qs=Symbol("flushChunk"),W=Symbol("encoding"),at=Symbol("decoder"),M=Symbol("flowing"),wt=Symbol("paused"),lt=Symbol("resume"),k=Symbol("buffer"),F=Symbol("pipes"),A=Symbol("bufferLength"),$e=Symbol("bufferPush"),Jt=Symbol("bufferShift"),P=Symbol("objectMode"),x=Symbol("destroyed"),Ue=Symbol("error"),qe=Symbol("emitData"),ti=Symbol("emitEnd"),He=Symbol("emitEnd2"),G=Symbol("async"),Xe=Symbol("abort"),Zt=Symbol("aborted"),bt=Symbol("signal"),st=Symbol("dataListeners"),N=Symbol("discarded"),yt=r=>Promise.resolve().then(r),Bn=r=>r(),Gn=r=>r==="end"||r==="finish"||r==="prefinish",In=r=>r instanceof ArrayBuffer||!!r&&typeof r=="object"&&r.constructor&&r.constructor.name==="ArrayBuffer"&&r.byteLength>=0,$n=r=>!Buffer.isBuffer(r)&&ArrayBuffer.isView(r),Qt=class{src;dest;opts;ondrain;constructor(t,e,s){this.src=t,this.dest=e,this.opts=s,this.ondrain=()=>t[lt](),this.dest.on("drain",this.ondrain);}unpipe(){this.dest.removeListener("drain",this.ondrain);}proxyErrors(t){}end(){this.unpipe(),this.opts.end&&this.dest.end();}},Ke=class extends Qt{unpipe(){this.src.removeListener("error",this.proxyErrors),super.unpipe();}constructor(t,e,s){super(t,e,s),this.proxyErrors=i=>this.dest.emit("error",i),t.on("error",this.proxyErrors);}},Un=r=>!!r.objectMode,qn=r=>!r.objectMode&&!!r.encoding&&r.encoding!=="buffer",te=class extends Ve.EventEmitter{[M]=!1;[wt]=!1;[F]=[];[k]=[];[P];[W];[G];[at];[H]=!1;[Z]=!1;[Kt]=!1;[Vt]=!1;[gt]=null;[A]=0;[x]=!1;[bt];[Zt]=!1;[st]=0;[N]=!1;writable=!0;readable=!0;constructor(...t){let e=t[0]||{};if(super(),e.objectMode&&typeof e.encoding=="string")throw new TypeError("Encoding and objectMode may not be used together");Un(e)?(this[P]=!0,this[W]=null):qn(e)?(this[W]=e.encoding,this[P]=!1):(this[P]=!1,this[W]=null),this[G]=!!e.async,this[at]=this[W]?new Dn.StringDecoder(this[W]):null,e&&e.debugExposeBuffer===!0&&Object.defineProperty(this,"buffer",{get:()=>this[k]}),e&&e.debugExposePipes===!0&&Object.defineProperty(this,"pipes",{get:()=>this[F]});let{signal:s}=e;s&&(this[bt]=s,s.aborted?this[Xe]():s.addEventListener("abort",()=>this[Xe]()));}get bufferLength(){return this[A]}get encoding(){return this[W]}set encoding(t){throw new Error("Encoding must be set at instantiation time")}setEncoding(t){throw new Error("Encoding must be set at instantiation time")}get objectMode(){return this[P]}set objectMode(t){throw new Error("objectMode must be set at instantiation time")}get async(){return this[G]}set async(t){this[G]=this[G]||!!t;}[Xe](){this[Zt]=!0,this.emit("abort",this[bt]?.reason),this.destroy(this[bt]?.reason);}get aborted(){return this[Zt]}set aborted(t){}write(t,e,s){if(this[Zt])return !1;if(this[H])throw new Error("write after end");if(this[x])return this.emit("error",Object.assign(new Error("Cannot call write after a stream was destroyed"),{code:"ERR_STREAM_DESTROYED"})),!0;typeof e=="function"&&(s=e,e="utf8"),e||(e="utf8");let i=this[G]?yt:Bn;if(!this[P]&&!Buffer.isBuffer(t)){if($n(t))t=Buffer.from(t.buffer,t.byteOffset,t.byteLength);else if(In(t))t=Buffer.from(t);else if(typeof t!="string")throw new Error("Non-contiguous data written to non-objectMode stream")}return this[P]?(this[M]&&this[A]!==0&&this[Yt](!0),this[M]?this.emit("data",t):this[$e](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[M]):t.length?(typeof t=="string"&&!(e===this[W]&&!this[at]?.lastNeed)&&(t=Buffer.from(t,e)),Buffer.isBuffer(t)&&this[W]&&(t=this[at].write(t)),this[M]&&this[A]!==0&&this[Yt](!0),this[M]?this.emit("data",t):this[$e](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[M]):(this[A]!==0&&this.emit("readable"),s&&i(s),this[M])}read(t){if(this[x])return null;if(this[N]=!1,this[A]===0||t===0||t&&t>this[A])return this[X](),null;this[P]&&(t=null),this[k].length>1&&!this[P]&&(this[k]=[this[W]?this[k].join(""):Buffer.concat(this[k],this[A])]);let e=this[Zs](t||null,this[k][0]);return this[X](),e}[Zs](t,e){if(this[P])this[Jt]();else {let s=e;t===s.length||t===null?this[Jt]():typeof s=="string"?(this[k][0]=s.slice(t),e=s.slice(0,t),this[A]-=t):(this[k][0]=s.subarray(t),e=s.subarray(0,t),this[A]-=t);}return this.emit("data",e),!this[k].length&&!this[H]&&this.emit("drain"),e}end(t,e,s){return typeof t=="function"&&(s=t,t=void 0),typeof e=="function"&&(s=e,e="utf8"),t!==void 0&&this.write(t,e),s&&this.once("end",s),this[H]=!0,this.writable=!1,(this[M]||!this[wt])&&this[X](),this}[lt](){this[x]||(!this[st]&&!this[F].length&&(this[N]=!0),this[wt]=!1,this[M]=!0,this.emit("resume"),this[k].length?this[Yt]():this[H]?this[X]():this.emit("drain"));}resume(){return this[lt]()}pause(){this[M]=!1,this[wt]=!0,this[N]=!1;}get destroyed(){return this[x]}get flowing(){return this[M]}get paused(){return this[wt]}[$e](t){this[P]?this[A]+=1:this[A]+=t.length,this[k].push(t);}[Jt](){return this[P]?this[A]-=1:this[A]-=this[k][0].length,this[k].shift()}[Yt](t=!1){do;while(this[Qs](this[Jt]())&&this[k].length);!t&&!this[k].length&&!this[H]&&this.emit("drain");}[Qs](t){return this.emit("data",t),this[M]}pipe(t,e){if(this[x])return t;this[N]=!1;let s=this[Z];return e=e||{},t===Js.stdout||t===Js.stderr?e.end=!1:e.end=e.end!==!1,e.proxyErrors=!!e.proxyErrors,s?e.end&&t.end():(this[F].push(e.proxyErrors?new Ke(this,t,e):new Qt(this,t,e)),this[G]?yt(()=>this[lt]()):this[lt]()),t}unpipe(t){let e=this[F].find(s=>s.dest===t);e&&(this[F].length===1?(this[M]&&this[st]===0&&(this[M]=!1),this[F]=[]):this[F].splice(this[F].indexOf(e),1),e.unpipe());}addListener(t,e){return this.on(t,e)}on(t,e){let s=super.on(t,e);if(t==="data")this[N]=!1,this[st]++,!this[F].length&&!this[M]&&this[lt]();else if(t==="readable"&&this[A]!==0)super.emit("readable");else if(Gn(t)&&this[Z])super.emit(t),this.removeAllListeners(t);else if(t==="error"&&this[gt]){let i=e;this[G]?yt(()=>i.call(this,this[gt])):i.call(this,this[gt]);}return s}removeListener(t,e){return this.off(t,e)}off(t,e){let s=super.off(t,e);return t==="data"&&(this[st]=this.listeners("data").length,this[st]===0&&!this[N]&&!this[F].length&&(this[M]=!1)),s}removeAllListeners(t){let e=super.removeAllListeners(t);return (t==="data"||t===void 0)&&(this[st]=0,!this[N]&&!this[F].length&&(this[M]=!1)),e}get emittedEnd(){return this[Z]}[X](){!this[Kt]&&!this[Z]&&!this[x]&&this[k].length===0&&this[H]&&(this[Kt]=!0,this.emit("end"),this.emit("prefinish"),this.emit("finish"),this[Vt]&&this.emit("close"),this[Kt]=!1);}emit(t,...e){let s=e[0];if(t!=="error"&&t!=="close"&&t!==x&&this[x])return !1;if(t==="data")return !this[P]&&!s?!1:this[G]?(yt(()=>this[qe](s)),!0):this[qe](s);if(t==="end")return this[ti]();if(t==="close"){if(this[Vt]=!0,!this[Z]&&!this[x])return !1;let n=super.emit("close");return this.removeAllListeners("close"),n}else if(t==="error"){this[gt]=s,super.emit(Ue,s);let n=!this[bt]||this.listeners("error").length?super.emit("error",s):!1;return this[X](),n}else if(t==="resume"){let n=super.emit("resume");return this[X](),n}else if(t==="finish"||t==="prefinish"){let n=super.emit(t);return this.removeAllListeners(t),n}let i=super.emit(t,...e);return this[X](),i}[qe](t){for(let s of this[F])s.dest.write(t)===!1&&this.pause();let e=this[N]?!1:super.emit("data",t);return this[X](),e}[ti](){return this[Z]?!1:(this[Z]=!0,this.readable=!1,this[G]?(yt(()=>this[He]()),!0):this[He]())}[He](){if(this[at]){let e=this[at].end();if(e){for(let s of this[F])s.dest.write(e);this[N]||super.emit("data",e);}}for(let e of this[F])e.end();let t=super.emit("end");return this.removeAllListeners("end"),t}async collect(){let t=Object.assign([],{dataLength:0});this[P]||(t.dataLength=0);let e=this.promise();return this.on("data",s=>{t.push(s),this[P]||(t.dataLength+=s.length);}),await e,t}async concat(){if(this[P])throw new Error("cannot concat in objectMode");let t=await this.collect();return this[W]?t.join(""):Buffer.concat(t,t.dataLength)}async promise(){return new Promise((t,e)=>{this.on(x,()=>e(new Error("stream destroyed"))),this.on("error",s=>e(s)),this.on("end",()=>t());})}[Symbol.asyncIterator](){this[N]=!1;let t=!1,e=async()=>(this.pause(),t=!0,{value:void 0,done:!0});return {next:()=>{if(t)return e();let i=this.read();if(i!==null)return Promise.resolve({done:!1,value:i});if(this[H])return e();let n,o,h=u=>{this.off("data",a),this.off("end",l),this.off(x,c),e(),o(u);},a=u=>{this.off("error",h),this.off("end",l),this.off(x,c),this.pause(),n({value:u,done:!!this[H]});},l=()=>{this.off("error",h),this.off("data",a),this.off(x,c),e(),n({done:!0,value:void 0});},c=()=>h(new Error("stream destroyed"));return new Promise((u,f)=>{o=f,n=u,this.once(x,c),this.once("error",h),this.once("end",l),this.once("data",a);})},throw:e,return:e,[Symbol.asyncIterator](){return this},[Symbol.asyncDispose]:async()=>{}}}[Symbol.iterator](){this[N]=!1;let t=!1,e=()=>(this.pause(),this.off(Ue,e),this.off(x,e),this.off("end",e),t=!0,{done:!0,value:void 0}),s=()=>{if(t)return e();let i=this.read();return i===null?e():{done:!1,value:i}};return this.once("end",e),this.once(Ue,e),this.once(x,e),{next:s,throw:e,return:e,[Symbol.iterator](){return this},[Symbol.dispose]:()=>{}}}destroy(t){if(this[x])return t?this.emit("error",t):this.emit(x),this;this[x]=!0,this[N]=!0,this[k].length=0,this[A]=0;let e=this;return typeof e.close=="function"&&!this[Vt]&&e.close(),t?this.emit("error",t):this.emit(x),this}static get isStream(){return j.isStream}};j.Minipass=te;});var mi=C(E=>{"use strict";var Hn=E&&E.__createBinding||(Object.create?(function(r,t,e,s){s===void 0&&(s=e);var i=Object.getOwnPropertyDescriptor(t,e);(!i||("get"in i?!t.__esModule:i.writable||i.configurable))&&(i={enumerable:!0,get:function(){return t[e]}}),Object.defineProperty(r,s,i);}):(function(r,t,e,s){s===void 0&&(s=e),r[s]=t[e];})),Xn=E&&E.__setModuleDefault||(Object.create?(function(r,t){Object.defineProperty(r,"default",{enumerable:!0,value:t});}):function(r,t){r.default=t;}),Kn=E&&E.__importStar||(function(){var r=function(t){return r=Object.getOwnPropertyNames||function(e){var s=[];for(var i in e)Object.prototype.hasOwnProperty.call(e,i)&&(s[s.length]=i);return s},r(t)};return function(t){if(t&&t.__esModule)return t;var e={};if(t!=null)for(var s=r(t),i=0;i<s.length;i++)s[i]!=="default"&&Hn(e,t,s[i]);return Xn(e,t),e}})();Object.defineProperty(E,"__esModule",{value:!0});E.PathScurry=E.Path=E.PathScurryDarwin=E.PathScurryPosix=E.PathScurryWin32=E.PathScurryBase=E.PathPosix=E.PathWin32=E.PathBase=E.ChildrenCache=E.ResolveCache=void 0;var ae=Ys(),re=path$3,Vn=require$$5$3,vt=fs__default,Yn=Kn(fs$1),Jn=vt.realpathSync.native,ee=require$$8$2,si=Ye(),_t={lstatSync:vt.lstatSync,readdir:vt.readdir,readdirSync:vt.readdirSync,readlinkSync:vt.readlinkSync,realpathSync:Jn,promises:{lstat:ee.lstat,readdir:ee.readdir,readlink:ee.readlink,realpath:ee.realpath}},ai=r=>!r||r===_t||r===Yn?_t:{..._t,...r,promises:{..._t.promises,...r.promises}},Zn=/^\\\\\?\\([a-z]:)\\?$/i,Qn=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,tr=/^\\\\[^\\?]+\\[^\\]+$/,ii=r=>r.replace(/\//g,"\\").replace(Zn,"$1\\").replace(Qn,"\\\\$1\\").replace(tr,"$&\\"),er=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,sr=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,ir=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,nr=/[\\/]/,L=0,li=1,ci=2,I=4,ui=6,fi=8,it=10,di=12,D=15,St=~D,Je=16,ni=32,Et=64,z=128,se=256,ne=512,ri=Et|z|ne,rr=1023,Ze=r=>r.isFile()?fi:r.isDirectory()?I:r.isSymbolicLink()?it:r.isCharacterDevice()?ci:r.isBlockDevice()?ui:r.isSocket()?di:r.isFIFO()?li:L,oi=new ae.LRUCache({max:2**12}),Ot=r=>{let t=oi.get(r);if(t)return t;let e=r.normalize("NFKD");return oi.set(r,e),e},hi=new ae.LRUCache({max:2**12}),ie=r=>{let t=hi.get(r);if(t)return t;let e=Ot(r.toLowerCase());return hi.set(r,e),e},xt=class extends ae.LRUCache{constructor(){super({max:256});}};E.ResolveCache=xt;var oe=class extends ae.LRUCache{constructor(t=16*1024){super({maxSize:t,sizeCalculation:e=>e.length+1});}};E.ChildrenCache=oe;var pi=Symbol("PathScurry setAsCwd"),R=class{name;root;roots;parent;nocase;isCWD=!1;#t;#n;get dev(){return this.#n}#i;get mode(){return this.#i}#o;get nlink(){return this.#o}#r;get uid(){return this.#r}#d;get gid(){return this.#d}#f;get rdev(){return this.#f}#u;get blksize(){return this.#u}#h;get ino(){return this.#h}#m;get size(){return this.#m}#l;get blocks(){return this.#l}#a;get atimeMs(){return this.#a}#s;get mtimeMs(){return this.#s}#b;get ctimeMs(){return this.#b}#E;get birthtimeMs(){return this.#E}#y;get atime(){return this.#y}#g;get mtime(){return this.#g}#w;get ctime(){return this.#w}#p;get birthtime(){return this.#p}#O;#x;#v;#_;#S;#M;#e;#P;#T;#k;get parentPath(){return (this.parent||this).fullpath()}get path(){return this.parentPath}constructor(t,e=L,s,i,n,o,h){this.name=t,this.#O=n?ie(t):Ot(t),this.#e=e&rr,this.nocase=n,this.roots=i,this.root=s||this,this.#P=o,this.#v=h.fullpath,this.#S=h.relative,this.#M=h.relativePosix,this.parent=h.parent,this.parent?this.#t=this.parent.#t:this.#t=ai(h.fs);}get fs(){return this.#t}depth(){return this.#x!==void 0?this.#x:this.parent?this.#x=this.parent.depth()+1:this.#x=0}childrenCache(){return this.#P}resolve(t){if(!t)return this;let e=this.getRootString(t),i=t.substring(e.length).split(this.splitSep);return e?this.getRoot(e).#F(i):this.#F(i)}#F(t){let e=this;for(let s of t)e=e.child(s);return e}children(){let t=this.#P.get(this);if(t)return t;let e=Object.assign([],{provisional:0});return this.#P.set(this,e),this.#e&=~Je,e}child(t,e){if(t===""||t===".")return this;if(t==="..")return this.parent||this;let s=this.children(),i=this.nocase?ie(t):Ot(t);for(let a of s)if(a.#O===i)return a;let n=this.parent?this.sep:"",o=this.#v?this.#v+n+t:void 0,h=this.newChild(t,L,{...e,parent:this,fullpath:o});return this.canReaddir()||(h.#e|=z),s.push(h),h}relative(){if(this.isCWD)return "";if(this.#S!==void 0)return this.#S;let t=this.name,e=this.parent;if(!e)return this.#S=this.name;let s=e.relative();return s+(!s||!e.parent?"":this.sep)+t}relativePosix(){if(this.sep==="/")return this.relative();if(this.isCWD)return "";if(this.#M!==void 0)return this.#M;let t=this.name,e=this.parent;if(!e)return this.#M=this.fullpathPosix();let s=e.relativePosix();return s+(!s||!e.parent?"":"/")+t}fullpath(){if(this.#v!==void 0)return this.#v;let t=this.name,e=this.parent;if(!e)return this.#v=this.name;let i=e.fullpath()+(e.parent?this.sep:"")+t;return this.#v=i}fullpathPosix(){if(this.#_!==void 0)return this.#_;if(this.sep==="/")return this.#_=this.fullpath();if(!this.parent){let i=this.fullpath().replace(/\\/g,"/");return /^[a-z]:\//i.test(i)?this.#_=`//?/${i}`:this.#_=i}let t=this.parent,e=t.fullpathPosix(),s=e+(!e||!t.parent?"":"/")+this.name;return this.#_=s}isUnknown(){return (this.#e&D)===L}isType(t){return this[`is${t}`]()}getType(){return this.isUnknown()?"Unknown":this.isDirectory()?"Directory":this.isFile()?"File":this.isSymbolicLink()?"SymbolicLink":this.isFIFO()?"FIFO":this.isCharacterDevice()?"CharacterDevice":this.isBlockDevice()?"BlockDevice":this.isSocket()?"Socket":"Unknown"}isFile(){return (this.#e&D)===fi}isDirectory(){return (this.#e&D)===I}isCharacterDevice(){return (this.#e&D)===ci}isBlockDevice(){return (this.#e&D)===ui}isFIFO(){return (this.#e&D)===li}isSocket(){return (this.#e&D)===di}isSymbolicLink(){return (this.#e&it)===it}lstatCached(){return this.#e&ni?this:void 0}readlinkCached(){return this.#T}realpathCached(){return this.#k}readdirCached(){let t=this.children();return t.slice(0,t.provisional)}canReadlink(){if(this.#T)return !0;if(!this.parent)return !1;let t=this.#e&D;return !(t!==L&&t!==it||this.#e&se||this.#e&z)}calledReaddir(){return !!(this.#e&Je)}isENOENT(){return !!(this.#e&z)}isNamed(t){return this.nocase?this.#O===ie(t):this.#O===Ot(t)}async readlink(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=await this.#t.promises.readlink(this.fullpath()),s=(await this.parent.realpath())?.resolve(e);if(s)return this.#T=s}catch(e){this.#R(e.code);return}}readlinkSync(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=this.#t.readlinkSync(this.fullpath()),s=this.parent.realpathSync()?.resolve(e);if(s)return this.#T=s}catch(e){this.#R(e.code);return}}#z(t){this.#e|=Je;for(let e=t.provisional;e<t.length;e++){let s=t[e];s&&s.#C();}}#C(){this.#e&z||(this.#e=(this.#e|z)&St,this.#U());}#U(){let t=this.children();t.provisional=0;for(let e of t)e.#C();}#N(){this.#e|=ne,this.#j();}#j(){if(this.#e&Et)return;let t=this.#e;(t&D)===I&&(t&=St),this.#e=t|Et,this.#U();}#B(t=""){t==="ENOTDIR"||t==="EPERM"?this.#j():t==="ENOENT"?this.#C():this.children().provisional=0;}#A(t=""){t==="ENOTDIR"?this.parent.#j():t==="ENOENT"&&this.#C();}#R(t=""){let e=this.#e;e|=se,t==="ENOENT"&&(e|=z),(t==="EINVAL"||t==="UNKNOWN")&&(e&=St),this.#e=e,t==="ENOTDIR"&&this.parent&&this.parent.#j();}#G(t,e){return this.#$(t,e)||this.#D(t,e)}#D(t,e){let s=Ze(t),i=this.newChild(t.name,s,{parent:this}),n=i.#e&D;return n!==I&&n!==it&&n!==L&&(i.#e|=Et),e.unshift(i),e.provisional++,i}#$(t,e){for(let s=e.provisional;s<e.length;s++){let i=e[s];if((this.nocase?ie(t.name):Ot(t.name))===i.#O)return this.#V(t,i,s,e)}}#V(t,e,s,i){let n=e.name;return e.#e=e.#e&St|Ze(t),n!==t.name&&(e.name=t.name),s!==i.provisional&&(s===i.length-1?i.pop():i.splice(s,1),i.unshift(e)),i.provisional++,e}async lstat(){if((this.#e&z)===0)try{return this.#q(await this.#t.promises.lstat(this.fullpath())),this}catch(t){this.#A(t.code);}}lstatSync(){if((this.#e&z)===0)try{return this.#q(this.#t.lstatSync(this.fullpath())),this}catch(t){this.#A(t.code);}}#q(t){let{atime:e,atimeMs:s,birthtime:i,birthtimeMs:n,blksize:o,blocks:h,ctime:a,ctimeMs:l,dev:c,gid:u,ino:f,mode:p,mtime:g,mtimeMs:d,nlink:b,rdev:m,size:y,uid:_}=t;this.#y=e,this.#a=s,this.#p=i,this.#E=n,this.#u=o,this.#l=h,this.#w=a,this.#b=l,this.#n=c,this.#d=u,this.#h=f,this.#i=p,this.#g=g,this.#s=d,this.#o=b,this.#f=m,this.#m=y,this.#r=_;let v=Ze(t);this.#e=this.#e&St|v|ni,v!==L&&v!==I&&v!==it&&(this.#e|=Et);}#L=[];#c=!1;#H(t){this.#c=!1;let e=this.#L.slice();this.#L.length=0,e.forEach(s=>s(null,t));}readdirCB(t,e=!1){if(!this.canReaddir()){e?t(null,[]):queueMicrotask(()=>t(null,[]));return}let s=this.children();if(this.calledReaddir()){let n=s.slice(0,s.provisional);e?t(null,n):queueMicrotask(()=>t(null,n));return}if(this.#L.push(t),this.#c)return;this.#c=!0;let i=this.fullpath();this.#t.readdir(i,{withFileTypes:!0},(n,o)=>{if(n)this.#B(n.code),s.provisional=0;else {for(let h of o)this.#G(h,s);this.#z(s);}this.#H(s.slice(0,s.provisional));});}#I;async readdir(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();if(this.#I)await this.#I;else {let s=()=>{};this.#I=new Promise(i=>s=i);try{for(let i of await this.#t.promises.readdir(e,{withFileTypes:!0}))this.#G(i,t);this.#z(t);}catch(i){this.#B(i.code),t.provisional=0;}this.#I=void 0,s();}return t.slice(0,t.provisional)}readdirSync(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();try{for(let s of this.#t.readdirSync(e,{withFileTypes:!0}))this.#G(s,t);this.#z(t);}catch(s){this.#B(s.code),t.provisional=0;}return t.slice(0,t.provisional)}canReaddir(){if(this.#e&ri)return !1;let t=D&this.#e;return t===L||t===I||t===it}shouldWalk(t,e){return (this.#e&I)===I&&!(this.#e&ri)&&!t.has(this)&&(!e||e(this))}async realpath(){if(this.#k)return this.#k;if(!((ne|se|z)&this.#e))try{let t=await this.#t.promises.realpath(this.fullpath());return this.#k=this.resolve(t)}catch{this.#N();}}realpathSync(){if(this.#k)return this.#k;if(!((ne|se|z)&this.#e))try{let t=this.#t.realpathSync(this.fullpath());return this.#k=this.resolve(t)}catch{this.#N();}}[pi](t){if(t===this)return;t.isCWD=!1,this.isCWD=!0;let e=new Set([]),s=[],i=this;for(;i&&i.parent;)e.add(i),i.#S=s.join(this.sep),i.#M=s.join("/"),i=i.parent,s.push("..");for(i=t;i&&i.parent&&!e.has(i);)i.#S=void 0,i.#M=void 0,i=i.parent;}};E.PathBase=R;var Ct=class r extends R{sep="\\";splitSep=nr;constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}getRootString(t){return er.exec(t)?.[0]??re.win32.parse(t).root}getRoot(t){if(t=ii(t.toUpperCase()),t===this.root.name||/^[\\/]$/.test(t))return this.root;for(let[e,s]of Object.entries(this.roots))if(this.sameRoot(t,e))return this.roots[t]=s;return this.roots[t]=new At(t,{nocase:this.nocase,fs:this.fs}).root}sameRoot(t,e=this.root.name){return ii(t.toUpperCase())===e}};E.PathWin32=Ct;var Mt=class r extends R{splitSep="/";sep="/";constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}getRootString(t){return t.startsWith("/")?"/":""}getRoot(t){return this.root}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}};E.PathPosix=Mt;var kt=class{root;rootPath;roots;cwd;#t;#n;#i;nocase;#o;constructor(t=process.cwd(),e,s,{nocase:i,childrenCacheSize:n=16*1024,fs:o=_t}={}){this.#o=ai(o),(t instanceof URL||t.startsWith("file://"))&&(t=(0,Vn.fileURLToPath)(t));let h=e.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(h),this.#t=new xt,this.#n=new xt,this.#i=new oe(n);let a=h.substring(this.rootPath.length).split(s);if(a.length===1&&!a[0]&&a.pop(),i===void 0)throw new TypeError("must provide nocase setting to PathScurryBase ctor");this.nocase=i,this.root=this.newRoot(this.#o),this.roots[this.rootPath]=this.root;let l=this.root,c=a.length-1,u=e.sep,f=this.rootPath,p=!1;for(let g of a){let d=c--;l=l.child(g,{relative:new Array(d).fill("..").join(u),relativePosix:new Array(d).fill("..").join("/"),fullpath:f+=(p?"":u)+g}),p=!0;}this.cwd=l;}depth(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.depth()}childrenCache(){return this.#i}resolve(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#t.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpath();return this.#t.set(e,i),i}resolvePosix(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#n.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpathPosix();return this.#n.set(e,i),i}relative(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relative()}relativePosix(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relativePosix()}basename(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.name}dirname(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),(t.parent||t).fullpath()}async readdir(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s}=e;if(t.canReaddir()){let i=await t.readdir();return s?i:i.map(n=>n.name)}else return []}readdirSync(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0}=e;return t.canReaddir()?s?t.readdirSync():t.readdirSync().map(i=>i.name):[]}async lstat(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstat()}lstatSync(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstatSync()}async readlink(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.readlink();return e?s:s?.fullpath()}readlinkSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.readlinkSync();return e?s:s?.fullpath()}async realpath(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.realpath();return e?s:s?.fullpath()}realpathSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.realpathSync();return e?s:s?.fullpath()}async walk(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set,l=(u,f)=>{a.add(u),u.readdirCB((p,g)=>{if(p)return f(p);let d=g.length;if(!d)return f();let b=()=>{--d===0&&f();};for(let m of g)(!n||n(m))&&h.push(s?m:m.fullpath()),i&&m.isSymbolicLink()?m.realpath().then(y=>y?.isUnknown()?y.lstat():y).then(y=>y?.shouldWalk(a,o)?l(y,b):b()):m.shouldWalk(a,o)?l(m,b):b();},!0);},c=t;return new Promise((u,f)=>{l(c,p=>{if(p)return f(p);u(h);});})}walkSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set([t]);for(let l of a){let c=l.readdirSync();for(let u of c){(!n||n(u))&&h.push(s?u:u.fullpath());let f=u;if(u.isSymbolicLink()){if(!(i&&(f=u.realpathSync())))continue;f.isUnknown()&&f.lstatSync();}f.shouldWalk(a,o)&&a.add(f);}}return h}[Symbol.asyncIterator](){return this.iterate()}iterate(t=this.cwd,e={}){return typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd),this.stream(t,e)[Symbol.asyncIterator]()}[Symbol.iterator](){return this.iterateSync()}*iterateSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e;(!n||n(t))&&(yield s?t:t.fullpath());let h=new Set([t]);for(let a of h){let l=a.readdirSync();for(let c of l){(!n||n(c))&&(yield s?c:c.fullpath());let u=c;if(c.isSymbolicLink()){if(!(i&&(u=c.realpathSync())))continue;u.isUnknown()&&u.lstatSync();}u.shouldWalk(h,o)&&h.add(u);}}}stream(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new si.Minipass({objectMode:!0});(!n||n(t))&&h.write(s?t:t.fullpath());let a=new Set,l=[t],c=0,u=()=>{let f=!1;for(;!f;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=(b,m,y=!1)=>{if(b)return h.emit("error",b);if(i&&!y){let _=[];for(let v of m)v.isSymbolicLink()&&_.push(v.realpath().then(S=>S?.isUnknown()?S.lstat():S));if(_.length){Promise.all(_).then(()=>g(null,m,!0));return}}for(let _ of m)_&&(!n||n(_))&&(h.write(s?_:_.fullpath())||(f=!0));c--;for(let _ of m){let v=_.realpathCached()||_;v.shouldWalk(a,o)&&l.push(v);}f&&!h.flowing?h.once("drain",u):d||u();},d=!0;p.readdirCB(g,!0),d=!1;}};return u(),h}streamSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new si.Minipass({objectMode:!0}),a=new Set;(!n||n(t))&&h.write(s?t:t.fullpath());let l=[t],c=0,u=()=>{let f=!1;for(;!f;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=p.readdirSync();for(let d of g)(!n||n(d))&&(h.write(s?d:d.fullpath())||(f=!0));c--;for(let d of g){let b=d;if(d.isSymbolicLink()){if(!(i&&(b=d.realpathSync())))continue;b.isUnknown()&&b.lstatSync();}b.shouldWalk(a,o)&&l.push(b);}}f&&!h.flowing&&h.once("drain",u);};return u(),h}chdir(t=this.cwd){let e=this.cwd;this.cwd=typeof t=="string"?this.cwd.resolve(t):t,this.cwd[pi](e);}};E.PathScurryBase=kt;var At=class extends kt{sep="\\";constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;typeof t=="string"&&!t.startsWith("file://")&&(t=t.replace(sr,"").replace(ir,"\\")),super(t,re.win32,"\\",{...e,nocase:s}),this.nocase=s;for(let i=this.cwd;i;i=i.parent)i.nocase=this.nocase;}parseRootPath(t){return re.win32.parse(t).root.toUpperCase()}newRoot(t){return new Ct(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")||t.startsWith("\\")||/^[a-z]:(\/|\\)/i.test(t)}};E.PathScurryWin32=At;var Rt=class extends kt{sep="/";constructor(t=process.cwd(),e={}){let{nocase:s=!1}=e;super(t,re.posix,"/",{...e,nocase:s}),this.nocase=s;}parseRootPath(t){return "/"}newRoot(t){return new Mt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")}};E.PathScurryPosix=Rt;var he=class extends Rt{constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;super(t,{...e,nocase:s});}};E.PathScurryDarwin=he;E.Path=process.platform==="win32"?Ct:Mt;E.PathScurry=process.platform==="win32"?At:process.platform==="darwin"?he:Rt;});var ts=C(le=>{"use strict";Object.defineProperty(le,"__esModule",{value:!0});le.Pattern=void 0;var or=Y(),hr=r=>r.length>=1,ar=r=>r.length>=1,lr=Symbol.for("nodejs.util.inspect.custom"),Qe=class r{#t;#n;#i;length;#o;#r;#d;#f;#u;#h;#m=!0;constructor(t,e,s,i){if(!hr(t))throw new TypeError("empty pattern list");if(!ar(e))throw new TypeError("empty glob list");if(e.length!==t.length)throw new TypeError("mismatched pattern list and glob list lengths");if(this.length=t.length,s<0||s>=this.length)throw new TypeError("index out of range");if(this.#t=t,this.#n=e,this.#i=s,this.#o=i,this.#i===0){if(this.isUNC()){let n=this.#l()?6:4,o=this.#t.slice(0,n),h=this.#n.slice(0,n),a=this.#t.slice(n),l=this.#n.slice(n);a[0]===""&&(a.shift(),l.shift());let c=[...o,""].join("/"),u=[...h,""].join("/");this.#t=[c,...a],this.#n=[u,...l],this.length=this.#t.length;}else if(this.isDrive()||this.isAbsolute()){let[n,...o]=this.#t,[h,...a]=this.#n;o[0]===""&&(o.shift(),a.shift());let l=`${n}/`,c=`${h}/`;this.#t=[l,...o],this.#n=[c,...a],this.length=this.#t.length;}}}[lr](){return `Pattern <${this.#n.slice(this.#i).join("/")}>`}pattern(){return this.#t[this.#i]}isString(){return typeof this.#t[this.#i]=="string"}isGlobstar(){return this.#t[this.#i]===or.GLOBSTAR}isMatcher(){return typeof this.#t[this.#i]=="object"}globString(){return this.#d=this.#d||(this.#i===0?this.isAbsolute()?this.#n[0]+this.#n.slice(1).join("/"):this.#n.join("/"):this.#n.slice(this.#i).join("/"))}hasMore(){return this.length>this.#i+1}rest(){return this.#r!==void 0?this.#r:this.hasMore()?(this.#r=new r(this.#t,this.#n,this.#i+1,this.#o),this.#r.#h=this.#h,this.#r.#u=this.#u,this.#r.#f=this.#f,this.#r):this.#r=null}#l(){let t=this.#t;return t[2]==="?"&&typeof t[3]=="string"&&/^unc$/i.test(t[3])}isUNC(){let t=this.#t,e=this.#l()?4:2;return this.#u!==void 0?this.#u:this.#u=this.#o==="win32"&&this.#i===0&&t[0]===""&&t[1]===""&&typeof t[e]=="string"&&!!t[e]&&typeof t[e+1]=="string"&&!!t[e+1]}isDrive(){let t=this.#t;return this.#f!==void 0?this.#f:this.#f=this.#o==="win32"&&this.#i===0&&this.length>1&&typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0])}isAbsolute(){let t=this.#t;return this.#h!==void 0?this.#h:this.#h=t[0]===""&&t.length>1||this.isDrive()||this.isUNC()}root(){let t=this.#t[0];return typeof t=="string"&&this.isAbsolute()&&this.#i===0?t:""}checkFollowGlobstar(){return !(this.#i===0||!this.isGlobstar()||!this.#m)}markFollowGlobstar(){return this.#i===0||!this.isGlobstar()||!this.#m?!1:(this.#m=!1,!0)}};le.Pattern=Qe;});var is=C(ce=>{"use strict";Object.defineProperty(ce,"__esModule",{value:!0});ce.Ignore=void 0;var es=Y(),cr=ts(),ur=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",ss=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(t,{nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,platform:h=ur,root:a,windowsPathsNoEscape:l,allowWindowsEscape:c,braceExpandMax:u=1e4},f){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=h,l=!!l||c===!1,this.mmopts={braceExpandMax:u,dot:!0,nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,optimizationLevel:2,platform:h,nocomment:!0,nonegate:!0,windowsPathsNoEscape:l};let p=f?.resolve(a??"/").fullpath()??"/";this.slashRoot=(0,es.escape)(p.replace(/\\/g,"/").replace(/\/$/,""),{magicalBraces:!0,windowsPathsNoEscape:l});for(let g of t)this.add(g);}add(t){let e=new es.Minimatch(t,this.mmopts);for(let s=0;s<e.set.length;s++){let i=e.set[s],n=e.globParts[s];if(!i||!n)throw new Error("invalid pattern object");for(;i[0]==="."&&n[0]===".";)i.shift(),n.shift();let o=new cr.Pattern(i,n,0,this.platform),h=o.root()==="/"?`${this.slashRoot}/${o.rest()?.globString()??""}`:o.globString(),a=new es.Minimatch(h,this.mmopts),l=n[n.length-1]==="**",c=o.isAbsolute();c?this.absolute.push(a):this.relative.push(a),l&&(c?this.absoluteChildren.push(a):this.relativeChildren.push(a));}}ignored(t){let e=t.fullpath(),s=`${e}/`,i=t.relative()||".",n=`${i}/`;for(let o of this.relative)if(o.match(i)||o.match(n))return !0;for(let o of this.absolute)if(o.match(e)||o.match(s))return !0;return !1}childrenIgnored(t){let e=`${t.fullpath()}/`,s=`${t.relative()||"."}/`;for(let i of this.relativeChildren)if(i.match(s))return !0;for(let i of this.absoluteChildren)if(i.match(e))return !0;return !1}};ce.Ignore=ss;});var wi=C($=>{"use strict";Object.defineProperty($,"__esModule",{value:!0});$.Processor=$.SubWalks=$.MatchRecord=$.HasWalkedCache=void 0;var gi=Y(),ue=class r{parent;store;constructor(t){this.parent=t;}copy(){return new r(this)}#t(t){let e=this.store?.get(t);return e||!this.parent?e:this.parent.#t(t)}hasWalked(t,e){return !!this.#t(t.fullpath())?.has(e.globString())}storeWalked(t,e){let s=t.fullpath(),i=this.#t(s);i?i.add(e.globString()):(this.store??=new Map).set(s,new Set([e.globString()]));}};$.HasWalkedCache=ue;var fe=class r{static ABSOLUTE=2;static IF_DIR=1;store=new Map;add(t,e,s){let i=(e?r.ABSOLUTE:0)|(s?r.IF_DIR:0),n=this.store.get(t);this.store.set(t,n===void 0?i:i&n);}};$.MatchRecord=fe;var de=class{store=new Map;add(t,e){if(!t.canReaddir())return;let s=this.store.get(t);s?s.find(i=>i.globString()===e.globString())||s.push(e):this.store.set(t,[e]);}get(t){let e=this.store.get(t);if(!e)throw new Error("attempting to walk unknown path");return e}entries(){return this.keys().map(t=>[t,this.store.get(t)])}keys(){return [...this.store.keys()].filter(t=>t.canReaddir())}};$.SubWalks=de;var ns=class r{hasWalkedCache;matches=new fe;subwalks=new de;patterns;follow;dot;opts;constructor(t,e){this.opts=t,this.follow=!!t.follow,this.dot=!!t.dot,this.hasWalkedCache=e?e.copy():new ue;}processPatterns(t,e){this.patterns=e;let s=e.map(i=>[t,i]);for(let[i,n]of s){this.hasWalkedCache.storeWalked(i,n);let o=n.root(),h=n.isAbsolute()&&this.opts.absolute!==!1;if(o){i=i.resolve(o==="/"&&this.opts.root!==void 0?this.opts.root:o);let u=n.rest();if(u)n=u;else {this.matches.add(i,!0,!1);continue}}if(i.isENOENT())continue;let a,l,c=!1;for(;typeof(a=n.pattern())=="string"&&(l=n.rest());)i=i.resolve(a),n=l,c=!0;if(a=n.pattern(),l=n.rest(),c){if(this.hasWalkedCache.hasWalked(i,n))continue;this.hasWalkedCache.storeWalked(i,n);}if(typeof a=="string"){let u=a===".."||a===""||a===".";this.matches.add(i.resolve(a),h,u);continue}else if(a===gi.GLOBSTAR){(!i.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(i,n);let u=l?.pattern(),f=l?.rest();if(!l||(u===""||u===".")&&!f)this.matches.add(i,h,u===""||u===".");else if(u===".."){let p=i.parent||i;f?this.hasWalkedCache.hasWalked(p,f)||this.subwalks.add(p,f):this.matches.add(p,h,!0);}}else typeof a=="object"&&this.subwalks.add(i,n);}return this}subwalkTargets(){return this.subwalks.keys()}child(){return new r(this.opts,this.hasWalkedCache)}filterEntries(t,e){let s=this.subwalks.get(t),i=this.child();for(let n of e)for(let o of s){let h=o.isAbsolute(),a=o.pattern(),l=o.rest();a===gi.GLOBSTAR?i.testGlobstar(n,o,l,h):typeof a=="object"?i.testMatcher(n,a,l,h):i.testString(n,a,l,h);}return i}testGlobstar(t,e,s,i){if((this.dot||!t.name.startsWith("."))&&(e.hasMore()||this.matches.add(t,i,!1),t.canReaddir()&&(this.follow||!t.isSymbolicLink()?this.subwalks.add(t,e):t.isSymbolicLink()&&(s&&e.checkFollowGlobstar()?this.subwalks.add(t,s):e.markFollowGlobstar()&&this.subwalks.add(t,e)))),s){let n=s.pattern();if(typeof n=="string"&&n!==".."&&n!==""&&n!==".")this.testString(t,n,s.rest(),i);else if(n===".."){let o=t.parent||t;this.subwalks.add(o,s);}else typeof n=="object"&&this.testMatcher(t,n,s.rest(),i);}}testMatcher(t,e,s,i){e.testUnchecked(t.name)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}testString(t,e,s,i){t.isNamed(e)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}};$.Processor=ns;});var yi=C(Q=>{"use strict";Object.defineProperty(Q,"__esModule",{value:!0});Q.GlobStream=Q.GlobWalker=Q.GlobUtil=void 0;var fr=Ye(),bi=is(),rs=wi(),{ABSOLUTE:pe,IF_DIR:me}=rs.MatchRecord,dr=(r,t,e)=>typeof r=="string"?new bi.Ignore([r],t,e):Array.isArray(r)?new bi.Ignore(r,t,e):r,Pt=class{path;patterns;opts;seen=new Set;paused=!1;aborted=!1;#t=[];#n;#i;signal;maxDepth;includeChildMatches;constructor(t,e,s){if(this.patterns=t,this.path=e,this.opts=s,this.#i=!s.posix&&s.platform==="win32"?"\\":"/",this.includeChildMatches=s.includeChildMatches!==!1,(s.ignore||!this.includeChildMatches)&&(this.#n=dr(s.ignore??[],s,e),!this.includeChildMatches&&typeof this.#n.add!="function")){let i="cannot ignore child matches, ignore lacks add() method.";throw new Error(i)}this.maxDepth=s.maxDepth||1/0,s.signal&&(this.signal=s.signal,this.signal.addEventListener("abort",()=>{this.#t.length=0;}));}#o(t){return this.seen.has(t)||!!this.#n?.ignored?.(t)}#r(t){return !!this.#n?.childrenIgnored?.(t)}pause(){this.paused=!0;}resume(){if(this.signal?.aborted)return;this.paused=!1;let t;for(;!this.paused&&(t=this.#t.shift());)t();}onResume(t){this.paused?this.#t.push(t):t();}async matchCheck(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||await t.realpath(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?await i.lstat():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=await o.realpath();h&&(h.isUnknown()||this.opts.stat)&&await h.lstat();}return this.matchCheckTest(o,e)}matchCheckTest(t,e){return t&&(this.maxDepth===1/0||t.depth()<=this.maxDepth)&&(!e||t.canReaddir())&&(!this.opts.nodir||!t.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!t.isSymbolicLink()||!t.realpathCached()?.isDirectory())&&!this.#o(t)?t:void 0}matchCheckSync(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||t.realpathSync(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?i.lstatSync():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=o.realpathSync();h&&(h?.isUnknown()||this.opts.stat)&&h.lstatSync();}return this.matchCheckTest(o,e)}matchFinish(t,e){this.#o(t)||this.#d(t,e);}#d(t,e){if(!this.includeChildMatches&&this.#n?.add){let n=`${t.relativePosix()}/**`;this.#n.add(n);}let s=this.opts.absolute===void 0?e:this.opts.absolute;this.seen.add(t);let i=this.opts.mark&&t.isDirectory()?this.#i:"";if(this.opts.withFileTypes)this.matchEmit(t);else if(s){let n=this.opts.posix?t.fullpathPosix():t.fullpath();this.matchEmit(n+i);}else {let n=this.opts.posix?t.relativePosix():t.relative(),o=this.opts.dotRelative&&!n.startsWith(`..${this.#i}`)?`.${this.#i}`:"";this.matchEmit(n?o+n+i:`.${i}`);}}async match(t,e,s){let i=await this.matchCheck(t,s);i&&this.matchFinish(i,e);}matchSync(t,e,s){let i=this.matchCheckSync(t,s);i&&this.#d(i,e);}walkCB(t,e,s){if(this.signal?.aborted)return s();this.walkCB2(t,e,new rs.Processor(this.opts),s);}walkCB2(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#o(h)||(n++,this.match(h,!!(a&pe),!!(a&me)).then(()=>o()));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirCached();h.calledReaddir()?this.walkCB3(h,a,s,o):h.readdirCB((l,c)=>this.walkCB3(h,c,s,o),!0);}o();}walkCB3(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#o(a)||(o++,this.match(a,!!(l&pe),!!(l&me)).then(()=>h()));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2(a,l,n.child(),h);h();}walkCBSync(t,e,s){if(this.signal?.aborted)return s();this.walkCB2Sync(t,e,new rs.Processor(this.opts),s);}walkCB2Sync(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2Sync(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#o(h)||this.matchSync(h,!!(a&pe),!!(a&me));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirSync();this.walkCB3Sync(h,a,s,o);}o();}walkCB3Sync(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#o(a)||this.matchSync(a,!!(l&pe),!!(l&me));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2Sync(a,l,n.child(),h);h();}};Q.GlobUtil=Pt;var os=class extends Pt{matches=[];constructor(t,e,s){super(t,e,s);}matchEmit(t){this.matches.push(t);}async walk(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&await this.path.lstat(),await new Promise((t,e)=>{this.walkCB(this.path,this.patterns,()=>{this.signal?.aborted?e(this.signal.reason):t(this.matches);});}),this.matches}walkSync(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>{if(this.signal?.aborted)throw this.signal.reason}),this.matches}};Q.GlobWalker=os;var hs=class extends Pt{results;constructor(t,e,s){super(t,e,s),this.results=new fr.Minipass({signal:this.signal,objectMode:!0}),this.results.on("drain",()=>this.resume()),this.results.on("resume",()=>this.resume());}matchEmit(t){this.results.write(t),this.results.flowing||this.pause();}stream(){let t=this.path;return t.isUnknown()?t.lstat().then(()=>{this.walkCB(t,this.patterns,()=>this.results.end());}):this.walkCB(t,this.patterns,()=>this.results.end()),this.results}streamSync(){return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>this.results.end()),this.results}};Q.GlobStream=hs;});var ls=C(be=>{"use strict";Object.defineProperty(be,"__esModule",{value:!0});be.Glob=void 0;var pr=Y(),mr=require$$5$3,ge=mi(),gr=ts(),we=yi(),wr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",as=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,e){if(!e)throw new TypeError("glob options required");if(this.withFileTypes=!!e.withFileTypes,this.signal=e.signal,this.follow=!!e.follow,this.dot=!!e.dot,this.dotRelative=!!e.dotRelative,this.nodir=!!e.nodir,this.mark=!!e.mark,e.cwd?(e.cwd instanceof URL||e.cwd.startsWith("file://"))&&(e.cwd=(0,mr.fileURLToPath)(e.cwd)):this.cwd="",this.cwd=e.cwd||"",this.root=e.root,this.magicalBraces=!!e.magicalBraces,this.nobrace=!!e.nobrace,this.noext=!!e.noext,this.realpath=!!e.realpath,this.absolute=e.absolute,this.includeChildMatches=e.includeChildMatches!==!1,this.noglobstar=!!e.noglobstar,this.matchBase=!!e.matchBase,this.maxDepth=typeof e.maxDepth=="number"?e.maxDepth:1/0,this.stat=!!e.stat,this.ignore=e.ignore,this.withFileTypes&&this.absolute!==void 0)throw new Error("cannot set absolute and withFileTypes:true");let s=typeof t=="string"?[t]:t;if(this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(s=s.map(l=>l.replace(/\\/g,"/"))),this.matchBase){if(e.noglobstar)throw new TypeError("base matching requires globstar");s=s.map(l=>l.includes("/")?l:`./**/${l}`);}if(this.pattern=s,this.platform=e.platform||wr,this.opts={...e,platform:this.platform},e.scurry){if(this.scurry=e.scurry,e.nocase!==void 0&&e.nocase!==e.scurry.nocase)throw new Error("nocase option contradicts provided scurry option")}else {let l=e.platform==="win32"?ge.PathScurryWin32:e.platform==="darwin"?ge.PathScurryDarwin:e.platform?ge.PathScurryPosix:ge.PathScurry;this.scurry=new l(this.cwd,{nocase:e.nocase,fs:e.fs});}this.nocase=this.scurry.nocase;let i=this.platform==="darwin"||this.platform==="win32",n={braceExpandMax:1e4,...e,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},o=this.pattern.map(l=>new pr.Minimatch(l,n)),[h,a]=o.reduce((l,c)=>(l[0].push(...c.set),l[1].push(...c.globParts),l),[[],[]]);this.patterns=h.map((l,c)=>{let u=a[c];if(!u)throw new Error("invalid pattern object");return new gr.Pattern(l,u,0,this.platform)});}async walk(){return await new we.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new we.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}stream(){return new we.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).stream()}streamSync(){return new we.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).streamSync()}iterateSync(){return this.streamSync()[Symbol.iterator]()}[Symbol.iterator](){return this.iterateSync()}iterate(){return this.stream()[Symbol.asyncIterator]()}[Symbol.asyncIterator](){return this.iterate()}};be.Glob=as;});var cs=C(ye=>{"use strict";Object.defineProperty(ye,"__esModule",{value:!0});ye.hasMagic=void 0;var br=Y(),yr=(r,t={})=>{for(let e of Array.isArray(r)?r:[r])if(new br.Minimatch(e,t).hasMagic())return !0;return !1};ye.hasMagic=yr;});Object.defineProperty(exports,"__esModule",{value:true});exports.glob=exports.sync=exports.iterate=exports.iterateSync=exports.stream=exports.streamSync=exports.Ignore=exports.hasMagic=exports.Glob=exports.unescape=exports.escape=void 0;exports.globStreamSync=Tt;exports.globStream=us;exports.globSync=fs;exports.globIterateSync=Ft;exports.globIterate=ds;var Si=Y(),nt=ls(),Sr=cs(),_i=Y();Object.defineProperty(exports,"escape",{enumerable:true,get:function(){return _i.escape}});Object.defineProperty(exports,"unescape",{enumerable:true,get:function(){return _i.unescape}});var vr=ls();Object.defineProperty(exports,"Glob",{enumerable:true,get:function(){return vr.Glob}});var _r=cs();Object.defineProperty(exports,"hasMagic",{enumerable:true,get:function(){return _r.hasMagic}});var Er=is();Object.defineProperty(exports,"Ignore",{enumerable:true,get:function(){return Er.Ignore}});function Tt(r,t={}){return new nt.Glob(r,t).streamSync()}function us(r,t={}){return new nt.Glob(r,t).stream()}function fs(r,t={}){return new nt.Glob(r,t).walkSync()}async function vi(r,t={}){return new nt.Glob(r,t).walk()}function Ft(r,t={}){return new nt.Glob(r,t).iterateSync()}function ds(r,t={}){return new nt.Glob(r,t).iterate()}exports.streamSync=Tt;exports.stream=Object.assign(us,{sync:Tt});exports.iterateSync=Ft;exports.iterate=Object.assign(ds,{sync:Ft});exports.sync=Object.assign(fs,{stream:Tt,iterate:Ft});exports.glob=Object.assign(vi,{glob:vi,globSync:fs,sync:exports.sync,globStream:us,stream:exports.stream,globStreamSync:Tt,streamSync:exports.streamSync,globIterate:ds,iterate:exports.iterate,globIterateSync:Ft,iterateSync:exports.iterateSync,Glob:nt.Glob,hasMagic:Sr.hasMagic,escape:Si.escape,unescape:Si.unescape});exports.glob.glob=exports.glob;
+`)},Re=class{gen;threads=[];match=!1;runs=[];ids=[];constructor(t){this.gen=t;}get dead(){return !this.threads.length&&!this.match&&!this.runs.length}},Ts=(r,t)=>r.ids.length!==t.ids.length||r.runs.length!==t.runs.length||r.ids.some((e,s)=>e!==t.ids[s])?!1:r.runs.every(e=>t.runs.some(s=>s.neg===e.neg&&Ts(s.state,e.state))),xs=r=>({has:new Float64Array(r),seen:new Float64Array(r),gen:0}),dt=class{dots;dotStart;#t;constructor(t,e,s){this.dots=t,this.dotStart=e,this.#t=s;}state(){return new Re(++this.#t.gen)}done(t){return t.ids=t.threads.map(e=>e.id).sort((e,s)=>e-s),t.match&&t.ids.unshift(Ae.id),t}#n(t,e){let{seen:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,!0)}#i(t,e){let{has:s}=this.#t;return s[e.id]===t.gen?!1:(s[e.id]=t.gen,t.threads.push(e),!0)}restricted(t,e){return e&&(this.dots||this.dotStart&&t===0)}add(t,e,s,i){switch(e.t){case "split":if(!this.#n(t,e))return;for(let o of e.out)this.add(t,o,s,i);return;case "neg":if(!this.#n(t,e))return;let n=this.state();return this.add(n,e.sub,s,!1),this.done(n),this.addRun(t,{t:"run",neg:e,state:n},s,i);case "star":if(this.restricted(s,i))return;this.#i(t,e)&&this.add(t,e.next,s,i);return;case "match":t.match=!0;return;default:this.#i(t,e);}}addRun(t,e,s,i){for(let n of t.runs)if(n.neg===e.neg&&Ts(n.state,e.state))return;t.runs.push(e),e.state.match||this.add(t,e.neg.next,s,i);}step(t,e,s,i){let n=this.state();for(let o of t.threads)switch(o.t){case "lit":Fe(o,e)&&this.add(n,o.next,s+1,i);break;case "any":this.restricted(s,i)||this.add(n,o.next,s+1,i);break;case "class":!this.restricted(s,i)&&o.re.test(e)&&this.add(n,o.next,s+1,i);break;case "star":this.restricted(s,i)||this.add(n,o,s+1,i);}if(!this.restricted(s,i))for(let o of t.runs){if(o.state.dead){this.addRun(n,o,s+1,i);continue}let h=this.step(o.state,e,s,!1);this.addRun(n,{t:"run",neg:o.neg,state:h},s+1,i);}return this.done(n)}},Fs=r=>{let t=r.ids.join();if(!r.runs.length)return t;let e=r.runs.map(s=>`${s.neg.id}(${Fs(s.state)})`);return `${t}|${e.sort().join("|")}`},en=1<<18,Pe=class{#t;#n=new Map;#i=0;#o;#r;#d;#f;constructor(t,e){this.#t=t,this.#d=new dt(!1,!1,e),this.#f=new dt(!1,!0,e);}#u(t){return {state:t,match:t.match,dead:t.dead,next:new Map}}#h(t){let e=Fs(t),s=this.#n.get(e);if(s)return s;this.#i>en&&this.#m();let i=this.#u(t);return this.#n.set(e,i),this.#i+=e.length+1,i}#m(){this.#n.clear(),this.#i=0,this.#o=void 0,this.#r=void 0;}start(t){if(t){if(this.#r)return this.#r;let s=this.#f.state();return this.#f.add(s,this.#t,0,!0),this.#r=this.#u(this.#f.done(s))}if(this.#o)return this.#o;let e=this.#d.state();return this.#d.add(e,this.#t,0,!0),this.#o=this.#h(this.#d.done(e))}next(t,e){let s=e.charCodeAt(0),i=s<128?void 0:t.next.get(e);if(i)return i;let n=t===this.#r?this.#h(this.#f.step(t.state,e,0,!0)):this.#h(this.#d.step(t.state,e,1,!0));return s<128?(t.ascii||(t.ascii=new Array(128),this.#i+=128),t.ascii[s]=n):t.next.set(e,n),this.#i++,n}},sn=r=>{let t=[];for(let e=r;e.t!=="match";e=e.next){if(e.t==="split"||e.t==="neg")return;t.push(e);}return t},nn=(r,t,e,s)=>{let i=0,n=e,o=-1,h=0;for(;n<s;){let a=r[i];if(a?.t==="star"){o=i++,h=n;continue}let l=t[n];if(a&&(a.t==="any"||a.t==="lit"&&Fe(a,l)||a.t==="class"&&a.re.test(l))){i++,n++;continue}if(o===-1)return !1;i=o+1,n=++h;}for(;r[i]?.t==="star";)i++;return i===r.length},js=r=>{let t=0,e=0;for(let s of r){let[i,n]=rn(s);t+=i,e+=n;}return [t,e]},rn=r=>{if(r.t==="star")return [0,1/0];if(r.t!=="ext")return [1,1];if(r.type==="!")return [0,1/0];let t=r.alts.map(js),e=Math.min(...t.map(n=>n[0])),s=Math.max(...t.map(n=>n[1])),i=s===0?0:1/0;return r.type==="@"?[e,s]:r.type==="?"?[0,s]:r.type==="*"?[0,i]:[e,i]},Cs=(r,t,e)=>{for(let s=0;s<r.length;s++)if(!Fe(r[s],t[e+s]))return !1;return !0},on=/[/\ud800-\udfff]/,hn=/[\ud800-\udfff]/,Lt=r=>hn.test(r)?[...r]:r,Ms=r=>{if(r.includes("/"))throw new Error("can only match a single path portion, got: "+r)},Te=class{pattern;options;#t;#n;#i;#o;#r;#d=!1;#f;#u;#h=!1;#m=0;#l=1/0;#a=[];#s=[];#b;#E;#y=!1;#g;#w;constructor(t,e={}){if(t.includes("/"))throw new Error("can only match a single path portion, got pattern: "+t);this.pattern=t,this.options=e;let{nocase:s=!1,noext:i=!1,normalize:n}=e;this.#w=n===!0?"NFC":n||void 0;let o=/^[?*+@]\(\)$/.test(t),h=Ji(t,s,i||o,this.#w,e.rangeMark),[a]=Rs(h,Zi(h),0,h.length,!0);this.#w&&(a=Ps(a,this.#w));let[l,c]=Qi(a,s);if(this.#t=l,this.#n=c,a.every(u=>u.t==="lit"))this.#r=a.map(u=>u.ch).join(""),this.#d=s;else {let u=g=>g.t!=="lit"?void 0:s?{ch:g.ch,re:As(g.ch)}:{ch:g.ch};for(let g of a){let d=u(g);if(!d)break;this.#a.push(d);}for(let g=a.length-1;g>=0;g--){let d=u(a[g]);if(!d)break;this.#s.unshift(d);}this.#y=!!(this.#a.length||this.#s.length),s||(this.#b=this.#a.map(g=>g.ch).join(""),this.#E=this.#s.map(g=>g.ch).join("")),this.#u=sn(this.#t)?.slice(this.#a.length,-this.#s.length||void 0),this.#h=!!this.#u?.every(g=>g.t==="star"||g.t==="any");let[f,p]=js(a);this.#m=f,this.#l=p;}}test(t){return this.#w?(Ms(t),this.#p(t.normalize(this.#w))):on.test(t)?(Ms(t),this.#p(t,[...t])):this.#p(t,t)}testUnchecked(t){return this.#p(this.#w?t.normalize(this.#w):t)}#p(t,e){if(this.#r!==void 0)return this.#d?(this.#f??=ks(this.#r)).test(t):t===this.#r;let s=this.#m,i=this.#l;if(e===void 0){let c=t.length,u=c+1>>1;if(c<s||u>i)return !1;(u<s||c>i)&&(e=Lt(t));}if(e!==void 0&&(e.length<s||e.length>i))return !1;let n=this.#a.length;if(this.#y)if(this.#b!==void 0&&this.#E!==void 0){if(!t.startsWith(this.#b)||!t.endsWith(this.#E))return !1}else {e??=Lt(t);let c=e.length-this.#s.length;if(!Cs(this.#a,e,0)||!Cs(this.#s,e,c))return !1}let o=!this.options.dot&&t.startsWith(".");if(this.#u){if(t==="."||t===".."||o&&!n)return !1;if(this.#h)return !0;e??=Lt(t);let c=e.length-this.#s.length;return nn(this.#u,e,n,c)}if(e??=Lt(t),t==="."||t===".."){this.#i??=xs(this.#n);let c=this.#o??=new dt(!0,!1,this.#i),u=c.state();c.add(u,this.#t,0,!0);let f=c.done(u);for(let p=0;p<e.length;p++)f=c.step(f,e[p],p,!0);return f.match}this.#i??=xs(this.#n);let h=this.#g??=new Pe(this.#t,this.#i),a=h.start(o),l=e===t;for(let c=0;c<e.length;c++){if(a.dead)return !1;let u=l?t.charCodeAt(c):e[c].charCodeAt(0);a=a.ascii?.[u]??h.next(a,e[c]);}return a.match}toString(){return tn(this.#t)}};Wt.Matcher=Te;});var Ds=C(zt=>{"use strict";Object.defineProperty(zt,"__esModule",{value:!0});zt.assertValidPattern=void 0;var an=1024*64,ln=r=>{if(typeof r!="string")throw new TypeError("invalid pattern");if(r.length>an)throw new TypeError("pattern is too long")};zt.assertValidPattern=ln;});var je=C(Bt=>{"use strict";Object.defineProperty(Bt,"__esModule",{value:!0});Bt.escape=void 0;var cn=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!1}={})=>e?t?r.replace(/[?*()[\]{}]/g,"[$&]"):r.replace(/[?*()[\]\\{}]/g,"\\$&"):t?r.replace(/[?*()[\]]/g,"[$&]"):r.replace(/[?*()[\]\\]/g,"\\$&");Bt.escape=cn;});var Ne=C(Gt=>{"use strict";Object.defineProperty(Gt,"__esModule",{value:!0});Gt.unescape=void 0;var un=(r,{windowsPathsNoEscape:t=!1,magicalBraces:e=!0}={})=>e?t?r.replace(/\[([^/\\])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\])\]/g,"$1$2").replace(/\\([^/])/g,"$1"):t?r.replace(/\[([^/\\{}])\]/g,"$1"):r.replace(/((?!\\).|^)\[([^/\\{}])\]/g,"$1$2").replace(/\\([^/{}])/g,"$1");Gt.unescape=un;});var Y=C(w=>{"use strict";Object.defineProperty(w,"__esModule",{value:!0});w.unescape=w.escape=w.Minimatch=w.match=w.braceExpand=w.defaults=w.filter=w.GLOBSTAR=w.sep=w.minimatch=void 0;var fn=vs(),Ls=Ns(),Ut=Ds(),dn=je(),pn=Ne(),mn=(r,t,e={})=>((0,Ut.assertValidPattern)(t),!e.nocomment&&t.charAt(0)==="#"?!1:wn(t,e).match(r));w.minimatch=mn;var ot=new Map,gn=256,wn=(r,t)=>{let e=r+"\0"+JSON.stringify(t),s=ot.get(e);return s?ot.delete(e):(s=new ht(r,{...t}),ot.size>=gn&&ot.delete(ot.keys().next().value)),ot.set(e,s),s},$s=typeof process=="object"&&process?process.env?.__MINIMATCH_TESTING_PLATFORM__||process.platform:"posix",Ws={win32:{sep:"\\"},posix:{sep:"/"}};w.sep=$s==="win32"?Ws.win32.sep:Ws.posix.sep;w.minimatch.sep=w.sep;w.GLOBSTAR=Symbol("globstar **");w.minimatch.GLOBSTAR=w.GLOBSTAR;var bn=(r,t={})=>e=>(0,w.minimatch)(e,r,t);w.filter=bn;w.minimatch.filter=w.filter;var q=(r,t={})=>Object.assign({},r,t),yn=r=>{if(!r||typeof r!="object"||!Object.keys(r).length)return w.minimatch;let t=w.minimatch;return Object.assign((s,i,n={})=>t(s,i,q(r,n)),{Minimatch:class extends t.Minimatch{constructor(i,n={}){super(i,q(r,n));}static defaults(i){return t.defaults(q(r,i)).Minimatch}},unescape:(s,i={})=>t.unescape(s,q(r,i)),escape:(s,i={})=>t.escape(s,q(r,i)),filter:(s,i={})=>t.filter(s,q(r,i)),defaults:s=>t.defaults(q(r,s)),braceExpand:(s,i={})=>t.braceExpand(s,q(r,i)),match:(s,i,n={})=>t.match(s,i,q(r,n)),sep:t.sep,GLOBSTAR:w.GLOBSTAR})};w.defaults=yn;w.minimatch.defaults=w.defaults;var Sn=(r,t={})=>((0,Ut.assertValidPattern)(r),t.nobrace||!/\{(?:(?!\{).)*\}/.test(r)?[r]:(0,fn.expand)(r,{max:t.braceExpandMax}));w.braceExpand=Sn;w.minimatch.braceExpand=w.braceExpand;var vn=100,_n=/(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g,En=(r,t,e={})=>{let s=new ht(t,e);return r=r.filter(i=>s.match(i)),s.options.nonull&&!r.length&&r.push(t),r};w.match=En;w.minimatch.match=w.match;var zs=/[?*]|[+@!]\(.*?\)|\[|\]/,Us=(r,t)=>{let e=t+1;(r.charAt(e)==="!"||r.charAt(e)==="^")&&e++;let s=!1;for(;e<r.length;e++){let i=r.charAt(e);if(i==="]"&&s)return e;s=!0,i==="\\"&&e++;}return -1},On=(r,t)=>{if(!t&&(r==="+()"||r==="@()"))return r;let e="";for(let s=0;s<r.length;s++){let i=r.charAt(s);if(i==="\\")e+=r.charAt(++s)||i;else {if(i==="*"||i==="?")return;if(i==="["){let n=Us(r,s);if(n===-1){e+=i;continue}let o=r.slice(s+1,n);if(o.startsWith("\\")&&(o=o.slice(1)),[...o].length!==1||"!^".includes(r.charAt(s+1)))return;e+=o,s=n;}else {if(!t&&"+@!".includes(i)&&r.charAt(s+1)==="("&&r.includes(")",s+2))return;e+=i;}}}return e},xn=r=>{if(/^[?*+@]\(\)$/.test(r)||r.includes("[:"))return !1;let t=0;for(let e=0;e<r.length;e++){let s=r.charAt(e);if(s==="\\"){if(++e===r.length)return !1}else if(s==="["){let i=Us(r,e);i!==-1&&(e=i);}else if("+@!?*".includes(s)&&r.charAt(e+1)==="(")t++,e++;else if(s===")"){if(!t--)return !1}else if(s==="|"&&!t)return !1}return !t},De,Bs,V=(r,t)=>typeof r=="string"?t===r:t!==""&&r.testUnchecked(t),Gs=(r,t,e,s,i)=>V(r,t)?e:s!==void 0&&V(r,s)?i:-1,Be=r=>r==="."||r==="..",Le=r=>typeof r=="string"&&/^[a-z]:$/i.test(r),$t=r=>typeof r=="string"&&/^unc$/i.test(r),We=r=>{if(r[0]!==""||r[1]!=="")return -1;let t=r[2]!=="?"?2:$t(r[3])?4:-1,e=r[t],s=r[t+1];return t!==-1&&e!==void 0&&e!==""&&e!==w.GLOBSTAR&&s!==void 0&&s!==""&&s!==w.GLOBSTAR?t:-1},It=(r,t)=>!Be(r)&&(t||!r.startsWith(".")),pt=(r,t,e,s,i)=>{for(let n=t;n<e;){if(r.charCodeAt(n)===46){if(!s)return !0;let h=r.charCodeAt(n+1)===46?n+2:n+1;if(h>=e||qt(r.charCodeAt(h),i))return !0}let o=Ge(r,n,i);if(o===-1)return !1;for(n=o+1;n<e&&qt(r.charCodeAt(n),i);)n++;}return !1},qt=(r,t)=>t==="/"?r===47:t==="\\"?r===92:r===47||r===92,Ge=(r,t,e)=>{if(e!=="both")return r.indexOf(e,t);let s=r.indexOf("/",t),i=r.indexOf("\\",t);return s===-1?i:i===-1?s:Math.min(s,i)},Is=(r,t,e)=>e!=="both"?r.lastIndexOf(e,t):Math.max(r.lastIndexOf("/",t),r.lastIndexOf("\\",t)),ze={},ht=class{options;set;pattern;windowsPathsNoEscape;nonegate;negate;comment;empty;preserveMultipleSlashes;partial;globSet;globParts;nocase;isWindows;platform;windowsNoMagicRoot;maxGlobstarRecursion;#t;#n;#i;#o;#r=[];#d=[];#f=[];#u=new Map;#h=!1;#m;#l=new WeakMap;constructor(t,e={}){(0,Ut.assertValidPattern)(t),e=e||{},this.options=e,this.maxGlobstarRecursion=e.maxGlobstarRecursion??200,this.pattern=t,this.platform=e.platform||$s,this.isWindows=this.platform==="win32";let s="allowWindowsEscape";this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e[s]===!1,this.windowsPathsNoEscape&&(this.pattern=this.pattern.replace(/\\/g,"/")),this.preserveMultipleSlashes=!!e.preserveMultipleSlashes,this.negate=!1,this.nonegate=!!e.nonegate,this.comment=!1,this.empty=!1,this.partial=!!e.partial,this.nocase=!!this.options.nocase,this.windowsNoMagicRoot=e.windowsNoMagicRoot!==void 0?e.windowsNoMagicRoot:!!(this.isWindows&&this.nocase),this.globSet=[],this.globParts=[],this.set=[],this.#t=!this.preserveMultipleSlashes,this.#i=(e.optimizationLevel??1)>=2;let i=e.normalize;this.#o=i===!0?"NFC":i||void 0,this.make();let n=this.set.map(o=>this.#s(o));this.#f=this.set.map((o,h)=>this.#t&&o.length-1>n[h]),this.#r=this.set.map((o,h)=>{let a=this.#f[h]?o.length-1:o.length,l=o.slice(n[h]+1,a).filter(c=>typeof c=="string"&&!!c);return [...new Set(l)]}),this.#n=this.#r.some(o=>o.length),this.#d=this.set.map((o,h)=>{let[a,l,c]=o;if(this.#f[h]&&o.length===2&&a===w.GLOBSTAR&&l!==w.GLOBSTAR)return "tail";if(this.#f[h]&&e.matchBase&&o.length===1&&a!==w.GLOBSTAR&&a!=="")return "base";if(!(!this.#t||n[h]!==-1)){if(o.length===3&&a===w.GLOBSTAR&&c===w.GLOBSTAR&&l!==w.GLOBSTAR&&l!==""&&this.maxGlobstarRecursion>0)return "mid";if(o.length===2&&l===w.GLOBSTAR&&a!==w.GLOBSTAR&&a!=="")return "head"}});}#a(t){return this.#o?t.normalize(this.#o):t}#s(t){if(!this.isWindows)return -1;if(Le(t[0]))return 0;if(t[0]===""&&t[1]===""&&t[2]==="?"&&Le(t[3]))return 3;let s=We(t);return s===-1?-1:s+1}hasMagic(){if(this.options.magicalBraces&&this.set.length>1)return !0;for(let t of this.set)for(let e of t)if(typeof e!="string")return !0;return !1}make(){let t=this.pattern,e=this.options;if(!e.nocomment&&t.charAt(0)==="#"){this.comment=!0;return}if(!t){this.empty=!0;return}this.parseNegate(),this.globSet=[...new Set(this.#M())];let s=this.globSet.map(n=>this.#e(n));this.globParts=this.preprocess(s),this.#h=!0;let i=this.globParts.map((n,o,h)=>{if(this.isWindows&&this.windowsNoMagicRoot){let a=n[2]==="?"&&$t(n[3])?6:4,l=n[0]===""&&n[1]===""&&(n[2]==="?"||!zs.test(n[2]))&&n.slice(3,a).every(u=>!zs.test(u)),c=/^[a-z]:/i.test(n[0]);if(l)return [...n.slice(0,a).map(u=>this.#a(u)),...n.slice(a).map(u=>this.parse(u))];if(c)return [this.#a(n[0]),...n.slice(1).map(u=>this.parse(u))]}return n.map(a=>this.parse(a))});if(this.set=i.filter(n=>n.indexOf(!1)===-1),this.isWindows)for(let n=0;n<this.set.length;n++){let o=this.set[n];o[0]===""&&o[1]===""&&this.globParts[n][2]==="?"&&(Le(o[3])||$t(this.globParts[n][3]))&&($t(this.globParts[n][3])&&(o[3]="UNC"),o[2]="?");}e.noext||this.mergeRows(),this.#h=!1,this.set.forEach((n,o)=>{for(let h=0;h<n.length;h++)n[h]===ze&&(n[h]=this.parse(this.globParts[o][h]));});}mergeRows(){let t=!0;for(;t;){t=!1;let e=Math.max(0,...this.set.map(s=>s.length));for(let s=0;s<e;s++){let i=new Map;this.set.forEach((o,h)=>{if(!(o[s]instanceof Ls.Matcher||o[s]===ze)||!xn(this.globParts[h][s]))return;let a=[...this.globParts[h]];a[s]="";let l=`${o.length}/${a.join("/")}`,c=i.get(l);c?c.push(h):i.set(l,[h]);});let n=new Set;for(let o of i.values()){if(o.length<2)continue;let[h,...a]=o,c=`@(${o.map(u=>this.globParts[u][s]).join("|")})`;this.globParts[h][s]=c,this.set[h][s]=this.parse(c);for(let u of a)n.add(u);}n.size&&(t=!0,this.set=this.set.filter((o,h)=>!n.has(h)),this.globParts=this.globParts.filter((o,h)=>!n.has(h)));}}}preprocess(t){if(this.options.noglobstar)for(let s of t)for(let i=0;i<s.length;i++)s[i]==="**"&&(s[i]="*");let{optimizationLevel:e=1}=this.options;return e>=2?(t=this.firstPhasePreProcess(t),t=this.secondPhasePreProcess(t)):e>=1?t=this.levelOneOptimize(t):t=this.adjascentGlobstarOptimize(t),t}adjascentGlobstarOptimize(t){return t.map(e=>{let s=-1;for(;(s=e.indexOf("**",s+1))!==-1;){let i=s;for(;e[i+1]==="**";)i++;i!==s&&e.splice(s,i-s);}return e})}levelOneOptimize(t){return t.map(e=>{let s=this.#s(e)+1;return e=e.reduce((i,n)=>{let o=i[i.length-1];return n==="**"&&o==="**"?i:n===".."&&i.length>s&&o&&o!==".."&&o!=="."&&o!=="**"?(i.pop(),i):(i.push(n),i)},[]),e.length===0?[""]:e})}#b(t){let e=!this.isWindows||!t.includes("\\")?"/":t.includes("/")?"both":"\\",s=this.#t?0:-1,i="",n=0,o,h=0,a=!!this.options.dot;t:for(let l=0;l<this.set.length;l++){let c=this.set[l],u=c[c.length-1],f=s!==-1&&this.#f[l]&&u!==w.GLOBSTAR;if(f&&s===0){let d=Is(t,t.length,e);if(n=d+1,i=t.slice(n),i===""&&d>=0){let m=d;for(;m>0&&qt(t.charCodeAt(m-1),e);)m--;h=m===0?0:Is(t,m-1,e)+1,o=t.slice(h,m);}let b=this.#i&&(Be(i)||i===""&&o!==void 0&&Be(o));s=b?-1:1,f=!b;}let p=-1;if(f&&typeof u=="string"&&(p=Gs(u,i,n,o,h),p===-1))continue;if(this.#n){for(let d of this.#r[l])if(!t.includes(d))continue t}if(f&&typeof u=="object"&&(p=Gs(u,i,n,o,h),p===-1))continue;let g=this.#d[l];if(g==="base"&&f)return "yes";if(g==="tail"&&f){if(this.#i&&pt(t,0,p,!0,e))return "maybe";if(!pt(t,0,p,a,e))return "yes";continue}if(g==="mid"||g==="head"){let d=this.#y(t,c,g==="head",a,e);if(d!=="no")return d;continue}return "maybe"}return "no"}#E(t,e,s){let i=!!this.options.dot,n=t.length;if(s==="head"){if(n<2||!V(e[0],t[0]))return !1;for(let h=1;h<n;h++)if(!It(t[h],i))return !1;return !0}let o=e[1];if(s==="tail"){let h=n-1;if(!V(o,t[h])&&(t[h]!==""||n===1||!V(o,t[--h])))return !1;for(let a=0;a<h;a++)if(!It(t[a],i))return !1;return !0}for(let h=0;h<n;h++){if(V(o,t[h])&&h+1<n){let a=h+1;for(;a<n&&It(t[a],i);)a++;if(a===n)return !0}if(!It(t[h],i))return !1}return !1}#y(t,e,s,i,n){if(this.#i&&pt(t,0,t.length,!0,n))return "maybe";let o=e[s?0:1],h=0;for(let a=Ge(t,h,n);a!==-1;a=Ge(t,h,n)){let l=a+1;for(;l<t.length&&qt(t.charCodeAt(l),n);)l++;if((typeof o=="string"?a-h===o.length&&t.startsWith(o,h):a>h&&o.testUnchecked(t.slice(h,a)))&&!pt(t,l,t.length,i,n))return "yes";if(s||pt(t,h,l,i,n))return "no";h=l;}return "no"}#g(t){let e=De;return e?.f===t&&e.isWindows===this.isWindows&&e.preserveMultipleSlashes===this.preserveMultipleSlashes&&e.normalize===this.#o?e:void 0}#w(t){let{isWindows:e,preserveMultipleSlashes:s}=this,i=this.#e(e?t.split("\\").join("/"):t),n=this.#o;return n&&(i=i.map(o=>o.normalize(n))),De={f:t,isWindows:e,preserveMultipleSlashes:s,normalize:n,parts:i},De}#p(t){let e=[...t],s=!1;do{if(s=!1,!this.preserveMultipleSlashes){for(let o=1;o<e.length-1;o++){let h=e[o];o===1&&h===""&&e[0]===""||(h==="."||h==="")&&(s=!0,e.splice(o,1),o--);}e[0]==="."&&e.length===2&&(e[1]==="."||e[1]==="")&&(s=!0,e.pop());}let i=this.#s(e)+1,n=i;for(;(n=e.indexOf("..",n+1))!==-1;){let o=e[n-1];o&&o!=="."&&o!==".."&&o!=="**"&&(s=!0,e.splice(n-1,2),n=Math.max(n-2,i));}}while(s);return e.length===0?[""]:e}firstPhasePreProcess(t){let{braceExpandMax:e=1e5}=this.options,s=0,i=1e6,n=!1;do{n=!1;for(let o of t){let h=-1;for(;(h=o.indexOf("**",h+1))!==-1;){let c=h;for(;o[c+1]==="**";)c++;c>h&&o.splice(h+1,c-h);let u=o[h+1],f=o[h+2],p=o[h+3];if(u!==".."||!f||f==="."||f===".."||!p||p==="."||p==="..")continue;let g=o.length-1;if(t.length>=e||s+g>i)throw new RangeError("optimizationLevel 2: too many patterns from '**/..'");n=!0,o.splice(h,1);let d=o.slice(0);d[h]="**",s+=g,t.push(d),h--;}if(!this.preserveMultipleSlashes){for(let c=1;c<o.length-1;c++){let u=o[c];c===1&&u===""&&o[0]===""||(u==="."||u==="")&&(n=!0,o.splice(c,1),c--);}o[0]==="."&&o.length===2&&(o[1]==="."||o[1]==="")&&(n=!0,o.pop());}let a=this.#s(o)+1,l=a;for(;(l=o.indexOf("..",l+1))!==-1;){let c=o[l-1];if(c&&c!=="."&&c!==".."&&c!=="**"){n=!0;let f=l===1&&o[l+1]==="**"?["."]:[];o.splice(l-1,2,...f),o.length===0&&o.push(""),l=Math.max(l-2,a);}}}}while(n);return t}secondPhasePreProcess(t){let e=new Set,s=t.filter(o=>{let h=o.join("/");return e.has(h)?!1:(e.add(h),!0)}),i=new Map;for(let o of s){let h=[];for(let a=0;a<o.length;a++)o[a]==="*"&&h.push(a);h.length&&i.set(h.join(","),h);}if(!i.size||s.length*i.size>1e5)return s;let{dot:n}=this.options;return s.filter(o=>{for(let h of i.values()){if(h[h.length-1]>=o.length)continue;let a=[...o],l=!0,c=!1;for(let u of h){let f=o[u];if(f!=="*"){if(!f||f==="**"||!n&&f.startsWith(".")){l=!1;break}a[u]="*",c=!0;}}if(l&&c&&e.has(a.join("/")))return !1}return !0})}parseNegate(){if(this.nonegate)return;let t=this.pattern,e=!1,s=0;for(let i=0;i<t.length&&t.charAt(i)==="!";i++)e=!e,s++;s&&(this.pattern=t.slice(s)),this.negate=e;}#O(t,e,s,i){let n=0,o=0,h=this.isWindows?We(e):-1,a=h===-1?-1:We(s);if(a!==-1){let l=s[a],c=s[a+1];typeof l!="string"||typeof c!="string"?(n=h,o=a):e[h].toLowerCase()===l.toLowerCase()&&e[h+1].toLowerCase()===c.toLowerCase()&&(n=h+2,o=a+2);}else if(this.isWindows){let l=typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0]),c=!l&&t[0]===""&&t[1]===""&&t[2]==="?"&&/^[a-z]:$/i.test(t[3]),u=typeof s[0]=="string"&&/^[a-z]:$/i.test(s[0]),f=!u&&s[0]===""&&s[1]===""&&s[2]==="?"&&typeof s[3]=="string"&&/^[a-z]:$/i.test(s[3]),p=c?3:l?0:void 0,g=f?3:u?0:void 0;if(typeof p=="number"&&typeof g=="number"){let[d,b]=[t[p],s[g]];d.toLowerCase()===b.toLowerCase()&&(o=g+1,n=p+1);}}return t=e,s.includes(w.GLOBSTAR)?this.#x(t,s,i,n,o):this.#S(t,s,i,n,o)}#x(t,e,s,i,n){let{head:o,body:h,tail:a,segments:l}=this.#v(e,s,n);if(o.length){let u=i+o.length;if(!this.#S(t,o,s,i,0,u))return !1;i+=o.length,n+=o.length;}let c=0;if(a.length){if(a.length+i>t.length)return !1;let u=t.length-a.length;if(this.#S(t,a,s,u,0))c=a.length;else {if(t[t.length-1]!==""||i+a.length===t.length||(u--,!this.#S(t,a,s,u,0)))return !1;c=a.length+1;}}if(!h.length){let u=!!c;for(let f=i;f<t.length-c;f++){let p=String(t[f]);if(u=!0,p==="."||p===".."||!this.options.dot&&p.startsWith("."))return !1}return s||u}return !!this.#_(t,l,t.length-c,i,0,s,0,!!c,new Set)}#v(t,e,s){let i=this.#l.get(t);i||(i=[],this.#l.set(t,i));let n=s*2+(e?1:0),o=i[n];if(o)return o;let h=t.indexOf(w.GLOBSTAR,s),a=t.lastIndexOf(w.GLOBSTAR),l=t.slice(s,h),c=t.slice(h+1,e?void 0:a),u=e?[]:t.slice(a+1),f=[[[],0]],p=f[0],g=0,d=[0];for(let m of c)m===w.GLOBSTAR?(d.push(g),p=[[],0],f.push(p)):(p[0].push(m),g++);f.forEach((m,y)=>{m[1]=g-d[y];});let b={head:l,body:c,tail:u,segments:f};return i[n]=b,b}#_(t,e,s,i,n,o,h,a,l){let c=e[n];if(!c){if(o)return i>=s||i===s-1&&t[i]==="";for(let g=i;g<s;g++){a=!0;let d=t[g];if(d==="."||d===".."||!this.options.dot&&d.startsWith("."))return !1}return a}let[u,f]=c,p=o?s:s-f;for(;i<=p;){let g=n*(t.length+1)+i;if(l.has(g))return !1;if(l.add(g),this.#S(t,u,o,i,0,i+u.length)&&h<this.maxGlobstarRecursion){let m=this.#_(t,e,s,i+u.length,n+1,o,h+1,a,l);if(m!==!1)return m}if(i===p)break;let b=t[i];if(b==="."||b===".."||!this.options.dot&&b.startsWith("."))return !1;i++;}return o||null}#S(t,e,s,i,n,o=t.length){let h,a,l,c;for(h=i,a=n,c=Math.min(o,t.length),l=e.length;h<c&&a<l;h++,a++){let u=e[a],f=t[h];if(u===!1||u===w.GLOBSTAR||!V(u,f))return !1}if(h===c&&a===l)return !0;if(h===c)return s;if(a===l)return h===c-1&&t[h]==="";throw new Error("wtf?")}braceExpand(){return (0,w.braceExpand)(this.pattern,this.options)}#M(){let{pattern:t}=this;if(this.options.nobrace)return this.braceExpand();let e=57344;for(;t.includes(String.fromCharCode(e));)if(++e>63743)return this.braceExpand();let s=String.fromCharCode(e),i=!1,n=t.replace(_n,(h,a,l)=>{let c=Number(a),u=Number(l);return !Number.isSafeInteger(c)||!Number.isSafeInteger(u)||Math.abs(c-u)+1<vn?h:(i=!0,`${s}${a}..${l}${s}`)});if(!i)return this.braceExpand();let o=(0,w.braceExpand)(n,this.options);for(let h of o)for(let a of h.split("/")){let l=a.indexOf("[");if(l!==-1&&l<a.lastIndexOf(s))return this.braceExpand()}return this.#m=s,o}parse(t){(0,Ut.assertValidPattern)(t);let e=this.options;if(t==="**")return w.GLOBSTAR;if(t==="")return "";let{nocase:s,nocaseMagicOnly:i,noext:n=!1,dot:o,normalize:h}=e,a=this.#m,l=a&&t.includes(a)?void 0:On(t,n);if(l!==void 0&&!(s&&!i&&t.toUpperCase()!==t.toLowerCase()))return this.#a(l);if(this.#h)return ze;let c=this.#u.get(t);return c||(c=new Ls.Matcher(t,{nocase:s,noext:n,dot:o,normalize:h,...a&&{rangeMark:a}}),this.#u.set(t,c)),c}#e(t){return this.preserveMultipleSlashes?t.split("/"):this.isWindows&&/^\/\/[^/]+/.test(t)?["",...t.split(/\/+/)]:t.split(/\/+/)}match(t,e=this.partial){if(this.comment)return !1;if(this.empty)return t==="";if(t==="/"&&e)return !0;let s=this.options,i=this.#g(t);if(!i){if(!e&&!this.#o&&(this.#t||this.#n)&&Bs!==t){Bs=t;let l=this.#b(t);if(l==="no")return s.flipNegate?!1:this.negate;if(l==="yes")return s.flipNegate?!0:!this.negate}i=this.#w(t);}let n=i.parts,o=this.#i?i.resolved??=this.#p(n):n,h=this.set,a=n[n.length-1];if(!a)for(let l=n.length-2;!a&&l>=0;l--)a=n[l];for(let l=0;l<h.length;l++){let c=h[l],u=e?void 0:this.#d[l];if(u==="base"?V(c[0],a):u?this.#E(o,c,u):s.matchBase&&c.length===1?this.#O([a],[a],c,e):this.#O(n,o,c,e))return s.flipNegate?!0:!this.negate}return s.flipNegate?!1:this.negate}static defaults(t){return w.minimatch.defaults(t).Minimatch}};w.Minimatch=ht;var Cn=je();Object.defineProperty(w,"escape",{enumerable:!0,get:function(){return Cn.escape}});var Mn=Ne();Object.defineProperty(w,"unescape",{enumerable:!0,get:function(){return Mn.unescape}});w.minimatch.Minimatch=ht;w.minimatch.escape=dn.escape;w.minimatch.unescape=pn.unescape;});var Ys=C(Xt=>{"use strict";var Hs=(r,t)=>()=>(t||r((t={exports:{}}).exports,t),t.exports),kn=Hs(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.tracing=r.metrics=void 0;var t=require$$0$e;r.metrics=(0,t.channel)("lru-cache:metrics"),r.tracing=(0,t.tracingChannel)("lru-cache");}),An=Hs(r=>{"use strict";Object.defineProperty(r,"__esModule",{value:!0}),r.defaultPerf=void 0,r.defaultPerf=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date;});Object.defineProperty(Xt,"__esModule",{value:!0});Xt.LRUCache=void 0;var O=kn(),Rn=An(),Ie=()=>O.metrics.hasSubscribers||O.tracing.hasSubscribers,Xs=new Set,qs=typeof process=="object"&&process?process:{},Pn=(r,t,e,s)=>{typeof qs.emitWarning=="function"?qs.emitWarning(r,t,e,s):console.error(`[${e}] ${t}: ${r}`);},Tn=r=>!Xs.has(r),J=r=>!!r&&r===Math.floor(r)&&r>0&&isFinite(r),Ks=r=>J(r)?r<=Math.pow(2,8)?Uint8Array:r<=Math.pow(2,16)?Uint16Array:r<=Math.pow(2,32)?Uint32Array:r<=Number.MAX_SAFE_INTEGER?Ht:null:null,Ht=class extends Array{constructor(r){super(r),this.fill(0);}},Fn=class mt{heap;length;static#t=!1;static create(t){let e=Ks(t);if(!e)return [];mt.#t=!0;let s=new mt(t,e);return mt.#t=!1,s}constructor(t,e){if(!mt.#t)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new e(t),this.length=0;}push(t){this.heap[this.length++]=t;}pop(){return this.heap[--this.length]}},jn=class Vs{#t;#n;#i;#o;#r;#d;#f;#u;get perf(){return this.#u}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#h;#m;#l;#a;#s;#b;#E;#y;#g;#w;#p;#O;#x;#v;#_;#S;#M;#e;#P;static unsafeExposeInternals(t){return {starts:t.#x,ttls:t.#v,autopurgeTimers:t.#_,sizes:t.#O,keyMap:t.#l,keyList:t.#a,valList:t.#s,next:t.#b,prev:t.#E,get head(){return t.#y},get tail(){return t.#g},free:t.#w,isBackgroundFetch:e=>t.#c(e),backgroundFetch:(e,s,i,n)=>t.#L(e,s,i,n),moveToTail:e=>t.#K(e),indexes:e=>t.#A(e),rindexes:e=>t.#R(e),isStale:e=>t.#C(e)}}get max(){return this.#t}get maxSize(){return this.#n}get calculatedSize(){return this.#m}get size(){return this.#h}get fetchMethod(){return this.#d}get memoMethod(){return this.#f}get dispose(){return this.#i}get onInsert(){return this.#o}get disposeAfter(){return this.#r}constructor(t){let{max:e=0,ttl:s,ttlResolution:i=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:h,allowStale:a,dispose:l,onInsert:c,disposeAfter:u,noDisposeOnSet:f,noUpdateTTL:p,maxSize:g=0,maxEntrySize:d=0,sizeCalculation:b,fetchMethod:m,memoMethod:y,noDeleteOnFetchRejection:_,noDeleteOnStaleGet:v,allowStaleOnFetchRejection:S,allowStaleOnFetchAbort:K,ignoreFetchAbort:B,backgroundFetchSize:U=1,perf:rt}=t;if(this.backgroundFetchSize=U,rt!==void 0&&typeof rt?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#u=rt??Rn.defaultPerf,e!==0&&!J(e))throw new TypeError("max option must be a nonnegative integer");let Se=e?Ks(e):Array;if(!Se)throw new Error("invalid max value: "+e);if(this.#t=e,this.#n=g,this.maxEntrySize=d||this.#n,this.sizeCalculation=b,this.sizeCalculation){if(!this.#n&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(y!==void 0&&typeof y!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#f=y,m!==void 0&&typeof m!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#d=m,this.#M=!!m,this.#l=new Map,this.#a=Array.from({length:e}).fill(void 0),this.#s=Array.from({length:e}).fill(void 0),this.#b=new Se(e),this.#E=new Se(e),this.#y=0,this.#g=0,this.#w=Fn.create(e),this.#h=0,this.#m=0,typeof l=="function"&&(this.#i=l),typeof c=="function"&&(this.#o=c),typeof u=="function"?(this.#r=u,this.#p=[]):(this.#r=void 0,this.#p=void 0),this.#S=!!this.#i,this.#P=!!this.#o,this.#e=!!this.#r,this.noDisposeOnSet=!!f,this.noUpdateTTL=!!p,this.noDeleteOnFetchRejection=!!_,this.allowStaleOnFetchRejection=!!S,this.allowStaleOnFetchAbort=!!K,this.ignoreFetchAbort=!!B,this.maxEntrySize!==0){if(this.#n!==0&&!J(this.#n))throw new TypeError("maxSize must be a positive integer if specified");if(!J(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#U();}if(this.allowStale=!!a,this.noDeleteOnStaleGet=!!v,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!h,this.ttlResolution=J(i)||i===0?i:1,this.ttlAutopurge=!!n,this.ttl=s||0,this.ttl){if(!J(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#T();}if(this.#t===0&&this.ttl===0&&this.#n===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#t&&!this.#n){let ve="LRU_CACHE_UNBOUNDED";Tn(ve)&&(Xs.add(ve),Pn("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",ve,Vs));}}getRemainingTTL(t){return this.#l.has(t)?1/0:0}#T(){let t=new Ht(this.#t),e=new Ht(this.#t);this.#v=t,this.#x=e;let s=this.ttlAutopurge?Array.from({length:this.#t}):void 0;this.#_=s,this.#z=(a,l,c=this.#u.now())=>{e[a]=l!==0?c:0,t[a]=l,i(a,l);},this.#k=a=>{e[a]=t[a]!==0?this.#u.now():0,i(a,t[a]);};let i=this.ttlAutopurge?(a,l)=>{if(s?.[a]&&(clearTimeout(s[a]),s[a]=void 0),l&&l!==0&&s){let c=setTimeout(()=>{this.#C(a)?(this.#W(this.#a[a],"expire"),s[a]=void 0):i(a,h(a));},l+1);c.unref&&c.unref(),s[a]=c;}}:()=>{};this.#F=(a,l)=>{if(t[l]){let c=t[l],u=e[l];if(!c||!u)return;a.ttl=c,a.start=u,a.now=n||o();let f=a.now-u;a.remainingTTL=c-f;}};let n=0,o=()=>{let a=this.#u.now();if(this.ttlResolution>0){n=a;let l=setTimeout(()=>n=0,this.ttlResolution);l.unref&&l.unref();}return a};this.getRemainingTTL=a=>{let l=this.#l.get(a);return l===void 0?0:h(l)};let h=a=>{let l=t[a],c=e[a];if(!l||!c)return 1/0;let u=(n||o())-c;return l-u};this.#C=a=>{let l=e[a],c=t[a];return !!c&&!!l&&(n||o())-l>c};}#k=()=>{};#F=()=>{};#z=()=>{};#C=()=>!1;#U(){let t=new Ht(this.#t);this.#m=0,this.#O=t,this.#N=e=>{this.#m-=t[e],t[e]=0;},this.#B=(e,s,i,n)=>{if(!J(i)){if(this.#c(s))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(i=n(s,e),!J(i))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return i},this.#j=(e,s,i)=>{if(t[e]=s,this.#n){let n=this.#n-t[e];for(;this.#m>n;)this.#$(!0);}this.#m+=t[e],i&&(i.entrySize=s,i.totalCalculatedSize=this.#m);};}#N=t=>{};#j=(t,e,s)=>{};#B=(t,e,s,i)=>{if(s||i)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#A({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#g;this.#G(e)&&((t||!this.#C(e))&&(yield e),e!==this.#y);)e=this.#E[e];}*#R({allowStale:t=this.allowStale}={}){if(this.#h)for(let e=this.#y;this.#G(e)&&((t||!this.#C(e))&&(yield e),e!==this.#g);)e=this.#b[e];}#G(t){return t!==void 0&&this.#l.get(this.#a[t])===t}*entries(){for(let t of this.#A())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield [this.#a[t],this.#s[t]]);}*rentries(){for(let t of this.#R())this.#s[t]!==void 0&&this.#a[t]!==void 0&&!this.#c(this.#s[t])&&(yield [this.#a[t],this.#s[t]]);}*keys(){for(let t of this.#A()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e);}}*rkeys(){for(let t of this.#R()){let e=this.#a[t];e!==void 0&&!this.#c(this.#s[t])&&(yield e);}}*values(){for(let t of this.#A())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t]);}*rvalues(){for(let t of this.#R())this.#s[t]!==void 0&&!this.#c(this.#s[t])&&(yield this.#s[t]);}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(t,e={}){for(let s of this.#A()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;if(n!==void 0&&t(n,this.#a[s],this))return this.#X(this.#a[s],e)}}forEach(t,e=this){for(let s of this.#A()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this);}}rforEach(t,e=this){for(let s of this.#R()){let i=this.#s[s],n=this.#c(i)?i.__staleWhileFetching:i;n!==void 0&&t.call(e,n,this.#a[s],this);}}purgeStale(){let t=!1;for(let e of this.#R({allowStale:!0}))this.#C(e)&&(this.#W(this.#a[e],"expire"),t=!0);return t}info(t){let e=this.#l.get(t);if(e===void 0)return;let s=this.#s[e],i=this.#c(s)?s.__staleWhileFetching:s;if(i===void 0)return;let n={value:i};if(this.#v&&this.#x){let o=this.#v[e],h=this.#x[e];if(o&&h){let a=o-(this.#u.now()-h);n.ttl=a,n.start=Date.now();}}return this.#O&&(n.size=this.#O[e]),n}dump(){let t=[];for(let e of this.#A({allowStale:!0})){let s=this.#a[e],i=this.#s[e],n=this.#c(i)?i.__staleWhileFetching:i;if(n===void 0||s===void 0)continue;let o={value:n};if(this.#v&&this.#x){o.ttl=this.#v[e];let h=this.#u.now()-this.#x[e];o.start=Math.floor(Date.now()-h);}this.#O&&(o.size=this.#O[e]),t.unshift([s,o]);}return t}load(t){this.clear();for(let[e,s]of t){if(s.start){let i=Date.now()-s.start;s.start=this.#u.now()-i;}this.#D(e,s.value,s);}}set(t,e,s={}){let{status:i=O.metrics.hasSubscribers?{}:void 0}=s;s.status=i,i&&(i.op="set",i.key=t,e!==void 0&&(i.value=e),i.cache=this);let n=this.#D(t,e,s);return i&&O.metrics.hasSubscribers&&O.metrics.publish(i),n}#D(t,e,s,i){let{ttl:n=this.ttl,start:o,noDisposeOnSet:h=this.noDisposeOnSet,sizeCalculation:a=this.sizeCalculation,status:l}=s,c=this.#c(e);if(e===void 0)return l&&(l.set="deleted"),this.delete(t),this;let{noUpdateTTL:u=this.noUpdateTTL}=s;l&&!c&&(l.value=e);let f=this.#B(t,e,s.size||0,a,l);if(this.maxEntrySize&&f>this.maxEntrySize)return this.#W(t,"set"),l&&(l.set="miss",l.maxEntrySizeExceeded=!0),this;let p=this.#h===0?void 0:this.#l.get(t);if(p===void 0)p=this.#h===0?this.#g:this.#w.length!==0?this.#w.pop():this.#h===this.#t?this.#$(!1):this.#h,this.#a[p]=t,this.#s[p]=e,this.#l.set(t,p),this.#b[this.#g]=p,this.#E[p]=this.#g,this.#g=p,this.#h++,this.#j(p,f,l),l&&(l.set="add"),u=!1,this.#P&&!c&&this.#o?.(e,t,"add");else {this.#K(p);let g=this.#s[p];if(e!==g){if(!h)if(this.#c(g)){g!==i&&g.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:d}=g;d!==void 0&&d!==e&&(this.#S&&this.#i?.(d,t,"set"),this.#e&&this.#p?.push([d,t,"set"]));}else this.#S&&this.#i?.(g,t,"set"),this.#e&&this.#p?.push([g,t,"set"]);if(this.#N(p),this.#j(p,f,l),this.#s[p]=e,!c){let d=g&&this.#c(g)?g.__staleWhileFetching:g,b=d===void 0?"add":e!==d?"replace":"update";l&&(l.set=b,d!==void 0&&(l.oldValue=d)),this.#P&&this.onInsert?.(e,t,b);}}else c||(l&&(l.set="update"),this.#P&&this.onInsert?.(e,t,"update"));}if(n!==0&&!this.#v&&this.#T(),this.#v&&(u||this.#z(p,n,o),l&&this.#F(l,p)),!h&&this.#e&&this.#p){let g=this.#p,d;for(;d=g?.shift();)this.#r?.(...d);}return this}pop(){try{for(;this.#h;){let t=this.#s[this.#y];if(this.#$(!0),this.#c(t)){if(t.__staleWhileFetching)return t.__staleWhileFetching}else if(t!==void 0)return t}}finally{if(this.#e&&this.#p){let t=this.#p,e;for(;e=t?.shift();)this.#r?.(...e);}}}#$(t){let e=this.#y,s=this.#a[e],i=this.#s[e],n=this.#c(i);n&&i.__abortController.abort(new Error("evicted"));let o=n?i.__staleWhileFetching:i;return (this.#S||this.#e)&&o!==void 0&&(this.#S&&this.#i?.(o,s,"evict"),this.#e&&this.#p?.push([o,s,"evict"])),this.#N(e),this.#_?.[e]&&(clearTimeout(this.#_[e]),this.#_[e]=void 0),t&&(this.#a[e]=void 0,this.#s[e]=void 0,this.#w.push(e)),this.#h===1?(this.#y=this.#g=0,this.#w.length=0):this.#y=this.#b[e],this.#l.delete(s),this.#h--,e}has(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="has",s.key=t,s.cache=this);let i=this.#V(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#V(t,e={}){let{updateAgeOnHas:s=this.updateAgeOnHas,status:i}=e,n=this.#l.get(t);if(n!==void 0){let o=this.#s[n];if(this.#c(o)&&o.__staleWhileFetching===void 0)return !1;if(this.#C(n))i&&(i.has="stale",this.#F(i,n));else return s&&this.#k(n),i&&(i.has="hit",this.#F(i,n)),!0}else i&&(i.has="miss");return !1}peek(t,e={}){let{status:s=Ie()?{}:void 0}=e;s&&(s.op="peek",s.key=t,s.cache=this),e.status=s;let i=this.#q(t,e);return O.metrics.hasSubscribers&&O.metrics.publish(s),i}#q(t,e){let{status:s,allowStale:i=this.allowStale}=e,n=this.#l.get(t);if(n===void 0||!i&&this.#C(n)){s&&(s.peek=n===void 0?"miss":"stale");return}let o=this.#s[n],h=this.#c(o)?o.__staleWhileFetching:o;return s&&(h!==void 0?(s.peek="hit",s.value=h):s.peek="miss"),h}#L(t,e,s,i){let n=e===void 0?void 0:this.#s[e];if(this.#c(n))return n;let o=new AbortController,{signal:h}=s;h?.addEventListener("abort",()=>o.abort(h.reason),{signal:o.signal});let a={signal:o.signal,options:s,context:i},l=(d,b=!1)=>{let{aborted:m}=o.signal,y=s.ignoreFetchAbort&&d!==void 0,_=s.ignoreFetchAbort||!!(s.allowStaleOnFetchAbort&&d!==void 0);if(s.status&&(m&&!b?(s.status.fetchAborted=!0,s.status.fetchError=o.signal.reason,y&&(s.status.fetchAbortIgnored=!0)):s.status.fetchResolved=!0),m&&!y&&!b)return u(o.signal.reason,_);let v=p,S=this.#s[e];return (S===p||S===void 0&&y&&b)&&(d===void 0?v.__staleWhileFetching!==void 0?this.#s[e]=v.__staleWhileFetching:this.#W(t,"fetch"):(s.status&&(s.status.fetchUpdated=!0),this.#D(t,d,a.options,v))),d},c=d=>(s.status&&(s.status.fetchRejected=!0,s.status.fetchError=d),u(d,!1)),u=(d,b)=>{let{aborted:m}=o.signal,y=m&&s.allowStaleOnFetchAbort,_=y||s.allowStaleOnFetchRejection,v=_||s.noDeleteOnFetchRejection,S=p;if(this.#s[e]===p&&(!v||!b&&S.__staleWhileFetching===void 0?this.#W(t,"fetch"):y||(this.#s[e]=S.__staleWhileFetching)),_)return s.status&&S.__staleWhileFetching!==void 0&&(s.status.returnedStale=!0),S.__staleWhileFetching;if(S.__returned===S)throw d},f=(d,b)=>{let m=this.#d?.(t,n,a);o.signal.addEventListener("abort",()=>{(!s.ignoreFetchAbort||s.allowStaleOnFetchAbort)&&(d(void 0),s.allowStaleOnFetchAbort&&(d=y=>l(y,!0)));}),m&&m instanceof Promise?m.then(y=>d(y===void 0?void 0:y),b):m!==void 0&&d(m);};s.status&&(s.status.fetchDispatched=!0);let p=new Promise(f).then(l,c),g=Object.assign(p,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return e===void 0?(this.#D(t,g,{...a.options,status:void 0}),e=this.#l.get(t)):this.#s[e]=g,g}#c(t){if(!this.#M)return !1;let e=t;return !!e&&e instanceof Promise&&e.hasOwnProperty("__staleWhileFetching")&&e.__abortController instanceof AbortController}fetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Ie()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#H(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#H(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:h=this.noDisposeOnSet,size:a=0,sizeCalculation:l=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:u=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:f=this.allowStaleOnFetchRejection,ignoreFetchAbort:p=this.ignoreFetchAbort,allowStaleOnFetchAbort:g=this.allowStaleOnFetchAbort,context:d,forceRefresh:b=!1,status:m,signal:y}=e;if(m&&(m.op="fetch",m.key=t,b&&(m.forceRefresh=!0),m.cache=this),!this.#M)return m&&(m.fetch="get"),this.#X(t,{allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,status:m});let _={allowStale:s,updateAgeOnGet:i,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:h,size:a,sizeCalculation:l,noUpdateTTL:c,noDeleteOnFetchRejection:u,allowStaleOnFetchRejection:f,allowStaleOnFetchAbort:g,ignoreFetchAbort:p,status:m,signal:y},v=this.#l.get(t);if(v===void 0){m&&(m.fetch="miss");let S=this.#L(t,v,_,d);return S.__returned=S}else {let S=this.#s[v];if(this.#c(S)){let rt=s&&S.__staleWhileFetching!==void 0;return m&&(m.fetch="inflight",rt&&(m.returnedStale=!0)),rt?S.__staleWhileFetching:S.__returned=S}let K=this.#C(v);if(!b&&!K)return m&&(m.fetch="hit"),this.#K(v),i&&this.#k(v),m&&this.#F(m,v),S;let B=this.#L(t,v,_,d),U=B.__staleWhileFetching!==void 0&&s;return m&&(m.fetch=K?"stale":"refresh",U&&K&&(m.returnedStale=!0)),U?B.__staleWhileFetching:B.__returned=B}}forceFetch(t,e={}){let s=O.tracing.hasSubscribers,{status:i=Ie()?{}:void 0}=e;e.status=i,i&&e.context&&(i.context=e.context);let n=this.#I(t,e);return i&&s&&(i.trace=!0,O.tracing.tracePromise(()=>n,i).catch(()=>{})),n}async#I(t,e={}){let s=await this.#H(t,e);if(s===void 0)throw new Error("fetch() returned undefined");return s}memo(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="memo",s.key=t,e.context&&(s.context=e.context),s.cache=this);let i=this.#Z(t,e);return s&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s),i}#Z(t,e={}){let s=this.#f;if(!s)throw new Error("no memoMethod provided to constructor");let{context:i,status:n,forceRefresh:o,...h}=e;n&&o&&(n.forceRefresh=!0);let a=this.#X(t,h),l=o||a===void 0;if(n&&(n.memo=l?"miss":"hit",l||(n.value=a)),!l)return a;let c=s(t,a,{options:h,context:i});return n&&(n.value=c),this.#D(t,c,h),c}get(t,e={}){let{status:s=O.metrics.hasSubscribers?{}:void 0}=e;e.status=s,s&&(s.op="get",s.key=t,s.cache=this);let i=this.#X(t,e);return s&&(i!==void 0&&(s.value=i),O.metrics.hasSubscribers&&O.metrics.publish(s)),i}#X(t,e={}){let{allowStale:s=this.allowStale,updateAgeOnGet:i=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=e,h=this.#l.get(t);if(h===void 0){o&&(o.get="miss");return}let a=this.#s[h],l=this.#c(a);return o&&this.#F(o,h),this.#C(h)?l?(o&&(o.get="stale-fetching"),s&&a.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),a.__staleWhileFetching):void 0):(n||this.#W(t,"expire"),o&&(o.get="stale"),s?(o&&(o.returnedStale=!0),a):void 0):(o&&(o.get=l?"fetching":"hit"),this.#K(h),i&&this.#k(h),l?a.__staleWhileFetching:a)}#Y(t,e){this.#E[e]=t,this.#b[t]=e;}#K(t){t!==this.#g&&(t===this.#y?this.#y=this.#b[t]:this.#Y(this.#E[t],this.#b[t]),this.#Y(this.#g,t),this.#g=t);}delete(t){return this.#W(t,"delete")}#W(t,e){O.metrics.hasSubscribers&&O.metrics.publish({op:"delete",delete:e,key:t,cache:this});let s=!1;if(this.#h!==0){let i=this.#l.get(t);if(i!==void 0)if(this.#_?.[i]&&(clearTimeout(this.#_[i]),this.#_[i]=void 0),s=!0,this.#h===1)this.#J(e);else {this.#N(i);let n=this.#s[i];if(this.#c(n)?n.__abortController.abort(new Error("deleted")):(this.#S||this.#e)&&(this.#S&&this.#i?.(n,t,e),this.#e&&this.#p?.push([n,t,e])),this.#l.delete(t),this.#a[i]=void 0,this.#s[i]=void 0,i===this.#g)this.#g=this.#E[i];else if(i===this.#y)this.#y=this.#b[i];else {let o=this.#E[i];this.#b[o]=this.#b[i];let h=this.#b[i];this.#E[h]=this.#E[i];}this.#h--,this.#w.push(i);}}if(this.#e&&this.#p?.length){let i=this.#p,n;for(;n=i?.shift();)this.#r?.(...n);}return s}clear(){return this.#J("delete")}#J(t){for(let e of this.#R({allowStale:!0})){let s=this.#s[e];if(this.#c(s))s.__abortController.abort(new Error("deleted"));else {let i=this.#a[e];this.#S&&this.#i?.(s,i,t),this.#e&&this.#p?.push([s,i,t]);}}if(this.#l.clear(),this.#s.fill(void 0),this.#a.fill(void 0),this.#v&&this.#x){this.#v.fill(0),this.#x.fill(0);for(let e of this.#_??[])e!==void 0&&clearTimeout(e);this.#_?.fill(void 0);}if(this.#O&&this.#O.fill(0),this.#y=0,this.#g=0,this.#w.length=0,this.#m=0,this.#h=0,this.#e&&this.#p){let e=this.#p,s;for(;s=e?.shift();)this.#r?.(...s);}}};Xt.LRUCache=jn;});var Ye=C(j=>{"use strict";var Nn=j&&j.__importDefault||function(r){return r&&r.__esModule?r:{default:r}};Object.defineProperty(j,"__esModule",{value:!0});j.Minipass=j.isWritable=j.isReadable=j.isStream=void 0;var Js=typeof process=="object"&&process?process:{stdout:null,stderr:null},Ve=require$$0$9,ei=Nn(require$$0$b),Dn=require$$2$3,Ln=r=>!!r&&typeof r=="object"&&(r instanceof te||r instanceof ei.default||(0,j.isReadable)(r)||(0,j.isWritable)(r));j.isStream=Ln;var Wn=r=>!!r&&typeof r=="object"&&r instanceof Ve.EventEmitter&&typeof r.pipe=="function"&&r.pipe!==ei.default.Writable.prototype.pipe;j.isReadable=Wn;var zn=r=>!!r&&typeof r=="object"&&r instanceof Ve.EventEmitter&&typeof r.write=="function"&&typeof r.end=="function";j.isWritable=zn;var H=Symbol("EOF"),X=Symbol("maybeEmitEnd"),Z=Symbol("emittedEnd"),Kt=Symbol("emittingEnd"),gt=Symbol("emittedError"),Vt=Symbol("closed"),Zs=Symbol("read"),Yt=Symbol("flush"),Qs=Symbol("flushChunk"),W=Symbol("encoding"),at=Symbol("decoder"),M=Symbol("flowing"),wt=Symbol("paused"),lt=Symbol("resume"),k=Symbol("buffer"),F=Symbol("pipes"),A=Symbol("bufferLength"),$e=Symbol("bufferPush"),Jt=Symbol("bufferShift"),P=Symbol("objectMode"),x=Symbol("destroyed"),Ue=Symbol("error"),qe=Symbol("emitData"),ti=Symbol("emitEnd"),He=Symbol("emitEnd2"),G=Symbol("async"),Xe=Symbol("abort"),Zt=Symbol("aborted"),bt=Symbol("signal"),st=Symbol("dataListeners"),N=Symbol("discarded"),yt=r=>Promise.resolve().then(r),Bn=r=>r(),Gn=r=>r==="end"||r==="finish"||r==="prefinish",In=r=>r instanceof ArrayBuffer||!!r&&typeof r=="object"&&r.constructor&&r.constructor.name==="ArrayBuffer"&&r.byteLength>=0,$n=r=>!Buffer.isBuffer(r)&&ArrayBuffer.isView(r),Qt=class{src;dest;opts;ondrain;constructor(t,e,s){this.src=t,this.dest=e,this.opts=s,this.ondrain=()=>t[lt](),this.dest.on("drain",this.ondrain);}unpipe(){this.dest.removeListener("drain",this.ondrain);}proxyErrors(t){}end(){this.unpipe(),this.opts.end&&this.dest.end();}},Ke=class extends Qt{unpipe(){this.src.removeListener("error",this.proxyErrors),super.unpipe();}constructor(t,e,s){super(t,e,s),this.proxyErrors=i=>this.dest.emit("error",i),t.on("error",this.proxyErrors);}},Un=r=>!!r.objectMode,qn=r=>!r.objectMode&&!!r.encoding&&r.encoding!=="buffer",te=class extends Ve.EventEmitter{[M]=!1;[wt]=!1;[F]=[];[k]=[];[P];[W];[G];[at];[H]=!1;[Z]=!1;[Kt]=!1;[Vt]=!1;[gt]=null;[A]=0;[x]=!1;[bt];[Zt]=!1;[st]=0;[N]=!1;writable=!0;readable=!0;constructor(...t){let e=t[0]||{};if(super(),e.objectMode&&typeof e.encoding=="string")throw new TypeError("Encoding and objectMode may not be used together");Un(e)?(this[P]=!0,this[W]=null):qn(e)?(this[W]=e.encoding,this[P]=!1):(this[P]=!1,this[W]=null),this[G]=!!e.async,this[at]=this[W]?new Dn.StringDecoder(this[W]):null,e&&e.debugExposeBuffer===!0&&Object.defineProperty(this,"buffer",{get:()=>this[k]}),e&&e.debugExposePipes===!0&&Object.defineProperty(this,"pipes",{get:()=>this[F]});let{signal:s}=e;s&&(this[bt]=s,s.aborted?this[Xe]():s.addEventListener("abort",()=>this[Xe]()));}get bufferLength(){return this[A]}get encoding(){return this[W]}set encoding(t){throw new Error("Encoding must be set at instantiation time")}setEncoding(t){throw new Error("Encoding must be set at instantiation time")}get objectMode(){return this[P]}set objectMode(t){throw new Error("objectMode must be set at instantiation time")}get async(){return this[G]}set async(t){this[G]=this[G]||!!t;}[Xe](){this[Zt]=!0,this.emit("abort",this[bt]?.reason),this.destroy(this[bt]?.reason);}get aborted(){return this[Zt]}set aborted(t){}write(t,e,s){if(this[Zt])return !1;if(this[H])throw new Error("write after end");if(this[x])return this.emit("error",Object.assign(new Error("Cannot call write after a stream was destroyed"),{code:"ERR_STREAM_DESTROYED"})),!0;typeof e=="function"&&(s=e,e="utf8"),e||(e="utf8");let i=this[G]?yt:Bn;if(!this[P]&&!Buffer.isBuffer(t)){if($n(t))t=Buffer.from(t.buffer,t.byteOffset,t.byteLength);else if(In(t))t=Buffer.from(t);else if(typeof t!="string")throw new Error("Non-contiguous data written to non-objectMode stream")}return this[P]?(this[M]&&this[A]!==0&&this[Yt](!0),this[M]?this.emit("data",t):this[$e](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[M]):t.length?(typeof t=="string"&&!(e===this[W]&&!this[at]?.lastNeed)&&(t=Buffer.from(t,e)),Buffer.isBuffer(t)&&this[W]&&(t=this[at].write(t)),this[M]&&this[A]!==0&&this[Yt](!0),this[M]?this.emit("data",t):this[$e](t),this[A]!==0&&this.emit("readable"),s&&i(s),this[M]):(this[A]!==0&&this.emit("readable"),s&&i(s),this[M])}read(t){if(this[x])return null;if(this[N]=!1,this[A]===0||t===0||t&&t>this[A])return this[X](),null;this[P]&&(t=null),this[k].length>1&&!this[P]&&(this[k]=[this[W]?this[k].join(""):Buffer.concat(this[k],this[A])]);let e=this[Zs](t||null,this[k][0]);return this[X](),e}[Zs](t,e){if(this[P])this[Jt]();else {let s=e;t===s.length||t===null?this[Jt]():typeof s=="string"?(this[k][0]=s.slice(t),e=s.slice(0,t),this[A]-=t):(this[k][0]=s.subarray(t),e=s.subarray(0,t),this[A]-=t);}return this.emit("data",e),!this[k].length&&!this[H]&&this.emit("drain"),e}end(t,e,s){return typeof t=="function"&&(s=t,t=void 0),typeof e=="function"&&(s=e,e="utf8"),t!==void 0&&this.write(t,e),s&&this.once("end",s),this[H]=!0,this.writable=!1,(this[M]||!this[wt])&&this[X](),this}[lt](){this[x]||(!this[st]&&!this[F].length&&(this[N]=!0),this[wt]=!1,this[M]=!0,this.emit("resume"),this[k].length?this[Yt]():this[H]?this[X]():this.emit("drain"));}resume(){return this[lt]()}pause(){this[M]=!1,this[wt]=!0,this[N]=!1;}get destroyed(){return this[x]}get flowing(){return this[M]}get paused(){return this[wt]}[$e](t){this[P]?this[A]+=1:this[A]+=t.length,this[k].push(t);}[Jt](){return this[P]?this[A]-=1:this[A]-=this[k][0].length,this[k].shift()}[Yt](t=!1){do;while(this[Qs](this[Jt]())&&this[k].length);!t&&!this[k].length&&!this[H]&&this.emit("drain");}[Qs](t){return this.emit("data",t),this[M]}pipe(t,e){if(this[x])return t;this[N]=!1;let s=this[Z];return e=e||{},t===Js.stdout||t===Js.stderr?e.end=!1:e.end=e.end!==!1,e.proxyErrors=!!e.proxyErrors,s?e.end&&t.end():(this[F].push(e.proxyErrors?new Ke(this,t,e):new Qt(this,t,e)),this[G]?yt(()=>this[lt]()):this[lt]()),t}unpipe(t){let e=this[F].find(s=>s.dest===t);e&&(this[F].length===1?(this[M]&&this[st]===0&&(this[M]=!1),this[F]=[]):this[F].splice(this[F].indexOf(e),1),e.unpipe());}addListener(t,e){return this.on(t,e)}on(t,e){let s=super.on(t,e);if(t==="data")this[N]=!1,this[st]++,!this[F].length&&!this[M]&&this[lt]();else if(t==="readable"&&this[A]!==0)super.emit("readable");else if(Gn(t)&&this[Z])super.emit(t),this.removeAllListeners(t);else if(t==="error"&&this[gt]){let i=e;this[G]?yt(()=>i.call(this,this[gt])):i.call(this,this[gt]);}return s}removeListener(t,e){return this.off(t,e)}off(t,e){let s=super.off(t,e);return t==="data"&&(this[st]=this.listeners("data").length,this[st]===0&&!this[N]&&!this[F].length&&(this[M]=!1)),s}removeAllListeners(t){let e=super.removeAllListeners(t);return (t==="data"||t===void 0)&&(this[st]=0,!this[N]&&!this[F].length&&(this[M]=!1)),e}get emittedEnd(){return this[Z]}[X](){!this[Kt]&&!this[Z]&&!this[x]&&this[k].length===0&&this[H]&&(this[Kt]=!0,this.emit("end"),this.emit("prefinish"),this.emit("finish"),this[Vt]&&this.emit("close"),this[Kt]=!1);}emit(t,...e){let s=e[0];if(t!=="error"&&t!=="close"&&t!==x&&this[x])return !1;if(t==="data")return !this[P]&&!s?!1:this[G]?(yt(()=>this[qe](s)),!0):this[qe](s);if(t==="end")return this[ti]();if(t==="close"){if(this[Vt]=!0,!this[Z]&&!this[x])return !1;let n=super.emit("close");return this.removeAllListeners("close"),n}else if(t==="error"){this[gt]=s,super.emit(Ue,s);let n=!this[bt]||this.listeners("error").length?super.emit("error",s):!1;return this[X](),n}else if(t==="resume"){let n=super.emit("resume");return this[X](),n}else if(t==="finish"||t==="prefinish"){let n=super.emit(t);return this.removeAllListeners(t),n}let i=super.emit(t,...e);return this[X](),i}[qe](t){for(let s of this[F])s.dest.write(t)===!1&&this.pause();let e=this[N]?!1:super.emit("data",t);return this[X](),e}[ti](){return this[Z]?!1:(this[Z]=!0,this.readable=!1,this[G]?(yt(()=>this[He]()),!0):this[He]())}[He](){if(this[at]){let e=this[at].end();if(e){for(let s of this[F])s.dest.write(e);this[N]||super.emit("data",e);}}for(let e of this[F])e.end();let t=super.emit("end");return this.removeAllListeners("end"),t}async collect(){let t=Object.assign([],{dataLength:0});this[P]||(t.dataLength=0);let e=this.promise();return this.on("data",s=>{t.push(s),this[P]||(t.dataLength+=s.length);}),await e,t}async concat(){if(this[P])throw new Error("cannot concat in objectMode");let t=await this.collect();return this[W]?t.join(""):Buffer.concat(t,t.dataLength)}async promise(){return new Promise((t,e)=>{this.on(x,()=>e(new Error("stream destroyed"))),this.on("error",s=>e(s)),this.on("end",()=>t());})}[Symbol.asyncIterator](){this[N]=!1;let t=!1,e=async()=>(this.pause(),t=!0,{value:void 0,done:!0});return {next:()=>{if(t)return e();let i=this.read();if(i!==null)return Promise.resolve({done:!1,value:i});if(this[H])return e();let n,o,h=u=>{this.off("data",a),this.off("end",l),this.off(x,c),e(),o(u);},a=u=>{this.off("error",h),this.off("end",l),this.off(x,c),this.pause(),n({value:u,done:!!this[H]});},l=()=>{this.off("error",h),this.off("data",a),this.off(x,c),e(),n({done:!0,value:void 0});},c=()=>h(new Error("stream destroyed"));return new Promise((u,f)=>{o=f,n=u,this.once(x,c),this.once("error",h),this.once("end",l),this.once("data",a);})},throw:e,return:e,[Symbol.asyncIterator](){return this},[Symbol.asyncDispose]:async()=>{}}}[Symbol.iterator](){this[N]=!1;let t=!1,e=()=>(this.pause(),this.off(Ue,e),this.off(x,e),this.off("end",e),t=!0,{done:!0,value:void 0}),s=()=>{if(t)return e();let i=this.read();return i===null?e():{done:!1,value:i}};return this.once("end",e),this.once(Ue,e),this.once(x,e),{next:s,throw:e,return:e,[Symbol.iterator](){return this},[Symbol.dispose]:()=>{}}}destroy(t){if(this[x])return t?this.emit("error",t):this.emit(x),this;this[x]=!0,this[N]=!0,this[k].length=0,this[A]=0;let e=this;return typeof e.close=="function"&&!this[Vt]&&e.close(),t?this.emit("error",t):this.emit(x),this}static get isStream(){return j.isStream}};j.Minipass=te;});var mi=C(E=>{"use strict";var Hn=E&&E.__createBinding||(Object.create?(function(r,t,e,s){s===void 0&&(s=e);var i=Object.getOwnPropertyDescriptor(t,e);(!i||("get"in i?!t.__esModule:i.writable||i.configurable))&&(i={enumerable:!0,get:function(){return t[e]}}),Object.defineProperty(r,s,i);}):(function(r,t,e,s){s===void 0&&(s=e),r[s]=t[e];})),Xn=E&&E.__setModuleDefault||(Object.create?(function(r,t){Object.defineProperty(r,"default",{enumerable:!0,value:t});}):function(r,t){r.default=t;}),Kn=E&&E.__importStar||(function(){var r=function(t){return r=Object.getOwnPropertyNames||function(e){var s=[];for(var i in e)Object.prototype.hasOwnProperty.call(e,i)&&(s[s.length]=i);return s},r(t)};return function(t){if(t&&t.__esModule)return t;var e={};if(t!=null)for(var s=r(t),i=0;i<s.length;i++)s[i]!=="default"&&Hn(e,t,s[i]);return Xn(e,t),e}})();Object.defineProperty(E,"__esModule",{value:!0});E.PathScurry=E.Path=E.PathScurryDarwin=E.PathScurryPosix=E.PathScurryWin32=E.PathScurryBase=E.PathPosix=E.PathWin32=E.PathBase=E.ChildrenCache=E.ResolveCache=void 0;var ae=Ys(),re=path__default$1,Vn=require$$5$3,vt=fs__default$1,Yn=Kn(fs__default),Jn=vt.realpathSync.native,ee=require$$8$2,si=Ye(),_t={lstatSync:vt.lstatSync,readdir:vt.readdir,readdirSync:vt.readdirSync,readlinkSync:vt.readlinkSync,realpathSync:Jn,promises:{lstat:ee.lstat,readdir:ee.readdir,readlink:ee.readlink,realpath:ee.realpath}},ai=r=>!r||r===_t||r===Yn?_t:{..._t,...r,promises:{..._t.promises,...r.promises}},Zn=/^\\\\\?\\([a-z]:)\\?$/i,Qn=/^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i,tr=/^\\\\[^\\?]+\\[^\\]+$/,ii=r=>r.replace(/\//g,"\\").replace(Zn,"$1\\").replace(Qn,"\\\\$1\\").replace(tr,"$&\\"),er=/^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i,sr=/^[\\/]{2}\?[\\/](?=[a-z]:)/i,ir=/^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i,nr=/[\\/]/,L=0,li=1,ci=2,I=4,ui=6,fi=8,it=10,di=12,D=15,St=~D,Je=16,ni=32,Et=64,z=128,se=256,ne=512,ri=Et|z|ne,rr=1023,Ze=r=>r.isFile()?fi:r.isDirectory()?I:r.isSymbolicLink()?it:r.isCharacterDevice()?ci:r.isBlockDevice()?ui:r.isSocket()?di:r.isFIFO()?li:L,oi=new ae.LRUCache({max:2**12}),Ot=r=>{let t=oi.get(r);if(t)return t;let e=r.normalize("NFKD");return oi.set(r,e),e},hi=new ae.LRUCache({max:2**12}),ie=r=>{let t=hi.get(r);if(t)return t;let e=Ot(r.toLowerCase());return hi.set(r,e),e},xt=class extends ae.LRUCache{constructor(){super({max:256});}};E.ResolveCache=xt;var oe=class extends ae.LRUCache{constructor(t=16*1024){super({maxSize:t,sizeCalculation:e=>e.length+1});}};E.ChildrenCache=oe;var pi=Symbol("PathScurry setAsCwd"),R=class{name;root;roots;parent;nocase;isCWD=!1;#t;#n;get dev(){return this.#n}#i;get mode(){return this.#i}#o;get nlink(){return this.#o}#r;get uid(){return this.#r}#d;get gid(){return this.#d}#f;get rdev(){return this.#f}#u;get blksize(){return this.#u}#h;get ino(){return this.#h}#m;get size(){return this.#m}#l;get blocks(){return this.#l}#a;get atimeMs(){return this.#a}#s;get mtimeMs(){return this.#s}#b;get ctimeMs(){return this.#b}#E;get birthtimeMs(){return this.#E}#y;get atime(){return this.#y}#g;get mtime(){return this.#g}#w;get ctime(){return this.#w}#p;get birthtime(){return this.#p}#O;#x;#v;#_;#S;#M;#e;#P;#T;#k;get parentPath(){return (this.parent||this).fullpath()}get path(){return this.parentPath}constructor(t,e=L,s,i,n,o,h){this.name=t,this.#O=n?ie(t):Ot(t),this.#e=e&rr,this.nocase=n,this.roots=i,this.root=s||this,this.#P=o,this.#v=h.fullpath,this.#S=h.relative,this.#M=h.relativePosix,this.parent=h.parent,this.parent?this.#t=this.parent.#t:this.#t=ai(h.fs);}get fs(){return this.#t}depth(){return this.#x!==void 0?this.#x:this.parent?this.#x=this.parent.depth()+1:this.#x=0}childrenCache(){return this.#P}resolve(t){if(!t)return this;let e=this.getRootString(t),i=t.substring(e.length).split(this.splitSep);return e?this.getRoot(e).#F(i):this.#F(i)}#F(t){let e=this;for(let s of t)e=e.child(s);return e}children(){let t=this.#P.get(this);if(t)return t;let e=Object.assign([],{provisional:0});return this.#P.set(this,e),this.#e&=~Je,e}child(t,e){if(t===""||t===".")return this;if(t==="..")return this.parent||this;let s=this.children(),i=this.nocase?ie(t):Ot(t);for(let a of s)if(a.#O===i)return a;let n=this.parent?this.sep:"",o=this.#v?this.#v+n+t:void 0,h=this.newChild(t,L,{...e,parent:this,fullpath:o});return this.canReaddir()||(h.#e|=z),s.push(h),h}relative(){if(this.isCWD)return "";if(this.#S!==void 0)return this.#S;let t=this.name,e=this.parent;if(!e)return this.#S=this.name;let s=e.relative();return s+(!s||!e.parent?"":this.sep)+t}relativePosix(){if(this.sep==="/")return this.relative();if(this.isCWD)return "";if(this.#M!==void 0)return this.#M;let t=this.name,e=this.parent;if(!e)return this.#M=this.fullpathPosix();let s=e.relativePosix();return s+(!s||!e.parent?"":"/")+t}fullpath(){if(this.#v!==void 0)return this.#v;let t=this.name,e=this.parent;if(!e)return this.#v=this.name;let i=e.fullpath()+(e.parent?this.sep:"")+t;return this.#v=i}fullpathPosix(){if(this.#_!==void 0)return this.#_;if(this.sep==="/")return this.#_=this.fullpath();if(!this.parent){let i=this.fullpath().replace(/\\/g,"/");return /^[a-z]:\//i.test(i)?this.#_=`//?/${i}`:this.#_=i}let t=this.parent,e=t.fullpathPosix(),s=e+(!e||!t.parent?"":"/")+this.name;return this.#_=s}isUnknown(){return (this.#e&D)===L}isType(t){return this[`is${t}`]()}getType(){return this.isUnknown()?"Unknown":this.isDirectory()?"Directory":this.isFile()?"File":this.isSymbolicLink()?"SymbolicLink":this.isFIFO()?"FIFO":this.isCharacterDevice()?"CharacterDevice":this.isBlockDevice()?"BlockDevice":this.isSocket()?"Socket":"Unknown"}isFile(){return (this.#e&D)===fi}isDirectory(){return (this.#e&D)===I}isCharacterDevice(){return (this.#e&D)===ci}isBlockDevice(){return (this.#e&D)===ui}isFIFO(){return (this.#e&D)===li}isSocket(){return (this.#e&D)===di}isSymbolicLink(){return (this.#e&it)===it}lstatCached(){return this.#e&ni?this:void 0}readlinkCached(){return this.#T}realpathCached(){return this.#k}readdirCached(){let t=this.children();return t.slice(0,t.provisional)}canReadlink(){if(this.#T)return !0;if(!this.parent)return !1;let t=this.#e&D;return !(t!==L&&t!==it||this.#e&se||this.#e&z)}calledReaddir(){return !!(this.#e&Je)}isENOENT(){return !!(this.#e&z)}isNamed(t){return this.nocase?this.#O===ie(t):this.#O===Ot(t)}async readlink(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=await this.#t.promises.readlink(this.fullpath()),s=(await this.parent.realpath())?.resolve(e);if(s)return this.#T=s}catch(e){this.#R(e.code);return}}readlinkSync(){let t=this.#T;if(t)return t;if(this.canReadlink()&&this.parent)try{let e=this.#t.readlinkSync(this.fullpath()),s=this.parent.realpathSync()?.resolve(e);if(s)return this.#T=s}catch(e){this.#R(e.code);return}}#z(t){this.#e|=Je;for(let e=t.provisional;e<t.length;e++){let s=t[e];s&&s.#C();}}#C(){this.#e&z||(this.#e=(this.#e|z)&St,this.#U());}#U(){let t=this.children();t.provisional=0;for(let e of t)e.#C();}#N(){this.#e|=ne,this.#j();}#j(){if(this.#e&Et)return;let t=this.#e;(t&D)===I&&(t&=St),this.#e=t|Et,this.#U();}#B(t=""){t==="ENOTDIR"||t==="EPERM"?this.#j():t==="ENOENT"?this.#C():this.children().provisional=0;}#A(t=""){t==="ENOTDIR"?this.parent.#j():t==="ENOENT"&&this.#C();}#R(t=""){let e=this.#e;e|=se,t==="ENOENT"&&(e|=z),(t==="EINVAL"||t==="UNKNOWN")&&(e&=St),this.#e=e,t==="ENOTDIR"&&this.parent&&this.parent.#j();}#G(t,e){return this.#$(t,e)||this.#D(t,e)}#D(t,e){let s=Ze(t),i=this.newChild(t.name,s,{parent:this}),n=i.#e&D;return n!==I&&n!==it&&n!==L&&(i.#e|=Et),e.unshift(i),e.provisional++,i}#$(t,e){for(let s=e.provisional;s<e.length;s++){let i=e[s];if((this.nocase?ie(t.name):Ot(t.name))===i.#O)return this.#V(t,i,s,e)}}#V(t,e,s,i){let n=e.name;return e.#e=e.#e&St|Ze(t),n!==t.name&&(e.name=t.name),s!==i.provisional&&(s===i.length-1?i.pop():i.splice(s,1),i.unshift(e)),i.provisional++,e}async lstat(){if((this.#e&z)===0)try{return this.#q(await this.#t.promises.lstat(this.fullpath())),this}catch(t){this.#A(t.code);}}lstatSync(){if((this.#e&z)===0)try{return this.#q(this.#t.lstatSync(this.fullpath())),this}catch(t){this.#A(t.code);}}#q(t){let{atime:e,atimeMs:s,birthtime:i,birthtimeMs:n,blksize:o,blocks:h,ctime:a,ctimeMs:l,dev:c,gid:u,ino:f,mode:p,mtime:g,mtimeMs:d,nlink:b,rdev:m,size:y,uid:_}=t;this.#y=e,this.#a=s,this.#p=i,this.#E=n,this.#u=o,this.#l=h,this.#w=a,this.#b=l,this.#n=c,this.#d=u,this.#h=f,this.#i=p,this.#g=g,this.#s=d,this.#o=b,this.#f=m,this.#m=y,this.#r=_;let v=Ze(t);this.#e=this.#e&St|v|ni,v!==L&&v!==I&&v!==it&&(this.#e|=Et);}#L=[];#c=!1;#H(t){this.#c=!1;let e=this.#L.slice();this.#L.length=0,e.forEach(s=>s(null,t));}readdirCB(t,e=!1){if(!this.canReaddir()){e?t(null,[]):queueMicrotask(()=>t(null,[]));return}let s=this.children();if(this.calledReaddir()){let n=s.slice(0,s.provisional);e?t(null,n):queueMicrotask(()=>t(null,n));return}if(this.#L.push(t),this.#c)return;this.#c=!0;let i=this.fullpath();this.#t.readdir(i,{withFileTypes:!0},(n,o)=>{if(n)this.#B(n.code),s.provisional=0;else {for(let h of o)this.#G(h,s);this.#z(s);}this.#H(s.slice(0,s.provisional));});}#I;async readdir(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();if(this.#I)await this.#I;else {let s=()=>{};this.#I=new Promise(i=>s=i);try{for(let i of await this.#t.promises.readdir(e,{withFileTypes:!0}))this.#G(i,t);this.#z(t);}catch(i){this.#B(i.code),t.provisional=0;}this.#I=void 0,s();}return t.slice(0,t.provisional)}readdirSync(){if(!this.canReaddir())return [];let t=this.children();if(this.calledReaddir())return t.slice(0,t.provisional);let e=this.fullpath();try{for(let s of this.#t.readdirSync(e,{withFileTypes:!0}))this.#G(s,t);this.#z(t);}catch(s){this.#B(s.code),t.provisional=0;}return t.slice(0,t.provisional)}canReaddir(){if(this.#e&ri)return !1;let t=D&this.#e;return t===L||t===I||t===it}shouldWalk(t,e){return (this.#e&I)===I&&!(this.#e&ri)&&!t.has(this)&&(!e||e(this))}async realpath(){if(this.#k)return this.#k;if(!((ne|se|z)&this.#e))try{let t=await this.#t.promises.realpath(this.fullpath());return this.#k=this.resolve(t)}catch{this.#N();}}realpathSync(){if(this.#k)return this.#k;if(!((ne|se|z)&this.#e))try{let t=this.#t.realpathSync(this.fullpath());return this.#k=this.resolve(t)}catch{this.#N();}}[pi](t){if(t===this)return;t.isCWD=!1,this.isCWD=!0;let e=new Set([]),s=[],i=this;for(;i&&i.parent;)e.add(i),i.#S=s.join(this.sep),i.#M=s.join("/"),i=i.parent,s.push("..");for(i=t;i&&i.parent&&!e.has(i);)i.#S=void 0,i.#M=void 0,i=i.parent;}};E.PathBase=R;var Ct=class r extends R{sep="\\";splitSep=nr;constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}getRootString(t){return er.exec(t)?.[0]??re.win32.parse(t).root}getRoot(t){if(t=ii(t.toUpperCase()),t===this.root.name||/^[\\/]$/.test(t))return this.root;for(let[e,s]of Object.entries(this.roots))if(this.sameRoot(t,e))return this.roots[t]=s;return this.roots[t]=new At(t,{nocase:this.nocase,fs:this.fs}).root}sameRoot(t,e=this.root.name){return ii(t.toUpperCase())===e}};E.PathWin32=Ct;var Mt=class r extends R{splitSep="/";sep="/";constructor(t,e=L,s,i,n,o,h){super(t,e,s,i,n,o,h);}getRootString(t){return t.startsWith("/")?"/":""}getRoot(t){return this.root}newChild(t,e=L,s={}){return new r(t,e,this.root,this.roots,this.nocase,this.childrenCache(),s)}};E.PathPosix=Mt;var kt=class{root;rootPath;roots;cwd;#t;#n;#i;nocase;#o;constructor(t=process.cwd(),e,s,{nocase:i,childrenCacheSize:n=16*1024,fs:o=_t}={}){this.#o=ai(o),(t instanceof URL||t.startsWith("file://"))&&(t=(0,Vn.fileURLToPath)(t));let h=e.resolve(t);this.roots=Object.create(null),this.rootPath=this.parseRootPath(h),this.#t=new xt,this.#n=new xt,this.#i=new oe(n);let a=h.substring(this.rootPath.length).split(s);if(a.length===1&&!a[0]&&a.pop(),i===void 0)throw new TypeError("must provide nocase setting to PathScurryBase ctor");this.nocase=i,this.root=this.newRoot(this.#o),this.roots[this.rootPath]=this.root;let l=this.root,c=a.length-1,u=e.sep,f=this.rootPath,p=!1;for(let g of a){let d=c--;l=l.child(g,{relative:new Array(d).fill("..").join(u),relativePosix:new Array(d).fill("..").join("/"),fullpath:f+=(p?"":u)+g}),p=!0;}this.cwd=l;}depth(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.depth()}childrenCache(){return this.#i}resolve(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#t.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpath();return this.#t.set(e,i),i}resolvePosix(...t){let e="";for(let n=t.length-1;n>=0;n--){let o=t[n];if(!(!o||o===".")&&(e=e?`${o}/${e}`:o,this.isAbsolute(o)))break}let s=this.#n.get(e);if(s!==void 0)return s;let i=this.cwd.resolve(e).fullpathPosix();return this.#n.set(e,i),i}relative(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relative()}relativePosix(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.relativePosix()}basename(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.name}dirname(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),(t.parent||t).fullpath()}async readdir(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s}=e;if(t.canReaddir()){let i=await t.readdir();return s?i:i.map(n=>n.name)}else return []}readdirSync(t=this.cwd,e={withFileTypes:!0}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0}=e;return t.canReaddir()?s?t.readdirSync():t.readdirSync().map(i=>i.name):[]}async lstat(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstat()}lstatSync(t=this.cwd){return typeof t=="string"&&(t=this.cwd.resolve(t)),t.lstatSync()}async readlink(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.readlink();return e?s:s?.fullpath()}readlinkSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.readlinkSync();return e?s:s?.fullpath()}async realpath(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=await t.realpath();return e?s:s?.fullpath()}realpathSync(t=this.cwd,{withFileTypes:e}={withFileTypes:!1}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t.withFileTypes,t=this.cwd);let s=t.realpathSync();return e?s:s?.fullpath()}async walk(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set,l=(u,f)=>{a.add(u),u.readdirCB((p,g)=>{if(p)return f(p);let d=g.length;if(!d)return f();let b=()=>{--d===0&&f();};for(let m of g)(!n||n(m))&&h.push(s?m:m.fullpath()),i&&m.isSymbolicLink()?m.realpath().then(y=>y?.isUnknown()?y.lstat():y).then(y=>y?.shouldWalk(a,o)?l(y,b):b()):m.shouldWalk(a,o)?l(m,b):b();},!0);},c=t;return new Promise((u,f)=>{l(c,p=>{if(p)return f(p);u(h);});})}walkSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=[];(!n||n(t))&&h.push(s?t:t.fullpath());let a=new Set([t]);for(let l of a){let c=l.readdirSync();for(let u of c){(!n||n(u))&&h.push(s?u:u.fullpath());let f=u;if(u.isSymbolicLink()){if(!(i&&(f=u.realpathSync())))continue;f.isUnknown()&&f.lstatSync();}f.shouldWalk(a,o)&&a.add(f);}}return h}[Symbol.asyncIterator](){return this.iterate()}iterate(t=this.cwd,e={}){return typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd),this.stream(t,e)[Symbol.asyncIterator]()}[Symbol.iterator](){return this.iterateSync()}*iterateSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e;(!n||n(t))&&(yield s?t:t.fullpath());let h=new Set([t]);for(let a of h){let l=a.readdirSync();for(let c of l){(!n||n(c))&&(yield s?c:c.fullpath());let u=c;if(c.isSymbolicLink()){if(!(i&&(u=c.realpathSync())))continue;u.isUnknown()&&u.lstatSync();}u.shouldWalk(h,o)&&h.add(u);}}}stream(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new si.Minipass({objectMode:!0});(!n||n(t))&&h.write(s?t:t.fullpath());let a=new Set,l=[t],c=0,u=()=>{let f=!1;for(;!f;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=(b,m,y=!1)=>{if(b)return h.emit("error",b);if(i&&!y){let _=[];for(let v of m)v.isSymbolicLink()&&_.push(v.realpath().then(S=>S?.isUnknown()?S.lstat():S));if(_.length){Promise.all(_).then(()=>g(null,m,!0));return}}for(let _ of m)_&&(!n||n(_))&&(h.write(s?_:_.fullpath())||(f=!0));c--;for(let _ of m){let v=_.realpathCached()||_;v.shouldWalk(a,o)&&l.push(v);}f&&!h.flowing?h.once("drain",u):d||u();},d=!0;p.readdirCB(g,!0),d=!1;}};return u(),h}streamSync(t=this.cwd,e={}){typeof t=="string"?t=this.cwd.resolve(t):t instanceof R||(e=t,t=this.cwd);let{withFileTypes:s=!0,follow:i=!1,filter:n,walkFilter:o}=e,h=new si.Minipass({objectMode:!0}),a=new Set;(!n||n(t))&&h.write(s?t:t.fullpath());let l=[t],c=0,u=()=>{let f=!1;for(;!f;){let p=l.shift();if(!p){c===0&&h.end();return}c++,a.add(p);let g=p.readdirSync();for(let d of g)(!n||n(d))&&(h.write(s?d:d.fullpath())||(f=!0));c--;for(let d of g){let b=d;if(d.isSymbolicLink()){if(!(i&&(b=d.realpathSync())))continue;b.isUnknown()&&b.lstatSync();}b.shouldWalk(a,o)&&l.push(b);}}f&&!h.flowing&&h.once("drain",u);};return u(),h}chdir(t=this.cwd){let e=this.cwd;this.cwd=typeof t=="string"?this.cwd.resolve(t):t,this.cwd[pi](e);}};E.PathScurryBase=kt;var At=class extends kt{sep="\\";constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;typeof t=="string"&&!t.startsWith("file://")&&(t=t.replace(sr,"").replace(ir,"\\")),super(t,re.win32,"\\",{...e,nocase:s}),this.nocase=s;for(let i=this.cwd;i;i=i.parent)i.nocase=this.nocase;}parseRootPath(t){return re.win32.parse(t).root.toUpperCase()}newRoot(t){return new Ct(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")||t.startsWith("\\")||/^[a-z]:(\/|\\)/i.test(t)}};E.PathScurryWin32=At;var Rt=class extends kt{sep="/";constructor(t=process.cwd(),e={}){let{nocase:s=!1}=e;super(t,re.posix,"/",{...e,nocase:s}),this.nocase=s;}parseRootPath(t){return "/"}newRoot(t){return new Mt(this.rootPath,I,void 0,this.roots,this.nocase,this.childrenCache(),{fs:t})}isAbsolute(t){return t.startsWith("/")}};E.PathScurryPosix=Rt;var he=class extends Rt{constructor(t=process.cwd(),e={}){let{nocase:s=!0}=e;super(t,{...e,nocase:s});}};E.PathScurryDarwin=he;E.Path=process.platform==="win32"?Ct:Mt;E.PathScurry=process.platform==="win32"?At:process.platform==="darwin"?he:Rt;});var ts=C(le=>{"use strict";Object.defineProperty(le,"__esModule",{value:!0});le.Pattern=void 0;var or=Y(),hr=r=>r.length>=1,ar=r=>r.length>=1,lr=Symbol.for("nodejs.util.inspect.custom"),Qe=class r{#t;#n;#i;length;#o;#r;#d;#f;#u;#h;#m=!0;constructor(t,e,s,i){if(!hr(t))throw new TypeError("empty pattern list");if(!ar(e))throw new TypeError("empty glob list");if(e.length!==t.length)throw new TypeError("mismatched pattern list and glob list lengths");if(this.length=t.length,s<0||s>=this.length)throw new TypeError("index out of range");if(this.#t=t,this.#n=e,this.#i=s,this.#o=i,this.#i===0){if(this.isUNC()){let n=this.#l()?6:4,o=this.#t.slice(0,n),h=this.#n.slice(0,n),a=this.#t.slice(n),l=this.#n.slice(n);a[0]===""&&(a.shift(),l.shift());let c=[...o,""].join("/"),u=[...h,""].join("/");this.#t=[c,...a],this.#n=[u,...l],this.length=this.#t.length;}else if(this.isDrive()||this.isAbsolute()){let[n,...o]=this.#t,[h,...a]=this.#n;o[0]===""&&(o.shift(),a.shift());let l=`${n}/`,c=`${h}/`;this.#t=[l,...o],this.#n=[c,...a],this.length=this.#t.length;}}}[lr](){return `Pattern <${this.#n.slice(this.#i).join("/")}>`}pattern(){return this.#t[this.#i]}isString(){return typeof this.#t[this.#i]=="string"}isGlobstar(){return this.#t[this.#i]===or.GLOBSTAR}isMatcher(){return typeof this.#t[this.#i]=="object"}globString(){return this.#d=this.#d||(this.#i===0?this.isAbsolute()?this.#n[0]+this.#n.slice(1).join("/"):this.#n.join("/"):this.#n.slice(this.#i).join("/"))}hasMore(){return this.length>this.#i+1}rest(){return this.#r!==void 0?this.#r:this.hasMore()?(this.#r=new r(this.#t,this.#n,this.#i+1,this.#o),this.#r.#h=this.#h,this.#r.#u=this.#u,this.#r.#f=this.#f,this.#r):this.#r=null}#l(){let t=this.#t;return t[2]==="?"&&typeof t[3]=="string"&&/^unc$/i.test(t[3])}isUNC(){let t=this.#t,e=this.#l()?4:2;return this.#u!==void 0?this.#u:this.#u=this.#o==="win32"&&this.#i===0&&t[0]===""&&t[1]===""&&typeof t[e]=="string"&&!!t[e]&&typeof t[e+1]=="string"&&!!t[e+1]}isDrive(){let t=this.#t;return this.#f!==void 0?this.#f:this.#f=this.#o==="win32"&&this.#i===0&&this.length>1&&typeof t[0]=="string"&&/^[a-z]:$/i.test(t[0])}isAbsolute(){let t=this.#t;return this.#h!==void 0?this.#h:this.#h=t[0]===""&&t.length>1||this.isDrive()||this.isUNC()}root(){let t=this.#t[0];return typeof t=="string"&&this.isAbsolute()&&this.#i===0?t:""}checkFollowGlobstar(){return !(this.#i===0||!this.isGlobstar()||!this.#m)}markFollowGlobstar(){return this.#i===0||!this.isGlobstar()||!this.#m?!1:(this.#m=!1,!0)}};le.Pattern=Qe;});var is=C(ce=>{"use strict";Object.defineProperty(ce,"__esModule",{value:!0});ce.Ignore=void 0;var es=Y(),cr=ts(),ur=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",ss=class{relative;relativeChildren;absolute;absoluteChildren;platform;mmopts;slashRoot;constructor(t,{nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,platform:h=ur,root:a,windowsPathsNoEscape:l,allowWindowsEscape:c,braceExpandMax:u=1e4},f){this.relative=[],this.absolute=[],this.relativeChildren=[],this.absoluteChildren=[],this.platform=h,l=!!l||c===!1,this.mmopts={braceExpandMax:u,dot:!0,nobrace:e,nocase:s,noext:i,noglobstar:n,normalize:o,optimizationLevel:2,platform:h,nocomment:!0,nonegate:!0,windowsPathsNoEscape:l};let p=f?.resolve(a??"/").fullpath()??"/";this.slashRoot=(0,es.escape)(p.replace(/\\/g,"/").replace(/\/$/,""),{magicalBraces:!0,windowsPathsNoEscape:l});for(let g of t)this.add(g);}add(t){let e=new es.Minimatch(t,this.mmopts);for(let s=0;s<e.set.length;s++){let i=e.set[s],n=e.globParts[s];if(!i||!n)throw new Error("invalid pattern object");for(;i[0]==="."&&n[0]===".";)i.shift(),n.shift();let o=new cr.Pattern(i,n,0,this.platform),h=o.root()==="/"?`${this.slashRoot}/${o.rest()?.globString()??""}`:o.globString(),a=new es.Minimatch(h,this.mmopts),l=n[n.length-1]==="**",c=o.isAbsolute();c?this.absolute.push(a):this.relative.push(a),l&&(c?this.absoluteChildren.push(a):this.relativeChildren.push(a));}}ignored(t){let e=t.fullpath(),s=`${e}/`,i=t.relative()||".",n=`${i}/`;for(let o of this.relative)if(o.match(i)||o.match(n))return !0;for(let o of this.absolute)if(o.match(e)||o.match(s))return !0;return !1}childrenIgnored(t){let e=`${t.fullpath()}/`,s=`${t.relative()||"."}/`;for(let i of this.relativeChildren)if(i.match(s))return !0;for(let i of this.absoluteChildren)if(i.match(e))return !0;return !1}};ce.Ignore=ss;});var wi=C($=>{"use strict";Object.defineProperty($,"__esModule",{value:!0});$.Processor=$.SubWalks=$.MatchRecord=$.HasWalkedCache=void 0;var gi=Y(),ue=class r{parent;store;constructor(t){this.parent=t;}copy(){return new r(this)}#t(t){let e=this.store?.get(t);return e||!this.parent?e:this.parent.#t(t)}hasWalked(t,e){return !!this.#t(t.fullpath())?.has(e.globString())}storeWalked(t,e){let s=t.fullpath(),i=this.#t(s);i?i.add(e.globString()):(this.store??=new Map).set(s,new Set([e.globString()]));}};$.HasWalkedCache=ue;var fe=class r{static ABSOLUTE=2;static IF_DIR=1;store=new Map;add(t,e,s){let i=(e?r.ABSOLUTE:0)|(s?r.IF_DIR:0),n=this.store.get(t);this.store.set(t,n===void 0?i:i&n);}};$.MatchRecord=fe;var de=class{store=new Map;add(t,e){if(!t.canReaddir())return;let s=this.store.get(t);s?s.find(i=>i.globString()===e.globString())||s.push(e):this.store.set(t,[e]);}get(t){let e=this.store.get(t);if(!e)throw new Error("attempting to walk unknown path");return e}entries(){return this.keys().map(t=>[t,this.store.get(t)])}keys(){return [...this.store.keys()].filter(t=>t.canReaddir())}};$.SubWalks=de;var ns=class r{hasWalkedCache;matches=new fe;subwalks=new de;patterns;follow;dot;opts;constructor(t,e){this.opts=t,this.follow=!!t.follow,this.dot=!!t.dot,this.hasWalkedCache=e?e.copy():new ue;}processPatterns(t,e){this.patterns=e;let s=e.map(i=>[t,i]);for(let[i,n]of s){this.hasWalkedCache.storeWalked(i,n);let o=n.root(),h=n.isAbsolute()&&this.opts.absolute!==!1;if(o){i=i.resolve(o==="/"&&this.opts.root!==void 0?this.opts.root:o);let u=n.rest();if(u)n=u;else {this.matches.add(i,!0,!1);continue}}if(i.isENOENT())continue;let a,l,c=!1;for(;typeof(a=n.pattern())=="string"&&(l=n.rest());)i=i.resolve(a),n=l,c=!0;if(a=n.pattern(),l=n.rest(),c){if(this.hasWalkedCache.hasWalked(i,n))continue;this.hasWalkedCache.storeWalked(i,n);}if(typeof a=="string"){let u=a===".."||a===""||a===".";this.matches.add(i.resolve(a),h,u);continue}else if(a===gi.GLOBSTAR){(!i.isSymbolicLink()||this.follow||n.checkFollowGlobstar())&&this.subwalks.add(i,n);let u=l?.pattern(),f=l?.rest();if(!l||(u===""||u===".")&&!f)this.matches.add(i,h,u===""||u===".");else if(u===".."){let p=i.parent||i;f?this.hasWalkedCache.hasWalked(p,f)||this.subwalks.add(p,f):this.matches.add(p,h,!0);}}else typeof a=="object"&&this.subwalks.add(i,n);}return this}subwalkTargets(){return this.subwalks.keys()}child(){return new r(this.opts,this.hasWalkedCache)}filterEntries(t,e){let s=this.subwalks.get(t),i=this.child();for(let n of e)for(let o of s){let h=o.isAbsolute(),a=o.pattern(),l=o.rest();a===gi.GLOBSTAR?i.testGlobstar(n,o,l,h):typeof a=="object"?i.testMatcher(n,a,l,h):i.testString(n,a,l,h);}return i}testGlobstar(t,e,s,i){if((this.dot||!t.name.startsWith("."))&&(e.hasMore()||this.matches.add(t,i,!1),t.canReaddir()&&(this.follow||!t.isSymbolicLink()?this.subwalks.add(t,e):t.isSymbolicLink()&&(s&&e.checkFollowGlobstar()?this.subwalks.add(t,s):e.markFollowGlobstar()&&this.subwalks.add(t,e)))),s){let n=s.pattern();if(typeof n=="string"&&n!==".."&&n!==""&&n!==".")this.testString(t,n,s.rest(),i);else if(n===".."){let o=t.parent||t;this.subwalks.add(o,s);}else typeof n=="object"&&this.testMatcher(t,n,s.rest(),i);}}testMatcher(t,e,s,i){e.testUnchecked(t.name)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}testString(t,e,s,i){t.isNamed(e)&&(s?this.subwalks.add(t,s):this.matches.add(t,i,!1));}};$.Processor=ns;});var yi=C(Q=>{"use strict";Object.defineProperty(Q,"__esModule",{value:!0});Q.GlobStream=Q.GlobWalker=Q.GlobUtil=void 0;var fr=Ye(),bi=is(),rs=wi(),{ABSOLUTE:pe,IF_DIR:me}=rs.MatchRecord,dr=(r,t,e)=>typeof r=="string"?new bi.Ignore([r],t,e):Array.isArray(r)?new bi.Ignore(r,t,e):r,Pt=class{path;patterns;opts;seen=new Set;paused=!1;aborted=!1;#t=[];#n;#i;signal;maxDepth;includeChildMatches;constructor(t,e,s){if(this.patterns=t,this.path=e,this.opts=s,this.#i=!s.posix&&s.platform==="win32"?"\\":"/",this.includeChildMatches=s.includeChildMatches!==!1,(s.ignore||!this.includeChildMatches)&&(this.#n=dr(s.ignore??[],s,e),!this.includeChildMatches&&typeof this.#n.add!="function")){let i="cannot ignore child matches, ignore lacks add() method.";throw new Error(i)}this.maxDepth=s.maxDepth||1/0,s.signal&&(this.signal=s.signal,this.signal.addEventListener("abort",()=>{this.#t.length=0;}));}#o(t){return this.seen.has(t)||!!this.#n?.ignored?.(t)}#r(t){return !!this.#n?.childrenIgnored?.(t)}pause(){this.paused=!0;}resume(){if(this.signal?.aborted)return;this.paused=!1;let t;for(;!this.paused&&(t=this.#t.shift());)t();}onResume(t){this.paused?this.#t.push(t):t();}async matchCheck(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||await t.realpath(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?await i.lstat():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=await o.realpath();h&&(h.isUnknown()||this.opts.stat)&&await h.lstat();}return this.matchCheckTest(o,e)}matchCheckTest(t,e){return t&&(this.maxDepth===1/0||t.depth()<=this.maxDepth)&&(!e||t.canReaddir())&&(!this.opts.nodir||!t.isDirectory())&&(!this.opts.nodir||!this.opts.follow||!t.isSymbolicLink()||!t.realpathCached()?.isDirectory())&&!this.#o(t)?t:void 0}matchCheckSync(t,e){if(e&&this.opts.nodir)return;let s,i;if(this.opts.realpath){if(s=t.realpathCached()||t.realpathSync(),!s)return;i=s;}else i=t;let o=i.isUnknown()||this.opts.stat?i.lstatSync():i;if(this.opts.follow&&this.opts.nodir&&o?.isSymbolicLink()){let h=o.realpathSync();h&&(h?.isUnknown()||this.opts.stat)&&h.lstatSync();}return this.matchCheckTest(o,e)}matchFinish(t,e){this.#o(t)||this.#d(t,e);}#d(t,e){if(!this.includeChildMatches&&this.#n?.add){let n=`${t.relativePosix()}/**`;this.#n.add(n);}let s=this.opts.absolute===void 0?e:this.opts.absolute;this.seen.add(t);let i=this.opts.mark&&t.isDirectory()?this.#i:"";if(this.opts.withFileTypes)this.matchEmit(t);else if(s){let n=this.opts.posix?t.fullpathPosix():t.fullpath();this.matchEmit(n+i);}else {let n=this.opts.posix?t.relativePosix():t.relative(),o=this.opts.dotRelative&&!n.startsWith(`..${this.#i}`)?`.${this.#i}`:"";this.matchEmit(n?o+n+i:`.${i}`);}}async match(t,e,s){let i=await this.matchCheck(t,s);i&&this.matchFinish(i,e);}matchSync(t,e,s){let i=this.matchCheckSync(t,s);i&&this.#d(i,e);}walkCB(t,e,s){if(this.signal?.aborted)return s();this.walkCB2(t,e,new rs.Processor(this.opts),s);}walkCB2(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#o(h)||(n++,this.match(h,!!(a&pe),!!(a&me)).then(()=>o()));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirCached();h.calledReaddir()?this.walkCB3(h,a,s,o):h.readdirCB((l,c)=>this.walkCB3(h,c,s,o),!0);}o();}walkCB3(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#o(a)||(o++,this.match(a,!!(l&pe),!!(l&me)).then(()=>h()));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2(a,l,n.child(),h);h();}walkCBSync(t,e,s){if(this.signal?.aborted)return s();this.walkCB2Sync(t,e,new rs.Processor(this.opts),s);}walkCB2Sync(t,e,s,i){if(this.#r(t)||this.signal?.aborted)return i();if(this.paused){this.onResume(()=>this.walkCB2Sync(t,e,s,i));return}s.processPatterns(t,e);let n=1,o=()=>{--n===0&&i();};for(let[h,a]of s.matches.store)this.#o(h)||this.matchSync(h,!!(a&pe),!!(a&me));for(let h of s.subwalkTargets()){if(this.maxDepth!==1/0&&h.depth()>=this.maxDepth)continue;n++;let a=h.readdirSync();this.walkCB3Sync(h,a,s,o);}o();}walkCB3Sync(t,e,s,i){let n=s.filterEntries(t,e),o=1,h=()=>{--o===0&&i();};for(let[a,l]of n.matches.store)this.#o(a)||this.matchSync(a,!!(l&pe),!!(l&me));for(let[a,l]of n.subwalks.entries())o++,this.walkCB2Sync(a,l,n.child(),h);h();}};Q.GlobUtil=Pt;var os=class extends Pt{matches=[];constructor(t,e,s){super(t,e,s);}matchEmit(t){this.matches.push(t);}async walk(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&await this.path.lstat(),await new Promise((t,e)=>{this.walkCB(this.path,this.patterns,()=>{this.signal?.aborted?e(this.signal.reason):t(this.matches);});}),this.matches}walkSync(){if(this.signal?.aborted)throw this.signal.reason;return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>{if(this.signal?.aborted)throw this.signal.reason}),this.matches}};Q.GlobWalker=os;var hs=class extends Pt{results;constructor(t,e,s){super(t,e,s),this.results=new fr.Minipass({signal:this.signal,objectMode:!0}),this.results.on("drain",()=>this.resume()),this.results.on("resume",()=>this.resume());}matchEmit(t){this.results.write(t),this.results.flowing||this.pause();}stream(){let t=this.path;return t.isUnknown()?t.lstat().then(()=>{this.walkCB(t,this.patterns,()=>this.results.end());}):this.walkCB(t,this.patterns,()=>this.results.end()),this.results}streamSync(){return this.path.isUnknown()&&this.path.lstatSync(),this.walkCBSync(this.path,this.patterns,()=>this.results.end()),this.results}};Q.GlobStream=hs;});var ls=C(be=>{"use strict";Object.defineProperty(be,"__esModule",{value:!0});be.Glob=void 0;var pr=Y(),mr=require$$5$3,ge=mi(),gr=ts(),we=yi(),wr=typeof process=="object"&&process&&typeof process.platform=="string"?process.platform:"linux",as=class{absolute;cwd;root;dot;dotRelative;follow;ignore;magicalBraces;mark;matchBase;maxDepth;nobrace;nocase;nodir;noext;noglobstar;pattern;platform;realpath;scurry;stat;signal;windowsPathsNoEscape;withFileTypes;includeChildMatches;opts;patterns;constructor(t,e){if(!e)throw new TypeError("glob options required");if(this.withFileTypes=!!e.withFileTypes,this.signal=e.signal,this.follow=!!e.follow,this.dot=!!e.dot,this.dotRelative=!!e.dotRelative,this.nodir=!!e.nodir,this.mark=!!e.mark,e.cwd?(e.cwd instanceof URL||e.cwd.startsWith("file://"))&&(e.cwd=(0,mr.fileURLToPath)(e.cwd)):this.cwd="",this.cwd=e.cwd||"",this.root=e.root,this.magicalBraces=!!e.magicalBraces,this.nobrace=!!e.nobrace,this.noext=!!e.noext,this.realpath=!!e.realpath,this.absolute=e.absolute,this.includeChildMatches=e.includeChildMatches!==!1,this.noglobstar=!!e.noglobstar,this.matchBase=!!e.matchBase,this.maxDepth=typeof e.maxDepth=="number"?e.maxDepth:1/0,this.stat=!!e.stat,this.ignore=e.ignore,this.withFileTypes&&this.absolute!==void 0)throw new Error("cannot set absolute and withFileTypes:true");let s=typeof t=="string"?[t]:t;if(this.windowsPathsNoEscape=!!e.windowsPathsNoEscape||e.allowWindowsEscape===!1,this.windowsPathsNoEscape&&(s=s.map(l=>l.replace(/\\/g,"/"))),this.matchBase){if(e.noglobstar)throw new TypeError("base matching requires globstar");s=s.map(l=>l.includes("/")?l:`./**/${l}`);}if(this.pattern=s,this.platform=e.platform||wr,this.opts={...e,platform:this.platform},e.scurry){if(this.scurry=e.scurry,e.nocase!==void 0&&e.nocase!==e.scurry.nocase)throw new Error("nocase option contradicts provided scurry option")}else {let l=e.platform==="win32"?ge.PathScurryWin32:e.platform==="darwin"?ge.PathScurryDarwin:e.platform?ge.PathScurryPosix:ge.PathScurry;this.scurry=new l(this.cwd,{nocase:e.nocase,fs:e.fs});}this.nocase=this.scurry.nocase;let i=this.platform==="darwin"||this.platform==="win32",n={braceExpandMax:1e4,...e,dot:this.dot,matchBase:this.matchBase,nobrace:this.nobrace,nocase:this.nocase,nocaseMagicOnly:i,nocomment:!0,noext:this.noext,nonegate:!0,optimizationLevel:2,platform:this.platform,windowsPathsNoEscape:this.windowsPathsNoEscape},o=this.pattern.map(l=>new pr.Minimatch(l,n)),[h,a]=o.reduce((l,c)=>(l[0].push(...c.set),l[1].push(...c.globParts),l),[[],[]]);this.patterns=h.map((l,c)=>{let u=a[c];if(!u)throw new Error("invalid pattern object");return new gr.Pattern(l,u,0,this.platform)});}async walk(){return await new we.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walk()}walkSync(){return new we.GlobWalker(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).walkSync()}stream(){return new we.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).stream()}streamSync(){return new we.GlobStream(this.patterns,this.scurry.cwd,{...this.opts,maxDepth:this.maxDepth!==1/0?this.maxDepth+this.scurry.cwd.depth():1/0,platform:this.platform,nocase:this.nocase,includeChildMatches:this.includeChildMatches}).streamSync()}iterateSync(){return this.streamSync()[Symbol.iterator]()}[Symbol.iterator](){return this.iterateSync()}iterate(){return this.stream()[Symbol.asyncIterator]()}[Symbol.asyncIterator](){return this.iterate()}};be.Glob=as;});var cs=C(ye=>{"use strict";Object.defineProperty(ye,"__esModule",{value:!0});ye.hasMagic=void 0;var br=Y(),yr=(r,t={})=>{for(let e of Array.isArray(r)?r:[r])if(new br.Minimatch(e,t).hasMagic())return !0;return !1};ye.hasMagic=yr;});Object.defineProperty(exports,"__esModule",{value:true});exports.glob=exports.sync=exports.iterate=exports.iterateSync=exports.stream=exports.streamSync=exports.Ignore=exports.hasMagic=exports.Glob=exports.unescape=exports.escape=void 0;exports.globStreamSync=Tt;exports.globStream=us;exports.globSync=fs;exports.globIterateSync=Ft;exports.globIterate=ds;var Si=Y(),nt=ls(),Sr=cs(),_i=Y();Object.defineProperty(exports,"escape",{enumerable:true,get:function(){return _i.escape}});Object.defineProperty(exports,"unescape",{enumerable:true,get:function(){return _i.unescape}});var vr=ls();Object.defineProperty(exports,"Glob",{enumerable:true,get:function(){return vr.Glob}});var _r=cs();Object.defineProperty(exports,"hasMagic",{enumerable:true,get:function(){return _r.hasMagic}});var Er=is();Object.defineProperty(exports,"Ignore",{enumerable:true,get:function(){return Er.Ignore}});function Tt(r,t={}){return new nt.Glob(r,t).streamSync()}function us(r,t={}){return new nt.Glob(r,t).stream()}function fs(r,t={}){return new nt.Glob(r,t).walkSync()}async function vi(r,t={}){return new nt.Glob(r,t).walk()}function Ft(r,t={}){return new nt.Glob(r,t).iterateSync()}function ds(r,t={}){return new nt.Glob(r,t).iterate()}exports.streamSync=Tt;exports.stream=Object.assign(us,{sync:Tt});exports.iterateSync=Ft;exports.iterate=Object.assign(ds,{sync:Ft});exports.sync=Object.assign(fs,{stream:Tt,iterate:Ft});exports.glob=Object.assign(vi,{glob:vi,globSync:fs,sync:exports.sync,globStream:us,stream:exports.stream,globStreamSync:Tt,streamSync:exports.streamSync,globIterate:ds,iterate:exports.iterate,globIterateSync:Ft,iterateSync:exports.iterateSync,Glob:nt.Glob,hasMagic:Sr.hasMagic,escape:Si.escape,unescape:Si.unescape});exports.glob.glob=exports.glob;
 		
 	} (index_min$1));
 	return index_min$1;
@@ -164094,7 +164552,7 @@ function requireFetcher () {
 	Object.defineProperty(fetcher, "__esModule", { value: true });
 	fetcher.DefaultFetcher = fetcher.BaseFetcher = void 0;
 	const debug_1 = __importDefault(requireSrc$1());
-	const fs_1 = __importDefault(fs__default);
+	const fs_1 = __importDefault(fs__default$1);
 	const error_1 = requireError$2();
 	const tmpfile_1 = requireTmpfile();
 	const promise_retry_1 = requireLib$b();
@@ -164586,7 +165044,7 @@ function requireUpdater () {
 	updater.Updater = void 0;
 	const models_1 = requireDist$4();
 	const debug_1 = __importDefault(requireSrc$1());
-	const fs = __importStar(fs__default);
+	const fs = __importStar(fs__default$1);
 	const path = __importStar(path__default);
 	const package_json_1 = require$$4$1;
 	const config_1 = requireConfig$1();
@@ -165001,7 +165459,7 @@ function requireTarget () {
 	See the License for the specific language governing permissions and
 	limitations under the License.
 	*/
-	const fs_1 = __importDefault(fs__default);
+	const fs_1 = __importDefault(fs__default$1);
 	const error_1 = requireError$1();
 	// Downloads and returns the specified target from the provided TUF Updater.
 	async function readTarget(tuf, targetPath) {
@@ -165097,7 +165555,7 @@ function requireClient () {
 	See the License for the specific language governing permissions and
 	limitations under the License.
 	*/
-	const fs_1 = __importDefault(fs__default);
+	const fs_1 = __importDefault(fs__default$1);
 	const path_1 = __importDefault(path__default);
 	const tuf_js_1 = requireDist$3();
 	const _1 = requireDist$2();
@@ -168699,6 +169157,14 @@ var packslip = /*#__PURE__*/Object.freeze({
     verifyRelease: verifyRelease
 });
 
+/**
+ * Verify a downloaded mise release asset against the signed packslip that
+ * mise releases ship (`packslip.sigstore.json`) from 2026.9.3 on.
+ *
+ * The verifier, digest check and bundle download are injected so the policy
+ * (which identity and tag to require, when to fall back) is testable without
+ * the network or sigstore.
+ */
 const PACKSLIP_ISSUER = 'https://token.actions.githubusercontent.com';
 const PACKSLIP_PROJECT = 'github.com/jdx/mise';
 /** The first mise release that shipped `packslip.sigstore.json`. */
@@ -168726,6 +169192,13 @@ function packslipUrl(version) {
 function packslipIdentity(version) {
     return `https://github.com/jdx/mise/.github/workflows/release.yml@refs/tags/v${version}`;
 }
+/** A TUF cache directory made under `root`. */
+function tufCacheDirIn(root) {
+    return {
+        create: () => fs.promises.mkdtemp(path$2.join(root, 'mise-action-tuf-')),
+        remove: dir => fs.promises.rm(dir, { recursive: true, force: true })
+    };
+}
 /**
  * Returns true once `filePath` is verified against the release's packslip, and
  * false when an older release has no packslip (`fetchBundle` resolves
@@ -168734,7 +169207,7 @@ function packslipIdentity(version) {
  * downgrade to the weaker checksum check. Any failure throws; callers must not
  * fall back.
  */
-async function verifyAgainstPackslip(filePath, version, assetName, fetchBundle, verifier) {
+async function verifyAgainstPackslip(filePath, version, assetName, fetchBundle, verifier, tufCacheDir, warn = () => { }) {
     const bundle = await fetchBundle(packslipUrl(version));
     if (bundle === undefined) {
         if (packslipRequired(version)) {
@@ -168742,12 +169215,28 @@ async function verifyAgainstPackslip(filePath, version, assetName, fetchBundle, 
         }
         return false;
     }
-    const statement = await verifier.verifyRelease(bundle, {
-        identity: packslipIdentity(version),
-        issuer: PACKSLIP_ISSUER,
-        project: PACKSLIP_PROJECT,
-        tag: `v${version}`
-    });
+    // Sigstore trusts a `root.json` that already sits in its default TUF cache,
+    // so each verification starts from an empty cache of its own, which sigstore
+    // seeds with the root it ships.
+    const tufCachePath = await tufCacheDir.create();
+    let statement;
+    try {
+        statement = await verifier.verifyRelease(bundle, {
+            identity: packslipIdentity(version),
+            issuer: PACKSLIP_ISSUER,
+            project: PACKSLIP_PROJECT,
+            tag: `v${version}`,
+            sigstore: { tufCachePath }
+        });
+    }
+    finally {
+        // A failed removal is reported and nothing more: it must not replace the
+        // verification's own result or error.
+        await tufCacheDir.remove(tufCachePath).catch((err) => {
+            const message = err instanceof Error ? err.message : String(err);
+            warn(`Could not remove the temporary TUF cache at ${tufCachePath}: ${message}`);
+        });
+    }
     await verifier.verifyFileDigest(filePath, verifier.findArtifact(statement, assetName));
     return true;
 }
@@ -168774,9 +169263,174 @@ async function moveFile(src, dest, ops) {
     catch (err) {
         if (err.code !== 'EXDEV')
             throw err;
-        await ops.copyFile(src, dest);
+        // A copy onto an existing link would write through it, so remove whatever
+        // is at `dest` and copy only to a new file.
+        try {
+            await ops.unlink(dest);
+        }
+        catch (unlinkErr) {
+            if (unlinkErr.code !== 'ENOENT') {
+                throw unlinkErr;
+            }
+        }
+        await ops.copyFile(src, dest, fs.constants.COPYFILE_EXCL);
         await ops.unlink(src);
     }
+}
+
+/**
+ * Makes text from a tool that read an unverified archive safe to put in an
+ * error message: control characters are dropped, a line that would start a
+ * workflow command (`::...`, even after leading whitespace) is prefixed, and
+ * `##[`, which the runner recognizes anywhere in a line, is broken up.
+ */
+function sanitizeToolOutput(text, maxLength = 2000) {
+    const cleaned = text
+        .replace(/\r\n?/g, '\n')
+        // Everything but newline, plus the Unicode line and paragraph separators.
+        // eslint-disable-next-line no-control-regex
+        .replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u2028\u2029]/g, '')
+        .split('\n')
+        .map(line => line.replaceAll('##[', '## ['))
+        .map(line => (/^\s*::/.test(line) ? `| ${line}` : line))
+        .join('\n')
+        .trim();
+    return cleaned.length > maxLength
+        ? `${cleaned.slice(0, maxLength)}...`
+        : cleaned;
+}
+/**
+ * Runs a tool that reads an unverified archive without letting its output
+ * reach the log: nothing is printed on success, and a failure throws an error
+ * carrying the sanitized output.
+ */
+async function runQuiet(run, command, args, options) {
+    let result;
+    try {
+        result = await run(command, args, options);
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        throw new Error(`${command} failed: ${sanitizeToolOutput(message)}`, {
+            cause: err
+        });
+    }
+    if (result.exitCode !== 0) {
+        const output = sanitizeToolOutput(`${result.stderr}\n${result.stdout}`);
+        throw new Error(`${command} failed with exit code ${result.exitCode}${output ? `: ${output}` : ''}`);
+    }
+}
+const fileOps = {
+    lstat: p => fs.promises.lstat(p),
+    realpath: p => fs.promises.realpath(p)
+};
+/**
+ * Checks an extracted binary against the configured `sha256` before it is
+ * moved anywhere. Only a regular file that really lives under `root` is
+ * hashed, so an archive member that is a symlink, directory or FIFO can't make
+ * the check read something else.
+ */
+async function verifyExtractedBinary(filePath, root, want, sha256File, ops = fileOps) {
+    let stat;
+    try {
+        stat = await ops.lstat(filePath);
+    }
+    catch {
+        throw new Error(`mise binary not found in the archive at ${filePath}`);
+    }
+    if (!stat.isFile()) {
+        throw new Error(`${filePath} in the archive is not a regular file`);
+    }
+    const realRoot = await ops.realpath(root);
+    const realFile = await ops.realpath(filePath);
+    if (!realFile.startsWith(realRoot + path$2.sep)) {
+        throw new Error(`${filePath} in the archive resolves outside ${root}`);
+    }
+    const got = await sha256File(filePath);
+    if (got !== want) {
+        throw new Error(`SHA256 mismatch: expected ${want}, got ${got} for the mise binary in the downloaded archive`);
+    }
+}
+/**
+ * Compares an installed binary with the configured `sha256`. On a mismatch the
+ * listed files are removed first, so nothing unverified stays where PATH may
+ * already point.
+ */
+async function verifyInstalledBinary(filePath, want, removeOnMismatch, sha256File, rm) {
+    const got = await sha256File(filePath);
+    if (got === want)
+        return;
+    for (const p of removeOnMismatch) {
+        try {
+            await rm(p);
+        }
+        catch {
+            // The mismatch error below is the one to report.
+        }
+    }
+    throw new Error(`SHA256 mismatch: expected ${want}, got ${got} for ${filePath}`);
+}
+/**
+ * With `sha256` set only `mise.exe` is checked against the configured digest,
+ * so `mise-shim.exe` from the same zip is installed only when the zip itself
+ * verifies as a release asset. Without it the download was already verified.
+ */
+async function shimInstallDecision(opts) {
+    if (opts.platform !== 'win32')
+        return { install: false };
+    if (!opts.sha256)
+        return { install: true };
+    try {
+        await opts.verifyArchive();
+        return { install: true };
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+            install: false,
+            removeExisting: true,
+            reason: sanitizeToolOutput(message)
+        };
+    }
+}
+function createShimRunState() {
+    return { installed: false, skipped: false, removePending: false };
+}
+/**
+ * Records a decision and says what to do with the shim file. A refusal removes
+ * a shim that is already there (for example restored from the cache), unless
+ * this run verified and installed it.
+ */
+function settleShimDecision(state, decision) {
+    if (decision.install) {
+        state.installed = true;
+        return 'install';
+    }
+    if (!decision.removeExisting)
+        return 'leave';
+    state.skipped = true;
+    if (state.installed)
+        return 'leave';
+    state.removePending = true;
+    return 'remove';
+}
+/**
+ * Removes a shim that `settleShimDecision` refused. The removal stays pending
+ * until it succeeds, so a caller that recovers from the failure (the download
+ * falls back to another source) reaches it again and fails there instead of
+ * finishing with the unverified shim in place.
+ */
+async function removeRefusedShim(state, shimPath, rm) {
+    if (!state.removePending)
+        return;
+    try {
+        await rm(shimPath);
+    }
+    catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        throw new Error(`Could not remove the unverified ${shimPath}: ${sanitizeToolOutput(message)}`, { cause: err });
+    }
+    state.removePending = false;
 }
 
 /**
@@ -168812,6 +169466,36 @@ function parsePlugins(input) {
     return plugins;
 }
 
+const NUMBER = '(0|[1-9]\\d*)';
+const VERSION = `${NUMBER}\\.${NUMBER}\\.${NUMBER}`;
+const VERSION_PATTERN = new RegExp(`^${VERSION}$`);
+// Publication times are Unix seconds, ten digits from 2001 to 2286, so a row
+// cut off inside its timestamp is rejected rather than read as an old date.
+const ROW_PATTERN = new RegExp(`^v(${VERSION})\\t([1-9]\\d{9})$`);
+/**
+ * Parses a mise version taken from an unsigned index: exactly three decimal
+ * numbers without leading zeros, and nothing else. Returns the numeric parts,
+ * or undefined for anything else.
+ */
+function parseExactMiseVersion(version) {
+    const match = VERSION_PATTERN.exec(version);
+    if (!match)
+        return undefined;
+    const parts = match.slice(1).map(Number);
+    return parts.every(Number.isSafeInteger) ? parts : undefined;
+}
+/**
+ * Parses the body of mise.jdx.dev/VERSION. The body is not signed and goes
+ * into log lines, file names and URLs, so anything but a plain version fails
+ * without echoing it.
+ */
+function parseVersionFile(body) {
+    const version = body.trim().replace(/^v/, '');
+    if (!parseExactMiseVersion(version)) {
+        throw new Error('https://mise.jdx.dev/VERSION is not a mise version');
+    }
+    return version;
+}
 /** Select the highest eligible mise calendar version from the published index. */
 function selectMiseRelease(index, cutoff) {
     if (!Number.isFinite(cutoff.getTime())) {
@@ -168822,17 +169506,14 @@ function selectMiseRelease(index, cutoff) {
     for (const line of index.split(/\r?\n/)) {
         if (!line.trim())
             continue;
-        const match = /^v(\d+\.\d+\.\d+)\t(\d+)$/.exec(line);
+        const match = ROW_PATTERN.exec(line);
         if (!match)
             throw new Error('Invalid mise release index row');
         const version = match[1];
-        const key = version.split('.').map(Number);
-        const publishedAt = Number(match[2]);
-        if (!key.every(Number.isSafeInteger) ||
-            !Number.isSafeInteger(publishedAt) ||
-            !Number.isFinite(new Date(publishedAt * 1000).getTime())) {
+        const key = parseExactMiseVersion(version);
+        const publishedAt = Number(match[5]);
+        if (!key)
             throw new Error('Invalid mise release index row');
-        }
         if (publishedAt * 1000 > cutoff.getTime())
             continue;
         // This comparator is only for mise's numeric calendar versions, not tools.
@@ -168847,6 +169528,35 @@ function selectMiseRelease(index, cutoff) {
         }
     }
     return selected;
+}
+// The first mise release with minisign-signed SHASUMS256.txt.
+const MINISIGN_STARTED_AT = [2024, 12, 24];
+/**
+ * Whether `version` is a mise release from before signed checksums. The whole
+ * string must be a version; anything else is not exempt.
+ */
+function miseReleasePredatesMinisign(version) {
+    const parts = parseExactMiseVersion(version.replace(/^v/, ''));
+    if (!parts)
+        return false;
+    for (let i = 0; i < parts.length; i++) {
+        if (parts[i] !== MINISIGN_STARTED_AT[i]) {
+            return parts[i] < MINISIGN_STARTED_AT[i];
+        }
+    }
+    return false;
+}
+/**
+ * Whether mise `version` may be installed without signed checksums. Only a
+ * release the workflow pinned with the `version` input qualifies: an unpinned
+ * version comes from an unsigned index, which must not be able to turn the
+ * check off by naming an old release.
+ */
+function mayInstallWithoutSignedChecksums(version, pinnedVersion) {
+    const pinned = pinnedVersion.trim().replace(/^v/, '');
+    return (Boolean(pinned) &&
+        pinned === version.replace(/^v/, '') &&
+        miseReleasePredatesMinisign(pinned));
 }
 
 // Outputs that already mean something else, and so can't be a tool's name.
@@ -168900,6 +169610,40 @@ function buildInstallCommand(installArgs, useLocked, useMonorepo) {
     ].join(' ');
 }
 
+/** The first mise release with `mise env --redacted`. */
+const REDACTED_SINCE = [2025, 8, 18];
+/**
+ * The environment for the `mise env` calls whose output is exported. Unless
+ * the token is persisted, later steps do not have it, so mise must not be able
+ * to expand it into a value they get.
+ */
+function miseEnvForExport(env, persistGitHubToken) {
+    const childEnv = {};
+    for (const [key, value] of Object.entries(env)) {
+        if (value !== undefined)
+            childEnv[key] = value;
+    }
+    if (!/^true$/i.test(persistGitHubToken)) {
+        delete childEnv.MISE_GITHUB_TOKEN;
+        delete childEnv.MISE_GITHUB_ENTERPRISE_TOKEN;
+    }
+    return childEnv;
+}
+/**
+ * Whether the mise that printed this `mise version` output has
+ * `env --redacted`. Output that can't be parsed counts as a newer mise.
+ */
+function supportsRedacted(versionOutput) {
+    const match = versionOutput.trim().match(/^v?(\d+)\.(\d+)\.(\d+)/);
+    if (!match)
+        return true;
+    const actual = match.slice(1).map(Number);
+    for (let i = 0; i < REDACTED_SINCE.length; i++) {
+        if (actual[i] !== REDACTED_SINCE[i])
+            return actual[i] > REDACTED_SINCE[i];
+    }
+    return true;
+}
 /**
  * The PATH entries mise manages, from the output of `mise env --paths`.
  * mise versions without the flag exit non-zero; those return undefined so the
@@ -168914,7 +169658,173 @@ function parseManagedPaths(exitCode, stdout) {
 function selectPathAdditions(managedPaths, derive) {
     return managedPaths ?? derive();
 }
+function normalizePathEntry(entry, platform) {
+    if (platform === 'win32')
+        return path$2.win32.normalize(entry).toLowerCase();
+    return path$2.posix.normalize(entry);
+}
+/**
+ * The entries mise added in front of the current PATH, derived from the PATH
+ * it computed. Used when the installed mise has no `env --paths`.
+ */
+function derivePathAdditions(computedPath, currentPath, platform) {
+    const delimiter = platform === 'win32' ? ';' : ':';
+    const currentEntries = currentPath.split(delimiter).filter(Boolean);
+    const computedEntries = computedPath.split(delimiter).filter(Boolean);
+    const normalizedCurrent = currentEntries.map(e => normalizePathEntry(e, platform));
+    const normalizedComputed = computedEntries.map(e => normalizePathEntry(e, platform));
+    // mise prepends its tool and [env] _.path entries to the existing PATH.
+    // Prefer the prefix before the unchanged current PATH so entries that mise
+    // intentionally promotes retain their position.
+    if (normalizedCurrent.length > 0) {
+        for (let index = 0; index <= normalizedComputed.length - normalizedCurrent.length; index++) {
+            const currentPathStartsHere = normalizedCurrent.every((entry, offset) => normalizedComputed[index + offset] === entry);
+            if (currentPathStartsHere)
+                return computedEntries.slice(0, index);
+        }
+    }
+    // Fall back to a set difference if mise normalized the inherited PATH.
+    const currentSet = new Set(normalizedCurrent);
+    return computedEntries.filter(entry => !currentSet.has(normalizePathEntry(entry, platform)));
+}
+async function readEnvJson(options, args, env) {
+    const command = `mise ${args.join(' ')}`;
+    const { exitCode, stdout } = await options.runMise(args, env);
+    // mise's output and errors can hold the values, so neither is shown.
+    if (exitCode !== 0) {
+        throw new Error(`${command} failed with exit code ${exitCode}`);
+    }
+    let parsed;
+    try {
+        parsed = JSON.parse(stdout);
+    }
+    catch {
+        throw new Error(`${command} did not print valid JSON`);
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error(`${command} did not print a JSON object`);
+    }
+    return parsed;
+}
+/**
+ * Export mise's environment to later steps: variables through GITHUB_ENV and
+ * mise's PATH entries through GITHUB_PATH. Every value mise marks as redacted
+ * is masked before anything is written. The evaluations and the checks all
+ * happen before the first write, so a failure in them exports nothing. A
+ * failure while writing can leave the variables already appended.
+ */
+async function exportMiseEnvironment(options) {
+    const env = miseEnvForExport(options.env, options.persistGitHubToken);
+    const currentPath = options.env.PATH ?? '';
+    const version = await options.runMise(['version'], env);
+    const redacted = version.exitCode !== 0 || supportsRedacted(version.stdout);
+    const vars = await readEnvJson(options, ['env', '--json'], env);
+    if (redacted) {
+        const redactedVars = await readEnvJson(options, ['env', '--redacted', '--json'], env);
+        // Each call evaluates the config again, and a value can differ between
+        // them, so mask what was exported as well as what was reported redacted.
+        const secrets = new Set();
+        for (const [key, value] of Object.entries(redactedVars)) {
+            if (typeof value === 'string')
+                secrets.add(value);
+            const exported = Object.hasOwn(vars, key) ? vars[key] : undefined;
+            if (typeof exported === 'string')
+                secrets.add(exported);
+        }
+        secrets.delete('');
+        for (const secret of secrets)
+            options.setSecret(secret);
+        options.info(`Masked ${secrets.size} redacted values`);
+    }
+    else {
+        options.info('This mise cannot report redacted values (mise 2025.8.18 or later can), so none are masked');
+    }
+    // Only PATH itself is the path; on Linux and macOS `path` is a different
+    // variable.
+    const isPath = (key) => options.platform === 'win32' ? key.toUpperCase() === 'PATH' : key === 'PATH';
+    const variables = [];
+    let computedPath;
+    for (const [key, value] of Object.entries(vars)) {
+        if (typeof value !== 'string')
+            continue;
+        if (isPath(key)) {
+            computedPath ??= value;
+            continue;
+        }
+        // GITHUB_ENV takes `name<<delimiter` or `name=value` on one line, so these
+        // would let a name add lines or variables of its own.
+        if (!key || /[\r\n\0=]/.test(key) || key.includes('<<')) {
+            throw new Error('mise env reported a variable name that cannot be exported (empty, or containing a line break, NUL, "=" or "<<"); nothing was exported');
+        }
+        variables.push([key, value]);
+    }
+    let additions = [];
+    if (options.exportPath && computedPath !== undefined) {
+        // GITHUB_PATH takes one entry per line.
+        if (/[\r\n\0]/.test(computedPath)) {
+            throw new Error('mise env computed a PATH containing a line break or NUL; nothing was exported');
+        }
+        additions = await selectAdditions(options, env, computedPath, currentPath);
+    }
+    for (const [key, value] of variables)
+        options.exportVariable(key, value);
+    options.info(`Exported ${variables.length} variables`);
+    for (const entry of additions.slice().reverse()) {
+        // The runner reads `##[` as a command marker anywhere in a log line.
+        options.info(`Adding ${entry.replaceAll('##[', '## [')} to PATH`);
+        options.addPath(entry);
+    }
+}
+/**
+ * The PATH entries to add, in order. Prefer the entries `mise env --paths`
+ * reports, but only those that are entries of the computed PATH, since its
+ * output has one entry per line and cannot be checked on its own.
+ */
+async function selectAdditions(options, env, computedPath, currentPath) {
+    const { platform } = options;
+    const output = await options.runMise(['env', '--paths'], env);
+    const reported = parseManagedPaths(output.exitCode, output.stdout);
+    return selectPathAdditions(reported && matchReportedPaths(options, reported, computedPath), () => derivePathAdditions(computedPath, currentPath, platform));
+}
+/** The computed PATH's own entries for the lines `mise env --paths` printed. */
+function matchReportedPaths(options, reported, computedPath) {
+    const { platform } = options;
+    const delimiter = platform === 'win32' ? ';' : ':';
+    const entries = computedPath.split(delimiter).filter(Boolean);
+    const exact = new Set(entries);
+    const computed = new Map();
+    for (const entry of entries) {
+        const key = normalizePathEntry(entry, platform);
+        if (!computed.has(key))
+            computed.set(key, entry);
+    }
+    const additions = [];
+    let skipped = 0;
+    for (const line of reported) {
+        // Two spellings that normalize alike can be different directories, so a
+        // line that is itself in the PATH is exported as written.
+        const entry = exact.has(line)
+            ? line
+            : computed.get(normalizePathEntry(line, platform));
+        if (entry === undefined)
+            skipped++;
+        else
+            additions.push(entry);
+    }
+    if (skipped > 0) {
+        options.warning(`Skipped ${skipped} PATH entries from mise env --paths that are not in the PATH mise computed`);
+    }
+    return additions;
+}
 
+function realPathOrUndefined(p) {
+    try {
+        return fs.realpathSync(p);
+    }
+    catch {
+        return undefined;
+    }
+}
 /**
  * The directories to add to PATH, in the order to add them. Each addition is
  * prepended, so the last one wins: the verified mise binary's directory goes
@@ -168923,6 +169833,293 @@ function selectPathAdditions(managedPaths, derive) {
  */
 function misePathDirs(binDir, shimsDir, addShims) {
     return addShims ? [shimsDir, binDir] : [binDir];
+}
+/**
+ * `pathValue` without the entries inside any of `dirs`. The mise data
+ * directory may come from the cache, so programs the action starts by name
+ * (tar, zstd, curl, ldd, ...) must not be looked up there. An entry is also
+ * left out when `realpath` places it inside one of `dirs`, so a PATH entry
+ * that reaches the directory through a link does not stay searchable. An entry
+ * whose real path cannot be read is judged by its spelling alone.
+ */
+function pathOutside(pathValue, dirs, platform = process.platform, realpath = () => undefined) {
+    const p = platform === 'win32' ? path$2.win32 : path$2.posix;
+    const fold = (s) => platform === 'win32' ? s.toLowerCase() : s;
+    const real = (s) => {
+        const r = realpath(s);
+        return r === undefined ? [] : [r];
+    };
+    const excluded = dirs.flatMap(dir => [dir, ...real(dir)]);
+    const inside = (entry) => excluded.some(dir => {
+        const rel = p.relative(fold(p.resolve(dir)), fold(p.resolve(entry)));
+        return (rel === '' ||
+            (rel !== '..' && !rel.startsWith(`..${p.sep}`) && !p.isAbsolute(rel)));
+    });
+    return pathValue
+        .split(p.delimiter)
+        .filter(entry => !entry || !(inside(entry) || real(entry).some(inside)))
+        .join(p.delimiter);
+}
+/**
+ * Run `fn` with `env.PATH` set to `pathOutside(env.PATH, dirs)`, and put it
+ * back afterwards.
+ */
+async function withPathOutside(dirs, fn, env = process.env, realpath = realPathOrUndefined) {
+    const saved = env.PATH;
+    if (saved !== undefined) {
+        env.PATH = pathOutside(saved, dirs, process.platform, realpath);
+    }
+    try {
+        return await fn();
+    }
+    finally {
+        if (saved !== undefined)
+            env.PATH = saved;
+    }
+}
+
+/**
+ * Checks for the mise data directory and its `bin/` directory after a cache
+ * restore. The restored entry is untrusted: it can put links, FIFOs,
+ * directories or huge files at the names the action reads and writes, so
+ * nothing there is opened before `lstat` says it is a plain file of a sane size.
+ */
+// The checksum limits match those in shasums-cache.ts, which reads the files.
+const MAX_VERSION_RECORD_BYTES = 64;
+const MAX_SHASUMS_BYTES = 1024 * 1024;
+const MAX_MINISIG_BYTES = 16 * 1024;
+const MAX_BINARY_BYTES = 1024 * 1024 * 1024;
+function lstat(p) {
+    return fs$1.lstatSync(p, { throwIfNoEntry: false });
+}
+/**
+ * The size limit for a name the action manages in `bin/`, or undefined for a
+ * name it leaves alone.
+ */
+function managedLimit(name, platform = process.platform) {
+    // Windows file names are case-insensitive, so `MISE.EXE` is `mise.exe`.
+    const n = platform === 'win32' ? name.toLowerCase() : name;
+    const binaries = platform === 'win32' ? ['mise.exe', 'mise-shim.exe'] : ['mise'];
+    if (binaries.includes(n))
+        return MAX_BINARY_BYTES;
+    if (n === 'mise-version')
+        return MAX_VERSION_RECORD_BYTES;
+    const shasums = platform === 'win32' ? /^shasums256-.+\.txt$/ : /^SHASUMS256-.+\.txt$/;
+    if (shasums.test(n))
+        return MAX_SHASUMS_BYTES;
+    const minisig = platform === 'win32'
+        ? /^shasums256-.+\.txt\.minisig$/
+        : /^SHASUMS256-.+\.txt\.minisig$/;
+    if (minisig.test(n))
+        return MAX_MINISIG_BYTES;
+    return undefined;
+}
+/**
+ * On Windows a bare `mise` resolves through PATHEXT, which tries `.COM` (and
+ * others) before `.EXE`, so any other `mise.*` beside the verified `mise.exe`
+ * would run in its place in later steps.
+ */
+function isStrayWindowsMise(name) {
+    const lower = name.toLowerCase();
+    return path$3.win32.parse(lower).name === 'mise' && lower !== 'mise.exe';
+}
+/**
+ * Make the restored `bin/` safe to read and write: it must be a real
+ * directory, and every name the action manages in it must be a regular file
+ * (not a link) within its size limit. Anything else at those names is removed
+ * and so treated as absent. Other names are left alone, since a self-hosted
+ * runner may keep its own files there, except that on Windows other `mise.*`
+ * entries are removed (see isStrayWindowsMise).
+ */
+function checkRestoredBin(binDir, platform = process.platform, warn = () => { }) {
+    const st = lstat(binDir);
+    if (!st)
+        return;
+    if (!st.isDirectory()) {
+        warn(`Removing ${binDir}: it is not a directory`);
+        fs$1.rmSync(binDir, { recursive: true, force: true });
+        return;
+    }
+    if (platform !== 'win32' && (st.mode & 0o700) !== 0o700) {
+        try {
+            fs$1.chmodSync(binDir, st.mode | 0o700);
+        }
+        catch {
+            // Not ours to change; a later write reports the real problem.
+        }
+    }
+    for (const name of fs$1.readdirSync(binDir)) {
+        const p = path$3.join(binDir, name);
+        if (platform === 'win32' && isStrayWindowsMise(name)) {
+            warn(`Removing ${p}: only mise.exe may be named mise in ${binDir}`);
+            fs$1.rmSync(p, { recursive: true, force: true });
+            continue;
+        }
+        const limit = managedLimit(name, platform);
+        if (limit === undefined)
+            continue;
+        const entry = lstat(p);
+        if (!entry || (entry.isFile() && entry.size <= limit))
+            continue;
+        warn(`Removing ${p}: it is not a regular file within ${limit} bytes`);
+        fs$1.rmSync(p, { recursive: true, force: true });
+    }
+}
+/** SHA-256 of a regular file; throws for a link or anything else. */
+async function sha256RegularFile(p) {
+    const st = await fs$1.promises.lstat(p);
+    if (!st.isFile())
+        throw new Error(`${p} is not a regular file`);
+    const hash = require$$10.createHash('sha256');
+    return hash.update(await fs$1.promises.readFile(p)).digest('hex');
+}
+/** Where the verified file really is and its SHA-256, to notice later changes. */
+async function describeVerifiedFile(p) {
+    return {
+        realpath: await fs$1.promises.realpath(p),
+        digest: await sha256RegularFile(p)
+    };
+}
+/**
+ * Whether `p` is still the regular file that was verified earlier: the same
+ * contents, reached without a link that was not there before.
+ */
+async function fileUnchanged(p, verified) {
+    try {
+        return ((await fs$1.promises.realpath(p)) === verified.realpath &&
+            (await sha256RegularFile(p)) === verified.digest);
+    }
+    catch {
+        return false;
+    }
+}
+/** What the mise data directory was before a restore. */
+function snapshotDir(dir) {
+    const st = lstat(dir);
+    if (!st)
+        return { existed: false };
+    let realpath;
+    try {
+        realpath = fs$1.realpathSync(dir);
+    }
+    catch {
+        realpath = undefined;
+    }
+    return {
+        existed: true,
+        link: st.isSymbolicLink() ? fs$1.readlinkSync(dir) : undefined,
+        realpath
+    };
+}
+/**
+ * Check the mise data directory after a restore. A restored archive can turn
+ * it into a link to somewhere of its choosing; that link is removed (a link the
+ * runner had there before is put back) and false is returned, so the caller
+ * treats the restore as a miss. A link that was there before and still leads
+ * to the same place is kept.
+ */
+function checkRestoredDir(dir, before, warn = () => { }) {
+    const st = lstat(dir);
+    if (!st?.isSymbolicLink())
+        return true;
+    let realpath;
+    try {
+        realpath = fs$1.realpathSync(dir);
+    }
+    catch {
+        realpath = undefined;
+    }
+    if (before.link !== undefined && realpath === before.realpath)
+        return true;
+    warn(`Ignoring the restored mise cache: it made ${dir} a link to another place`);
+    // rm never follows a link, so only the link itself goes.
+    fs$1.rmSync(dir, { recursive: true, force: true });
+    if (before.link !== undefined) {
+        fs$1.symlinkSync(before.link, dir, process.platform === 'win32' ? 'junction' : undefined);
+    }
+    return false;
+}
+/**
+ * Run a cache restore and check the data directory afterwards, whatever the
+ * restore did: a restore that fails or misses can still have extracted part of
+ * the archive, a link included. The check runs when the restore throws too,
+ * and the original error then propagates. When it removes a link the result is
+ * a miss.
+ */
+async function restoreChecked(dir, restore, warn = () => { }) {
+    const before = snapshotDir(dir);
+    let result;
+    try {
+        result = await restore();
+    }
+    finally {
+        // A link removed here makes the restore a miss, even when it threw.
+        if (!checkRestoredDir(dir, before, warn))
+            result = undefined;
+    }
+    return result;
+}
+/**
+ * Give a verified binary its execute bit when it lacks one (a cache can
+ * restore it without). A binary that is already executable is left alone, so a
+ * read-only or foreign-owned install keeps working; a failed chmod throws.
+ */
+async function ensureExecutable(filePath, platform = process.platform, access = fs$1.promises.access, chmod = fs$1.promises.chmod) {
+    if (platform === 'win32')
+        return;
+    try {
+        await access(filePath, fs$1.constants.X_OK);
+        return;
+    }
+    catch {
+        // Not executable by us: set the mode below.
+    }
+    await chmod(filePath, 0o755);
+}
+
+const STALLED_MESSAGE = 'mise-action stopped before it finished: a request never completed (for example a cache download that was cut off), so mise was not fully set up. Rerun the job.';
+/**
+ * `process.exit` that keeps the exit code `setFailed` set. Passing `undefined`
+ * to `process.exit` counts as passing a code and resets `process.exitCode`,
+ * which would turn a failed step into a passing one.
+ */
+function exitProcess(code) {
+    if (code === undefined)
+        process.exit();
+    process.exit(code);
+}
+/**
+ * End the process once `work` settles instead of waiting for the event loop to
+ * drain. `@actions/cache` leaves a segment timer armed after a failed download
+ * (actions/toolkit#2470), which would keep the step open for ten minutes.
+ * `exit()` keeps the exit code `setFailed` set. Queued output is flushed first,
+ * but only for a bounded time, so the leaked timer can't hold the step open
+ * through a stream that never drains.
+ *
+ * If the event loop drains while `work` is still pending (a request whose
+ * response never ends leaves its promise unsettled with nothing to wake it),
+ * Node would exit 0 with the work half done, so the step fails instead.
+ */
+async function exitWhenDone(work, deps) {
+    const proc = deps.proc ?? process;
+    const onDrain = () => {
+        deps.setFailed(STALLED_MESSAGE);
+        deps.exit(1);
+    };
+    proc.once('beforeExit', onDrain);
+    try {
+        await work;
+    }
+    catch (err) {
+        deps.setFailed(err instanceof Error ? err.message : String(err));
+    }
+    proc.removeListener('beforeExit', onDrain);
+    const flush = (stream) => new Promise(resolve => stream.write('', () => resolve()));
+    await Promise.race([
+        Promise.all([flush(process.stdout), flush(process.stderr)]),
+        new Promise(resolve => setTimeout(resolve, deps.flushTimeoutMs ?? 5000))
+    ]);
+    deps.exit();
 }
 
 /**
@@ -168957,6 +170154,177 @@ function maySaveTaskCache(eventName, saveOnPullRequest) {
     if (saveOnPullRequest)
         return true;
     return !(eventName ?? '').startsWith('pull_request');
+}
+/**
+ * Why the task cache directory can't go through `@actions/cache`, or undefined
+ * when it can. The cache library joins paths with newlines and expands each as
+ * a glob pattern, so a directory name holding a line break or a glob character
+ * would save other paths. The library also trims each pattern, and on Linux
+ * and macOS reads a backslash as an escape. Spaces inside a name are fine.
+ */
+function unsafeTaskCacheDirReason(dir, platform = process.platform) {
+    if (/[\r\n]/.test(dir))
+        return 'its path contains a line break';
+    if (dir !== dir.trim()) {
+        return 'its path starts or ends with whitespace, which the cache library trims';
+    }
+    if (platform !== 'win32' && dir.includes('\\')) {
+        return 'its path contains a backslash, which the cache library reads as an escape';
+    }
+    // The cache library's glob matching has braces, extended patterns and
+    // negation turned off, so only these are patterns in an absolute path.
+    const glob = /[*?[\]]/.exec(dir);
+    if (glob) {
+        return `its path contains the glob character ${JSON.stringify(glob[0])}`;
+    }
+    return undefined;
+}
+/**
+ * Whether one directory is the other or inside it. Windows paths compare
+ * without regard to case.
+ */
+function directoriesNest(a, b, platform = process.platform) {
+    const p = platform === 'win32' ? path$2.win32 : path$2.posix;
+    const fold = (s) => (platform === 'win32' ? s.toLowerCase() : s);
+    const x = fold(p.resolve(a));
+    const y = fold(p.resolve(b));
+    const inside = (parent, child) => {
+        const rel = p.relative(parent, child);
+        return (rel === '' ||
+            (rel !== '..' && !rel.startsWith(`..${p.sep}`) && !p.isAbsolute(rel)));
+    };
+    return inside(x, y) || inside(y, x);
+}
+/**
+ * The real path of `p`, with the spelling the file system stores. The native
+ * call is the one that returns the stored case on a volume that ignores case
+ * (the default on macOS and Windows), so `MISE/tasks` and `mise` compare as
+ * the same directory there and as different ones on a volume that does not.
+ */
+function nativeRealpath(p) {
+    return fs.realpathSync.native(p);
+}
+/** The target of the link at `p`, or undefined when `p` is not a link. */
+function linkTarget(p) {
+    try {
+        return fs.readlinkSync(p);
+    }
+    catch {
+        return undefined;
+    }
+}
+/**
+ * How many links with a missing target one resolution may follow in all. The
+ * count is shared by every step of the resolution, so a link that leads back
+ * to itself (`a -> a/../a`) uses it up and the resolution ends.
+ */
+const MAX_DANGLING_LINKS = 40;
+/** Thrown when resolving a path would follow more links than allowed. */
+class TooManyLinksError extends Error {
+}
+function spendLink(budget, at) {
+    if (budget.left <= 0) {
+        throw new TooManyLinksError(`resolving it follows more than ${MAX_DANGLING_LINKS} links (at ${at})`);
+    }
+    budget.left--;
+}
+/**
+ * The path with links resolved: the real path of `p` when it exists, else the
+ * real path of its deepest existing ancestor with the missing parts appended.
+ * `realpath` throws when a path does not exist. A link whose target does not
+ * exist yet is followed by hand, since that target is where the directory
+ * will be created.
+ */
+function resolveExisting(p, platform = process.platform, realpath = nativeRealpath, readlink = linkTarget, budget = { left: MAX_DANGLING_LINKS }) {
+    const pp = platform === 'win32' ? path$2.win32 : path$2.posix;
+    const rest = [];
+    let cur = pp.resolve(p);
+    for (;;) {
+        try {
+            return pp.join(realpath(cur), ...rest.reverse());
+        }
+        catch {
+            const parent = pp.dirname(cur);
+            if (parent === cur)
+                return pp.resolve(p);
+            const target = readlink(cur);
+            if (target !== undefined) {
+                spendLink(budget, cur);
+                const from = resolveExisting(parent, platform, realpath, readlink, budget);
+                return pp.join(followTarget(from, target, platform, realpath, readlink, budget), ...rest.reverse());
+            }
+            rest.push(pp.basename(cur));
+            cur = parent;
+        }
+    }
+}
+/**
+ * Where the link target `target`, read from a link in the real directory
+ * `from`, leads. Its parts are taken in order, the way the file system does:
+ * a link is followed before a later `..` steps out of it, so `jump/../tasks`
+ * goes to the parent of wherever `jump` points. From the first part that does
+ * not exist and is not a link, the rest is where the directory would be
+ * created and is joined as written.
+ */
+function followTarget(from, target, platform, realpath, readlink, budget) {
+    const pp = platform === 'win32' ? path$2.win32 : path$2.posix;
+    const root = pp.parse(target).root;
+    // A backslash separates only on Windows; elsewhere it is part of a name.
+    const parts = target
+        .slice(root.length)
+        .split(platform === 'win32' ? /[\\/]/ : '/');
+    let cur = root ? pp.resolve(from, root) : from;
+    for (let i = 0; i < parts.length; i++) {
+        const part = parts[i];
+        if (part === '' || part === '.')
+            continue;
+        if (part === '..') {
+            cur = pp.dirname(cur);
+            continue;
+        }
+        const next = pp.join(cur, part);
+        try {
+            cur = realpath(next);
+            continue;
+        }
+        catch {
+            // Missing, or a link whose target is missing.
+        }
+        const link = readlink(next);
+        if (link === undefined)
+            return pp.resolve(next, ...parts.slice(i + 1));
+        spendLink(budget, next);
+        cur = followTarget(cur, link, platform, realpath, readlink, budget);
+    }
+    return cur;
+}
+/**
+ * Why the task cache must be skipped, or undefined when it may be used. A
+ * directory inside the mise data directory is already saved by the main cache
+ * under a key that ignores `cache_tasks_key`.
+ */
+function taskCacheSkipReason(dir, miseDataDir, platform = process.platform, realpath = nativeRealpath, readlink = linkTarget) {
+    const unsafe = unsafeTaskCacheDirReason(dir, platform);
+    if (unsafe)
+        return unsafe;
+    let resolved;
+    try {
+        resolved = [
+            resolveExisting(dir, platform, realpath, readlink),
+            resolveExisting(miseDataDir, platform, realpath, readlink)
+        ];
+    }
+    catch (err) {
+        // Where the directory really is cannot be told, so it may overlap.
+        if (err instanceof TooManyLinksError) {
+            return `the task cache directory ${dir} cannot be resolved: ${err.message}`;
+        }
+        throw err;
+    }
+    if (directoriesNest(resolved[0], resolved[1], platform)) {
+        return `the task cache directory ${dir} and the mise data directory ${miseDataDir} overlap, so the main cache already holds it`;
+    }
+    return undefined;
 }
 
 /**
@@ -169026,16 +170394,118 @@ function isOlderThan(version, minVersion) {
     }
     return false;
 }
+/**
+ * The oldest mise the action installs or keeps when `version` is not set.
+ * The release index that picks an unpinned mise is not signed, so it could
+ * otherwise pick a genuine old release without `--locked` (added in
+ * 2025.11.11) or `env --redacted` (added in 2025.8.18). A pinned `version` is
+ * never held to it.
+ */
+const UNPINNED_MISE_FLOOR = '2025.11.11';
+/**
+ * Fails when the release selected for an unpinned run, after any raise to
+ * `min_version`, is older than {@link UNPINNED_MISE_FLOOR}.
+ */
+function checkUnpinnedFloor(selected) {
+    if (isOlderThan(selected, UNPINNED_MISE_FLOOR)) {
+        throw new Error(`The mise release index selected mise ${selected}, which is older than ${UNPINNED_MISE_FLOOR}, the oldest release this action installs when \`version\` is not set. Set \`version\` to pin the mise release to install, or raise \`min_version\`.`);
+    }
+}
+/**
+ * Why a cached mise recorded as `recorded` must be updated in a run that does
+ * not pin `version`, or undefined when it can be kept.
+ */
+function cachedMiseUpdateReason(recorded, minVersion) {
+    if (minVersion && isOlderThan(recorded, minVersion)) {
+        return `older than min_version ${minVersion}`;
+    }
+    if (isOlderThan(recorded, UNPINNED_MISE_FLOOR)) {
+        return `older than ${UNPINNED_MISE_FLOOR}, the oldest mise this action keeps when \`version\` is not set`;
+    }
+    return undefined;
+}
 
-// Default cache key template
-const DEFAULT_CACHE_KEY_TEMPLATE = '{{cache_key_prefix}}-{{platform}}{{#if version}}-{{version}}{{/if}}{{#if mise_env}}-{{mise_env}}{{/if}}{{#if install_args_hash}}-{{install_args_hash}}{{/if}}{{#if bootstrap_hash}}-{{bootstrap_hash}}{{/if}}{{#if plugins_hash}}-{{plugins_hash}}{{/if}}{{#if cache_period}}-p{{cache_period}}{{/if}}-{{#if file_hash}}{{file_hash}}{{else}}no-config{{/if}}';
 const ROOT_MISE_LOCK_FILE_PATTERNS = [/^\.?mise(?:\.[^.]+)?\.lock$/];
 const CONFIG_DIR_MISE_LOCK_FILE_PATTERNS = [/^mise(?:\.[^.]+)?\.lock$/];
 const CONFIG_MISE_LOCK_FILE_PATTERNS = [/^config(?:\.[^.]+)?\.lock$/];
+/** Whether `startDir` or a parent holds a mise lock file. */
+function hasMiseLockFile(startDir) {
+    let dir = path$2.resolve(startDir);
+    while (true) {
+        if (directoryHasMiseLockFile(dir))
+            return true;
+        const parent = path$2.dirname(dir);
+        if (parent === dir)
+            return false;
+        dir = parent;
+    }
+}
+function directoryHasMiseLockFile(dir) {
+    return (hasMatchingLockFile(dir, ROOT_MISE_LOCK_FILE_PATTERNS) ||
+        hasMatchingLockFile(path$2.join(dir, '.config'), CONFIG_DIR_MISE_LOCK_FILE_PATTERNS) ||
+        hasMatchingLockFile(path$2.join(dir, '.config', 'mise'), [
+            ...ROOT_MISE_LOCK_FILE_PATTERNS,
+            ...CONFIG_MISE_LOCK_FILE_PATTERNS
+        ]) ||
+        hasMatchingLockFile(path$2.join(dir, '.mise'), [
+            ...ROOT_MISE_LOCK_FILE_PATTERNS,
+            ...CONFIG_MISE_LOCK_FILE_PATTERNS
+        ]) ||
+        hasMatchingLockFile(path$2.join(dir, 'mise'), [
+            ...ROOT_MISE_LOCK_FILE_PATTERNS,
+            ...CONFIG_MISE_LOCK_FILE_PATTERNS
+        ]));
+}
+function hasMatchingLockFile(dir, patterns) {
+    try {
+        const stat = fs.statSync(dir, { throwIfNoEntry: false });
+        if (!stat?.isDirectory())
+            return false;
+        return fs
+            .readdirSync(dir, { withFileTypes: true })
+            .some(entry => patterns.some(pattern => pattern.test(entry.name)) &&
+            isRegularFile(dir, entry));
+    }
+    catch {
+        return false;
+    }
+}
+// mise reads a lock file through a symlink, so a link to a regular file counts.
+// A dangling link does not.
+function isRegularFile(dir, entry) {
+    if (entry.isFile())
+        return true;
+    if (!entry.isSymbolicLink())
+        return false;
+    try {
+        return (fs
+            .statSync(path$2.join(dir, entry.name), { throwIfNoEntry: false })
+            ?.isFile() ?? false);
+    }
+    catch {
+        // A link that loops or cannot be stat-ed is not a lock file; keep scanning.
+        return false;
+    }
+}
+/**
+ * Whether to install with `--locked`. A lock file the installed mise cannot
+ * enforce is reported rather than skipped silently.
+ */
+async function useLockedInstall(hasLockFile, miseSupportsLocked, warn) {
+    if (!hasLockFile)
+        return false;
+    if (await miseSupportsLocked())
+        return true;
+    warn('Found a mise lock file, but the installed mise has no `--locked` flag (added in mise 2025.11.11), so the lock file is not enforced. Set `version` to 2025.11.11 or later to enforce it.');
+    return false;
+}
+
+// Default cache key template
+const DEFAULT_CACHE_KEY_TEMPLATE = '{{cache_key_prefix}}-{{platform}}{{#if version}}-{{version}}{{/if}}{{#if mise_env}}-{{mise_env}}{{/if}}{{#if install_args_hash}}-{{install_args_hash}}{{/if}}{{#if bootstrap_hash}}-{{bootstrap_hash}}{{/if}}{{#if plugins_hash}}-{{plugins_hash}}{{/if}}{{#if cache_period}}-p{{cache_period}}{{/if}}-{{#if file_hash}}{{file_hash}}{{else}}no-config{{/if}}';
 const MISE_MINISIGN_PUBLIC_KEY = 'RWTC3g8W3z4RZK3V3qv7fa1QY4JEWyBtqIHW+85QlJpZc5yG+uNYNBSZ';
-const MISE_MINISIGN_STARTED_AT = { year: 2024, month: 12, patch: 24 };
 const ED25519_SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex');
 const verifiedShasums = new Map();
+const shimRunState = createShimRunState();
 let cachedDownloadTool;
 class MiseIntegrityMismatchError extends Error {
 }
@@ -169051,7 +170521,7 @@ async function run() {
         await setMiseToml();
         let cacheKey;
         if (getBooleanInput('cache')) {
-            cacheKey = await restoreMiseCache();
+            cacheKey = await withActionPath(() => restoreMiseCache());
         }
         else {
             setOutput('cache-hit', false);
@@ -169079,17 +170549,19 @@ async function run() {
         const autoUpdate = getBooleanInput('auto_update');
         const minVersion = parseMinVersion(getInput('min_version'));
         const fetchFromGitHub = getBooleanInput('fetch_from_github');
-        await setupMise(version, fetchFromGitHub, minimumReleaseAge, autoUpdate, minVersion);
+        await withActionPath(() => setupMise(version, fetchFromGitHub, minimumReleaseAge, autoUpdate, minVersion));
         await setEnvVars();
+        // Export PATH only for a mise that runs.
+        await testMise();
         addMiseToPath();
         if (getBooleanInput('reshim')) {
             await miseReshim();
         }
-        await testMise();
         await miseInstallPlugins();
         // Before install, since bootstrap can run tasks that read the cache.
         if (getBooleanInput('cache') && getBooleanInput('cache_tasks')) {
             await restoreTaskCache();
+            await checkMiseUnchangedBy('the task cache restore');
         }
         if (getBooleanInput('install')) {
             if (getBooleanInput('bootstrap')) {
@@ -169105,7 +170577,7 @@ async function run() {
                     saveState('SAVE_CACHE_KEY', cacheKey);
                 }
                 else {
-                    await saveCache(cacheKey);
+                    await withActionPath(() => saveCache(cacheKey));
                 }
             }
         }
@@ -169114,6 +170586,13 @@ async function run() {
         const loadEnv = getBooleanInput('env');
         if (loadEnv) {
             await exportMiseEnv();
+            if (getBooleanInput('export_path')) {
+                // Each exported entry is prepended, so put the verified mise back in
+                // front of the tool directories mise added.
+                const binDir = path$2.dirname(miseBin());
+                info(`Adding ${binDir} to PATH`);
+                addPath(binDir);
+            }
         }
     }
     catch (err) {
@@ -169161,154 +170640,26 @@ function setupWings() {
     }
 }
 async function exportMiseEnv() {
-    startGroup('Exporting mise environment variables');
     const cwd = getCwd();
-    // Check if mise supports --redacted flags based on version input
-    const supportsRedacted = checkMiseSupportsRedacted();
-    if (supportsRedacted) {
-        try {
-            // First, get the redacted values to identify what needs masking
-            const redactedOutput = await getExecOutput(quotedMiseBin(), ['env', '--redacted', '--json'], { silent: true, cwd });
-            const redactedVars = JSON.parse(redactedOutput.stdout);
-            // Mask sensitive values in GitHub Actions
-            for (const [key, actualValue] of Object.entries(redactedVars)) {
-                setSecret(actualValue);
-                info(`Masked sensitive value for: ${key}`);
-            }
-            // Then get the actual values
-            const actualOutput = await getExecOutput(quotedMiseBin(), ['env', '--json'], { cwd });
-            const actualVars = JSON.parse(actualOutput.stdout);
-            const managedPaths = await getMiseManagedPaths(cwd);
-            // Export environment variables and add only mise's PATH changes through
-            // GITHUB_PATH. Exporting the complete computed PATH through GITHUB_ENV
-            // would snapshot the runner environment and interfere with other actions.
-            for (const [key, value] of Object.entries(actualVars)) {
-                if (typeof value !== 'string')
-                    continue;
-                if (key.toUpperCase() === 'PATH') {
-                    exportMisePath(value, managedPaths);
-                }
-                else {
-                    exportVariable(key, value);
-                }
-            }
-        }
-        catch {
-            // Fall back to dotenv format if the redacted command fails
-            info('Falling back to dotenv format');
-            const output = await getExecOutput(quotedMiseBin(), ['env', '--dotenv'], { cwd });
-            exportMiseDotenv(output.stdout);
-            await exportMisePathFromJson(cwd);
-        }
-    }
-    else {
-        // Fall back to the old --dotenv format for older versions
-        const output = await getExecOutput(quotedMiseBin(), ['env', '--dotenv'], { cwd });
-        exportMiseDotenv(output.stdout);
-        await exportMisePathFromJson(cwd);
-    }
-    endGroup();
-}
-function exportMiseDotenv(dotenv) {
-    // PATH must flow through GITHUB_PATH so it composes with PATH changes from
-    // other actions and honors export_path. Keep using the dotenv output for
-    // older mise versions, but never persist its complete PATH snapshot.
-    const withoutPath = dotenv.replace(/^PATH=.*(?:\r?\n|$)/gim, '');
-    fs.appendFileSync(process.env.GITHUB_ENV, withoutPath);
-}
-function normalizePathEntry(entry) {
-    const normalized = path$2.normalize(entry);
-    return process.platform === 'win32' ? normalized.toLowerCase() : normalized;
-}
-function getMisePathAdditions(computedPath) {
-    const currentEntries = (process.env.PATH || '')
-        .split(path$2.delimiter)
-        .filter(Boolean);
-    const computedEntries = computedPath.split(path$2.delimiter).filter(Boolean);
-    const normalizedCurrent = currentEntries.map(normalizePathEntry);
-    const normalizedComputed = computedEntries.map(normalizePathEntry);
-    // mise prepends its tool and [env] _.path entries to the existing PATH.
-    // Prefer the prefix before the unchanged current PATH so entries that mise
-    // intentionally promotes retain their position.
-    if (normalizedCurrent.length > 0) {
-        for (let index = 0; index <= normalizedComputed.length - normalizedCurrent.length; index++) {
-            const currentPathStartsHere = normalizedCurrent.every((entry, offset) => normalizedComputed[index + offset] === entry);
-            if (currentPathStartsHere)
-                return computedEntries.slice(0, index);
-        }
-    }
-    // Fall back to a set difference if mise normalized the inherited PATH.
-    const currentSet = new Set(normalizedCurrent);
-    return computedEntries.filter(entry => !currentSet.has(normalizePathEntry(entry)));
-}
-/**
- * The PATH entries mise manages, as `mise env --paths` reports them. Older
- * mise versions reject the flag, so this returns undefined for them and the
- * caller derives the entries from the computed PATH instead.
- */
-async function getMiseManagedPaths(cwd) {
-    if (!getBooleanInput('export_path'))
-        return undefined;
-    const output = await getExecOutput(quotedMiseBin(), ['env', '--paths'], {
-        cwd,
-        silent: true,
-        ignoreReturnCode: true
-    });
-    return parseManagedPaths(output.exitCode, output.stdout);
-}
-function exportMisePath(computedPath, managedPaths) {
-    if (!getBooleanInput('export_path'))
-        return;
-    const additions = selectPathAdditions(managedPaths, () => getMisePathAdditions(computedPath));
-    for (const entry of additions.slice().reverse()) {
-        info(`Adding ${entry} to PATH`);
-        addPath(entry);
-    }
-}
-async function exportMisePathFromJson(cwd) {
-    if (!getBooleanInput('export_path'))
-        return;
-    try {
-        const output = await getExecOutput(quotedMiseBin(), ['env', '--json'], { cwd, silent: true });
-        const vars = JSON.parse(output.stdout);
-        const pathEntry = Object.entries(vars).find(([key, value]) => key.toUpperCase() === 'PATH' && typeof value === 'string');
-        if (pathEntry) {
-            exportMisePath(pathEntry[1], await getMiseManagedPaths(cwd));
-        }
-    }
-    catch {
-        warning('Unable to export mise PATH entries from JSON output');
-    }
+    await group('Exporting mise environment variables', () => exportMiseEnvironment({
+        runMise: async (args, env) => {
+            const { exitCode, stdout } = await getExecOutput(quotedMiseBin(), args, { cwd, env, silent: true, ignoreReturnCode: true });
+            return { exitCode, stdout };
+        },
+        setSecret: setSecret,
+        exportVariable: exportVariable,
+        addPath: addPath,
+        info: info,
+        warning: warning,
+        platform: process.platform,
+        env: process.env,
+        exportPath: getBooleanInput('export_path'),
+        persistGitHubToken: getInput('persist_github_token')
+    }));
 }
 function cleanVersion(version) {
     // remove 'v' prefix if present
     return version.replace(/^v/, '');
-}
-function checkMiseSupportsRedacted() {
-    const version = getInput('version');
-    // If no version is specified, assume latest which supports redacted
-    if (!version) {
-        return true;
-    }
-    const versionMatch = cleanVersion(version).match(/^(\d+)\.(\d+)\.(\d+)/);
-    if (!versionMatch) {
-        // If we can't parse the version, assume it supports redacted
-        return true;
-    }
-    const [, year, month, patch] = versionMatch;
-    const yearNum = parseInt(year, 10);
-    const monthNum = parseInt(month, 10);
-    const patchNum = parseInt(patch, 10);
-    // Check if version is >= 2025.8.17
-    if (yearNum > 2025)
-        return true;
-    if (yearNum === 2025) {
-        if (monthNum > 8)
-            return true;
-        if (monthNum === 8 && patchNum >= 17)
-            return true;
-    }
-    return false;
 }
 /**
  * Export the `mise_env` input as MISE_ENV. This runs before the cache key is
@@ -169363,7 +170714,7 @@ async function setEnvVars() {
         info(`Setting MISE_DATA_DIR=${dataDir}`);
         exportVariable('MISE_DATA_DIR', dataDir);
     }
-    setupGitHubToken();
+    setupGitHubToken(actionTokens);
     set('MISE_TRUSTED_CONFIG_PATHS', process.cwd());
     set('MISE_YES', '1');
 }
@@ -169381,6 +170732,31 @@ function addMiseToPath() {
         info(`Adding ${dir} to PATH`);
         addPath(dir);
     }
+}
+/**
+ * Run `fn` with the mise data directory left out of PATH. Its `bin` and
+ * `shims` may come from the cache, and `addMiseToPath` puts them on this
+ * process's PATH too, so the programs the action and `@actions/cache` start by
+ * name (tar, zstd, curl, wget, ldd, ...) must not be looked up there. mise
+ * itself still gets the full PATH when the action runs it.
+ */
+function withActionPath(fn) {
+    return withPathOutside([miseDir()], fn);
+}
+/**
+ * Fail when something restored after `setupMise` verified mise replaced or
+ * changed the binary. The task cache is extracted with absolute paths, so its
+ * archive can write over `bin/mise`.
+ */
+async function checkMiseUnchangedBy(what) {
+    // The same archive can add a launcher beside the binary without touching
+    // it: on Windows a bare `mise` would run `bin/mise.com` before `mise.exe`.
+    checkRestoredBin(path$2.dirname(miseBin()), process.platform, warning);
+    if (!verifiedMise)
+        return;
+    if (await fileUnchanged(miseBin(), verifiedMise))
+        return;
+    throw new Error(`${what} changed the verified mise binary at ${miseBin()}. Delete the mise task cache entries for this repository and rerun.`);
 }
 /** Run a cache call, retrying while GitHub throttles it (see cache-retry.ts). */
 function cacheRetryBudgetMs(kind) {
@@ -169401,13 +170777,13 @@ async function restoreMiseCache() {
     const primaryKey = await processCacheKeyTemplate(cacheKeyTemplate);
     saveState('PRIMARY_KEY', primaryKey);
     saveState('MISE_DIR', cachePath);
-    const cacheKey = await retryCache('restore', () => restoreCache([cachePath], primaryKey));
+    const cacheKey = await restoreChecked(cachePath, () => retryCache('restore', () => withGuardedStdout(() => restoreCache([cachePath], primaryKey))), warning);
     setOutput('cache-hit', Boolean(cacheKey));
     if (!cacheKey) {
         info(`mise cache not found for ${primaryKey}`);
     }
     else {
-        info(`mise cache restored from key: ${cacheKey}`);
+        info(`mise cache restored from key: ${quoteForLog(cacheKey)}`);
     }
     return cacheKeyToSave(primaryKey, cacheKey);
 }
@@ -169428,16 +170804,21 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
     }
     // The newest release allowed by `minimum_release_age`, raised to
     // `min_version` when that release is older. `min_version` wins over the age
-    // policy because it names a release the workflow knows it needs.
+    // policy because it names a release the workflow knows it needs. Only
+    // unpinned runs resolve a release, and the unsigned index that picks it must
+    // not be able to pick one older than the action supports.
     const resolveLatest = async () => {
-        const latest = cleanVersion(await latestMiseVersion(useMinimumReleaseAge ? minimumReleaseAge : undefined));
+        const latest = await latestMiseVersion(useMinimumReleaseAge ? minimumReleaseAge : undefined);
+        let selected = latest;
         if (minVersion && isOlderThan(latest, minVersion)) {
             info(`Using mise@${minVersion} because the selected mise@${latest} is older than min_version`);
-            return minVersion;
+            selected = minVersion;
         }
-        return latest;
+        checkUnpinnedFloor(selected);
+        return selected;
     };
     const versionFile = path$2.join(miseBinDir, 'mise-version');
+    checkRestoredBin(miseBinDir, process.platform, warning);
     // Read before a binary-cache restore can overwrite the record.
     const originalRecordedVersion = readRecordedMiseVersion(versionFile);
     let resolvedVersion = cleanVersion(version);
@@ -169467,15 +170848,15 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
         resolvedVersion = await resolveLatest();
         await useBinCache(resolvedVersion);
     }
-    // A cached mise older than `min_version` is updated like `auto_update` does.
-    // Caches without a record are resolved below, which applies the minimum.
+    // A cached mise older than `min_version`, or than the oldest mise an
+    // unpinned run keeps, is updated like `auto_update` does. Caches without a
+    // record are resolved below, which applies both.
     const recordedBeforeMin = readRecordedMiseVersion(versionFile);
-    if (!resolvedVersion &&
-        minVersion &&
-        fs.existsSync(miseBinPath) &&
-        recordedBeforeMin &&
-        isOlderThan(recordedBeforeMin, minVersion)) {
-        info(`Cached mise@${recordedBeforeMin} is older than min_version ${minVersion}; updating`);
+    const updateReason = !resolvedVersion && fs.existsSync(miseBinPath) && recordedBeforeMin
+        ? cachedMiseUpdateReason(recordedBeforeMin, minVersion)
+        : undefined;
+    if (updateReason) {
+        info(`Cached mise@${recordedBeforeMin} is ${updateReason}; updating`);
         resolvedVersion = await resolveLatest();
         await useBinCache(resolvedVersion);
         // Without a binary cache hit the old binary is still in place. Remove it
@@ -169529,16 +170910,18 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
                     if (!isFileInUseError(rmErr))
                         throw rmErr;
                     const recorded = version ? '' : originalRecordedVersion;
-                    // A binary below min_version is not an acceptable fallback; fail
-                    // with the in-use error below instead.
-                    if (recorded &&
-                        recorded !== existingVersion &&
-                        !(minVersion && isOlderThan(recorded, minVersion))) {
+                    // A binary below min_version, or below the floor of an unpinned
+                    // run, is not an acceptable fallback; fail with the in-use error
+                    // below instead.
+                    const tooOld = recorded
+                        ? cachedMiseUpdateReason(recorded, minVersion)
+                        : undefined;
+                    if (recorded && recorded !== existingVersion && !tooOld) {
                         try {
                             await verifyExistingMiseAsset(miseBinPath, recorded, assetNameFor(recorded));
                             warning(`Could not update mise because ${miseBinPath} is in use (${errorMessage(rmErr)}); continuing with the verified existing mise@${recorded}`);
                             resolvedVersion = recorded;
-                            await fs.promises.writeFile(versionFile, recorded);
+                            writeFileReplacing(versionFile, recorded);
                             existingInUse = true;
                         }
                         catch (verifyErr) {
@@ -169548,11 +170931,14 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
                         }
                     }
                     if (!existingInUse) {
-                        // Pinning the installed version only helps when it meets min_version.
-                        const pinAdvice = minVersion && (!recorded || isOlderThan(recorded, minVersion))
+                        // Pinning the installed version only helps when it is acceptable.
+                        const pinAdvice = tooOld || (minVersion && !recorded)
                             ? ''
                             : ', or set `version` to the installed mise version';
-                        throw new Error(`Could not replace ${miseBinPath} because it is in use (${errorMessage(rmErr)}). Stop the process using it and rerun${pinAdvice}.`, { cause: rmErr });
+                        const tooOldNote = tooOld
+                            ? ` The existing mise@${recorded} is ${tooOld} and could not be replaced, so it is not used.`
+                            : '';
+                        throw new Error(`Could not replace ${miseBinPath} because it is in use (${errorMessage(rmErr)}).${tooOldNote} Stop the process using it and rerun${pinAdvice}.`, { cause: rmErr });
                     }
                 }
                 needsInstall = !existingInUse;
@@ -169582,7 +170968,14 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
         const cdnUrl = `https://mise.jdx.dev/mise-latest-${target}${process.platform === 'win32' ? '.exe' : ''}`;
         const installFromUrl = async (downloadUrl, downloadAssetName, checksumAssetName, extractArchive) => {
             await withDownloadedMiseAsset(downloadUrl, resolvedVersion, downloadAssetName, checksumAssetName, async (downloadPath, tempDir) => {
+                // With `sha256` set the download is not checked against the release
+                // checksums, so the binary is checked against the digest before it
+                // is moved anywhere.
+                const wantSha256 = getInput('sha256');
                 if (!extractArchive) {
+                    if (wantSha256) {
+                        await verifyExtractedBinary(downloadPath, tempDir, wantSha256, sha256File);
+                    }
                     await moveIntoPlace(downloadPath, miseBinPath);
                     await exec('chmod', ['+x', miseBinPath]);
                     return;
@@ -169591,17 +170984,24 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
                     case '.zip':
                         await withExtractedZip(downloadPath, tempDir, async (extractDir) => {
                             const extractedMiseBinDir = path$2.join(extractDir, 'mise', 'bin');
-                            await moveIntoPlace(path$2.join(extractedMiseBinDir, 'mise.exe'), miseBinPath);
-                            await installWindowsMiseShim(extractedMiseBinDir, miseShimPath);
+                            const extractedMisePath = path$2.join(extractedMiseBinDir, 'mise.exe');
+                            if (wantSha256) {
+                                await verifyExtractedBinary(extractedMisePath, extractDir, wantSha256, sha256File);
+                            }
+                            await moveIntoPlace(extractedMisePath, miseBinPath);
+                            await installShimFromZip(extractedMiseBinDir, miseShimPath, downloadPath, resolvedVersion, checksumAssetName);
                         });
                         break;
                     case '.tar.zst':
-                        await installFromTarFile(downloadPath, ['--zstd', '-xf'], tempDir, miseBinPath);
+                        await installFromTarFile(downloadPath, ['--zstd', '-xf'], tempDir, miseBinPath, wantSha256);
                         break;
                     case '.tar.gz':
-                        await installFromTarFile(downloadPath, ['-xzf'], tempDir, miseBinPath);
+                        await installFromTarFile(downloadPath, ['-xzf'], tempDir, miseBinPath, wantSha256);
                         break;
                     default:
+                        if (wantSha256) {
+                            await verifyExtractedBinary(downloadPath, tempDir, wantSha256, sha256File);
+                        }
                         await moveIntoPlace(downloadPath, miseBinPath);
                         await exec('chmod', ['+x', miseBinPath]);
                         break;
@@ -169635,9 +171035,19 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
             }
         }
     }
+    // compare with provided hash
+    // The download was already checked before it was installed. A mismatch here
+    // removes what was installed, so it never stays where PATH may point, and
+    // happens before the version record is written.
+    const want = getInput('sha256');
+    if (want) {
+        await verifyInstalledBinary(miseBinPath, want, needsInstall
+            ? [miseBinPath, ...(process.platform === 'win32' ? [miseShimPath] : [])]
+            : [], sha256File, p => fs.promises.rm(p, { force: true }));
+    }
     await ensureWindowsMiseShim(miseBinPath, miseShimPath, installedVersion);
     if (needsInstall) {
-        await fs.promises.writeFile(versionFile, installedVersion);
+        writeFileReplacing(versionFile, installedVersion);
         // Releases checked against a packslip never fetch the signed checksums, so
         // save them now: the cache saved after this run is what later runs verify
         // the binary from.
@@ -169653,21 +171063,14 @@ async function setupMise(version, fetchFromGitHub = false, minimumReleaseAge = '
             }
         }
     }
-    // compare with provided hash
-    const want = getInput('sha256');
-    if (want) {
-        const hash = crypto$1.createHash('sha256');
-        const fileBuffer = await fs.promises.readFile(miseBinPath);
-        const got = hash.update(fileBuffer).digest('hex');
-        if (got !== want) {
-            throw new Error(`SHA256 mismatch: expected ${want}, got ${got} for ${miseBinPath}`);
-        }
-    }
     if (needsInstall && binCacheKey && getBooleanInput('cache_save')) {
         await saveMiseBinCache(binCacheKey, binCacheFiles);
     }
     verifiedMiseBinPath = path$2.resolve(miseBinPath);
+    verifiedMise = await describeVerifiedFile(verifiedMiseBinPath);
 }
+/** The binary `setupMise` verified, to notice a later change. */
+let verifiedMise;
 /**
  * The mise binary `setupMise` installed or verified. Every call the action
  * makes runs it by absolute path, never by a PATH lookup, so a `mise` found
@@ -169695,23 +171098,25 @@ function isFileInUseError(err) {
     return code === 'EPERM' || code === 'EBUSY' || code === 'EACCES';
 }
 function readRecordedMiseVersion(versionFile) {
-    try {
-        const recorded = cleanVersion(fs.readFileSync(versionFile, 'utf8').trim());
-        return /^[0-9A-Za-z][0-9A-Za-z._+-]*$/.test(recorded) ? recorded : undefined;
-    }
-    catch {
+    // Never follows a link or opens anything but a small regular file.
+    const text = readRegularFile(versionFile, MAX_VERSION_RECORD_BYTES);
+    if (text === undefined)
         return undefined;
-    }
+    const recorded = cleanVersion(text.trim());
+    return /^[0-9A-Za-z][0-9A-Za-z._+-]*$/.test(recorded) ? recorded : undefined;
 }
 async function restoreMiseBinCache(key, paths) {
+    const dir = miseDir();
     try {
-        if (await retryCache('restore', () => restoreCache(paths, key))) {
+        // The restored files are untrusted like the main cache's.
+        const restored = await restoreChecked(dir, () => retryCache('restore', () => withGuardedStdout(() => restoreCache(paths, key))), warning);
+        if (restored)
             info(`mise binary restored from key: ${key}`);
-        }
     }
     catch (err) {
         warning(`Failed to restore mise binary cache: ${errorMessage(err)}`);
     }
+    checkRestoredBin(path$2.join(dir, 'bin'), process.platform, warning);
 }
 async function saveMiseBinCache(key, paths) {
     try {
@@ -169727,7 +171132,7 @@ async function withExtractedZip(archivePath, tempDir, fn) {
     // Windows PowerShell ships with every Windows runner, unlike `unzip`, which
     // is missing on many self-hosted ones. Paths go through the environment to
     // avoid quoting issues.
-    await exec('powershell', [
+    await runQuiet(quietExec, 'powershell', [
         '-NoProfile',
         '-NonInteractive',
         // Process-scoped; a Restricted default policy (fresh Windows client
@@ -169755,8 +171160,46 @@ async function installWindowsMiseShim(extractedMiseBinDir, miseShimPath) {
     }
     await moveIntoPlace(extractedMiseShimPath, miseShimPath);
 }
+const removeShimFile = (file) => fs.promises.rm(file, { force: true });
+/**
+ * Installs `mise-shim.exe` from a zip only when the zip is known to be a
+ * release asset. With `sha256` set the zip was not checked when it was
+ * downloaded, so it is checked now; if that can't be done the shim is left out
+ * and mise falls back to file shims.
+ */
+async function installShimFromZip(extractedMiseBinDir, miseShimPath, zipPath, version, assetName) {
+    if (shimRunState.skipped)
+        return;
+    const decision = await shimInstallDecision({
+        platform: process.platform,
+        sha256: getInput('sha256'),
+        verifyArchive: async () => {
+            if (miseReleasePredatesMinisign(version)) {
+                throw new Error(`mise ${version} has no signed release checksums`);
+            }
+            await verifyDownloadedMiseAsset(zipPath, version, assetName, true);
+        }
+    });
+    settleShimDecision(shimRunState, decision);
+    // A shim restored from the cache was not verified in this run.
+    await removeRefusedShim(shimRunState, miseShimPath, removeShimFile);
+    if (!decision.install) {
+        if (decision.reason) {
+            warning(`Not installing mise-shim.exe because the mise archive could not be verified as a release asset (${decision.reason}). mise can fall back to file shim mode on Windows.`);
+        }
+        return;
+    }
+    await installWindowsMiseShim(extractedMiseBinDir, miseShimPath);
+}
 async function ensureWindowsMiseShim(miseBinPath, miseShimPath, version) {
     if (process.platform !== 'win32')
+        return;
+    // The download may have recovered from a failed removal by installing from
+    // another source. Setup does not finish while the refused shim is there.
+    await removeRefusedShim(shimRunState, miseShimPath, removeShimFile);
+    // The install step already refused the shim; downloading the same zip again
+    // would repeat the same failing check.
+    if (shimRunState.skipped)
         return;
     if (fs.existsSync(miseShimPath))
         return;
@@ -169767,7 +171210,7 @@ async function ensureWindowsMiseShim(miseBinPath, miseShimPath, version) {
         const url = `https://github.com/jdx/mise/releases/download/v${installedVersion}/${archiveName}`;
         await withDownloadedMiseAsset(url, installedVersion, archiveName, archiveName, async (downloadPath, tempDir) => {
             await withExtractedZip(downloadPath, tempDir, async (extractDir) => {
-                await installWindowsMiseShim(path$2.join(extractDir, 'mise', 'bin'), miseShimPath);
+                await installShimFromZip(path$2.join(extractDir, 'mise', 'bin'), miseShimPath, downloadPath, installedVersion, archiveName);
             });
         });
     }
@@ -169778,16 +171221,42 @@ async function ensureWindowsMiseShim(miseBinPath, miseShimPath, version) {
 async function getDownloadTool() {
     if (cachedDownloadTool)
         return cachedDownloadTool;
-    if (await which('curl')) {
-        cachedDownloadTool = 'curl';
+    // Run the tools by the full path of a native executable: spawning without
+    // a shell cannot start the .cmd or .bat wrappers Windows may find first.
+    const find = async (name) => {
+        for (const file of nativeToolNames(name, process.platform)) {
+            const found = pickNativeTool(await findInPath(file), process.platform);
+            if (found)
+                return found;
+        }
+        return undefined;
+    };
+    const curl = await find('curl');
+    const wget = curl ? undefined : await find('wget');
+    if (curl) {
+        cachedDownloadTool = { tool: 'curl', command: curl };
     }
-    else if (await which('wget')) {
-        cachedDownloadTool = 'wget';
+    else if (wget) {
+        // GNU and BusyBox wget take different options, and BusyBox rejects the
+        // ones it doesn't know, so ask which one this is.
+        const probe = await runDownloadTool(wget, ['--version'], undefined, TEXT_LIMITS).catch(() => undefined);
+        cachedDownloadTool = {
+            tool: 'wget',
+            command: wget,
+            wget: wgetFlavor(probe ? probe.stdout + probe.stderr : '')
+        };
     }
     else {
-        throw new Error('Neither curl nor wget is available to download mise');
+        const wrappers = process.platform === 'win32'
+            ? (await findInPath('curl')).length +
+                (await findInPath('wget')).length >
+                0
+            : false;
+        throw new Error(wrappers
+            ? 'Neither curl nor wget is available as a native executable (only .cmd or .bat wrappers were found) to download mise'
+            : 'Neither curl nor wget is available to download mise');
     }
-    info(`Using ${cachedDownloadTool} to download mise`);
+    info(`Using ${cachedDownloadTool.tool} to download mise`);
     return cachedDownloadTool;
 }
 /**
@@ -169797,64 +171266,84 @@ async function getDownloadTool() {
  * owns the policy. With `filePath` the body goes to that file (replacing any
  * partial one), otherwise it is returned.
  */
-async function requestOnce(url, filePath) {
-    const tool = await getDownloadTool();
-    const opts = { silent: true, ignoreReturnCode: true };
-    if (tool === 'curl') {
-        // The body always goes to a file and `--write-out` carries no newline:
-        // MSYS curl.exe (Rtools, Git for Windows) splits a literal newline in the
-        // argument, which broke reading the status from a stdout that also held
-        // the body.
-        const tempDir = filePath
-            ? undefined
-            : await fs.promises.mkdtemp(path$2.join(tempRoot(process.env, os.tmpdir()), 'mise-action-'));
-        const outPath = filePath ?? path$2.join(tempDir, 'body');
-        try {
-            const rsp = await getExecOutput('curl', ['-sSL', '-w', CURL_WRITE_OUT, '--output', outPath, url], opts);
+async function requestOnce(url, limits, filePath) {
+    const { tool, command, wget } = await getDownloadTool();
+    // The body always goes to a file, where its size can be checked before it
+    // is read. For curl this also keeps stdout to the `--write-out` trailer,
+    // which carries no newline: MSYS curl.exe (Rtools, Git for Windows) splits
+    // a literal newline in the argument, which broke reading the status from a
+    // stdout that also held the body.
+    const tempDir = filePath
+        ? undefined
+        : await fs.promises.mkdtemp(path$2.join(tempRoot(process.env, os.tmpdir()), 'mise-action-'));
+    const outPath = filePath ?? path$2.join(tempDir, 'body');
+    // A failed transfer may leave no file; after a successful one a read error
+    // is real and must surface rather than look like an empty body. The runner
+    // has already checked the file against the size limit.
+    const readBody = async (exitCode, refused) => tempDir && exitCode === 0 && !refused
+        ? fs.promises.readFile(outPath, 'utf8')
+        : '';
+    try {
+        if (tool === 'curl') {
+            const rsp = await runDownloadTool(command, curlArgs(url, outPath, CURL_WRITE_OUT, limits), outPath, limits);
             const { status, effectiveUrl } = parseCurlTrailer(rsp.stdout);
+            // curl exit 63: larger than --max-filesize; exit 1 with a non-https
+            // URL: `--proto-redir` refused a redirect away from https.
+            const refused = rsp.limit ??
+                (rsp.exitCode === 63
+                    ? 'size'
+                    : rsp.exitCode === 1 && effectiveUrl && leftHttps(effectiveUrl, [])
+                        ? 'redirect'
+                        : undefined);
             return {
                 exitCode: rsp.exitCode,
                 status,
                 host: hostOf(effectiveUrl),
-                // A failed transfer may leave no file; after a successful one a read
-                // error is real and must surface rather than look like an empty body.
-                body: tempDir && rsp.exitCode === 0
-                    ? await fs.promises.readFile(outPath, 'utf8')
-                    : '',
+                body: await readBody(rsp.exitCode, refused),
                 tool,
                 // curl exit 23: write error
-                localError: rsp.exitCode === 23
+                localError: rsp.exitCode === 23,
+                refused
             };
         }
-        finally {
-            if (tempDir)
-                await rmRF(tempDir);
-        }
+        const rsp = await runDownloadTool(command, wgetArgs(url, outPath, wget ?? 'unknown'), outPath, limits);
+        const statuses = [...rsp.stderr.matchAll(/HTTP\/\S+\s+(\d{3})/g)];
+        const last = statuses[statuses.length - 1];
+        // Each followed redirect prints a `Location:` header, possibly relative
+        // to the previous hop; following them all gives the host that answered last.
+        const locations = redirectLocations(rsp.stderr);
+        const refused = rsp.limit ?? (leftHttps(url, locations) ? 'redirect' : undefined);
+        return {
+            exitCode: rsp.exitCode,
+            status: last ? Number(last[1]) : undefined,
+            host: redirectedHost(url, locations),
+            body: await readBody(rsp.exitCode, refused),
+            tool,
+            // wget exit 3: file I/O error
+            localError: rsp.exitCode === 3,
+            refused
+        };
     }
-    const rsp = await getExecOutput('wget', ['-q', '--tries=1', '--server-response', '-O', filePath ?? '-', url], opts);
-    const statuses = [...rsp.stderr.matchAll(/HTTP\/\S+\s+(\d{3})/g)];
-    const last = statuses[statuses.length - 1];
-    // Each redirect prints a `Location:` header, possibly relative to the
-    // previous hop; following them all gives the host that answered last.
-    const locations = [...rsp.stderr.matchAll(/^\s*Location:\s*(\S+)/gim)].map(m => m[1]);
-    return {
-        exitCode: rsp.exitCode,
-        status: last ? Number(last[1]) : undefined,
-        host: redirectedHost(url, locations),
-        body: rsp.stdout,
-        tool,
-        // wget exit 3: file I/O error
-        localError: rsp.exitCode === 3
-    };
+    finally {
+        if (tempDir)
+            await rmRF(tempDir);
+    }
 }
 /**
  * Download `url` with retries (see download-retry.ts) and return the body, or
  * write it to `filePath` and return an empty string. With `notFoundOk`, an
- * HTTP 404 returns undefined instead of failing.
+ * HTTP 404 returns undefined instead of failing. Text bodies and files have
+ * separate size and time limits (see download-tool.ts).
  */
 async function download(url, opts = {}) {
+    const limits = opts.filePath ? FILE_LIMITS : TEXT_LIMITS;
     return retryDownload(async () => {
-        const rsp = await requestOnce(url, opts.filePath);
+        const rsp = await requestOnce(url, limits, opts.filePath);
+        if (rsp.refused) {
+            if (opts.filePath)
+                await rmRF(opts.filePath);
+            throw refusalError(url, rsp.refused, limits);
+        }
         if (opts.notFoundOk && rsp.status === 404)
             return undefined;
         const ok = rsp.exitCode === 0 &&
@@ -169885,7 +171374,7 @@ async function downloadRawText(url) {
 function moveIntoPlace(src, dest) {
     return moveFile(src, dest, {
         mv: (s, d) => mv(s, d),
-        copyFile: (s, d) => fs.promises.copyFile(s, d),
+        copyFile: (s, d, mode) => fs.promises.copyFile(s, d, mode),
         unlink: p => fs.promises.unlink(p)
     });
 }
@@ -169911,18 +171400,19 @@ async function withDownloadedMiseAsset(url, version, assetName, verifyAssetName,
 async function fetchPackslipBundle(url) {
     return download(url, { notFoundOk: true });
 }
-async function verifyDownloadedMiseAsset(filePath, version, assetName) {
-    if (getInput('sha256')) {
+async function verifyDownloadedMiseAsset(filePath, version, assetName, ignoreSha256 = false) {
+    if (!ignoreSha256 && getInput('sha256')) {
         return;
     }
     // The signed packslip is the primary assertion. Releases before 2026.9.3 fall
     // through to the minisign checksums; a packslip that fails verification
     // throws and never falls back to the weaker check.
-    if (await verifyAgainstPackslip(filePath, version, assetName, fetchPackslipBundle, packslip)) {
+    if (await verifyAgainstPackslip(filePath, version, assetName, fetchPackslipBundle, packslip, tufCacheDirIn(tempRoot(process.env, os.tmpdir())), warning)) {
         info(`Verified ${assetName} against the signed packslip`);
         return;
     }
     const shasums = await verifiedMiseShasums(version);
+    // Only a pinned release from before signed checksums gets here without them.
     if (!shasums) {
         return;
     }
@@ -169934,17 +171424,35 @@ async function verifyDownloadedMiseAsset(filePath, version, assetName) {
     info(`Verified ${assetName} against signed checksums`);
 }
 async function verifyExistingMiseAsset(filePath, version, assetName) {
-    const got = await sha256File(filePath);
+    let got;
+    try {
+        got = await sha256File(filePath);
+    }
+    catch (err) {
+        // Unreadable (no read permission, not a regular file): replace it.
+        throw new MiseIntegrityMismatchError(`Could not read existing mise: ${errorMessage(err)}`);
+    }
     const explicitChecksum = getInput('sha256');
     if (explicitChecksum) {
         if (got !== explicitChecksum) {
             throw new MiseIntegrityMismatchError(`SHA256 mismatch: expected ${explicitChecksum}, got ${got} for ${filePath}`);
         }
+        await makeExecutable(filePath);
         await verifyExistingMiseVersion(filePath, version);
         info(`Verified existing mise against configured SHA256`);
         return;
     }
-    const shasums = await verifiedMiseShasums(version);
+    let shasums;
+    try {
+        shasums = await verifiedMiseShasums(version);
+    }
+    catch (err) {
+        // A release that was never published cannot vouch for the cached binary;
+        // replace it rather than fail every run that restores this cache.
+        if (!isNotFoundError(err))
+            throw err;
+        throw new MiseIntegrityMismatchError(`No signed checksums for mise ${version}: ${errorMessage(err)}`);
+    }
     if (!shasums) {
         throw new MiseIntegrityMismatchError(`Cannot verify existing mise ${version} without signed checksums`);
     }
@@ -169958,8 +171466,11 @@ async function verifyExistingMiseAsset(filePath, version, assetName) {
     if (got !== want) {
         throw new MiseIntegrityMismatchError(`SHA256 mismatch: expected ${want}, got ${got} for ${assetName}`);
     }
+    await makeExecutable(filePath);
     info(`Verified existing ${assetName} against signed checksums`);
 }
+/** A cache can restore the verified binary without its execute bit. */
+const makeExecutable = (filePath) => ensureExecutable(filePath);
 async function verifyExistingMiseVersion(filePath, expectedVersion) {
     let actualVersion;
     try {
@@ -169994,8 +171505,10 @@ async function verifiedMiseShasums(version) {
         return shasums;
     }
     catch (err) {
-        if (miseReleasePredatesMinisign(version)) {
-            warning(`Could not verify signed checksums for mise ${version}: ${errorMessage(err)}. Continuing because this pinned version predates mise minisign checksums.`);
+        // Only a release the workflow pinned may skip the check. An unpinned
+        // version comes from the unsigned release index.
+        if (mayInstallWithoutSignedChecksums(version, getInput('version'))) {
+            warning(`Could not verify signed checksums for mise ${version}: ${errorMessage(err)}. Continuing because the pinned version ${version} predates mise minisign checksums.`);
             return undefined;
         }
         throw err;
@@ -170011,7 +171524,8 @@ function checksumForAsset(shasums, assetName) {
     throw new Error(`No checksum found for ${assetName}`);
 }
 function verifyMinisign(data, minisig) {
-    const lines = minisig.trimEnd().split(/\r?\n/);
+    // Only the first four lines matter; don't split a huge file into all of them.
+    const lines = minisig.trimEnd().split(/\r?\n/, 4);
     if (lines.length < 4) {
         throw new Error('Invalid minisign signature');
     }
@@ -170045,32 +171559,29 @@ function verifyMinisign(data, minisig) {
         throw new Error('Invalid minisign trusted comment signature');
     }
 }
-function miseReleasePredatesMinisign(version) {
-    const match = cleanVersion(version).match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})/);
-    if (!match) {
-        return false;
-    }
-    const [, year, month, patch] = match.map(Number);
-    if (year !== MISE_MINISIGN_STARTED_AT.year) {
-        return year < MISE_MINISIGN_STARTED_AT.year;
-    }
-    if (month !== MISE_MINISIGN_STARTED_AT.month) {
-        return month < MISE_MINISIGN_STARTED_AT.month;
-    }
-    return patch < MISE_MINISIGN_STARTED_AT.patch;
-}
+/** Hash of a regular file; a link or anything else is an error. */
 async function sha256File(filePath) {
-    const hash = crypto$1.createHash('sha256');
-    const fileBuffer = await fs.promises.readFile(filePath);
-    return hash.update(fileBuffer).digest('hex');
+    return sha256RegularFile(filePath);
 }
-async function installFromTarFile(archivePath, tarArgs, tempDir, miseBinPath) {
-    await exec('tar', [...tarArgs, archivePath, '-C', tempDir]);
+async function installFromTarFile(archivePath, tarArgs, tempDir, miseBinPath, wantSha256) {
+    // Neither tool prints anything: tar reads an archive that may not have been
+    // verified, and its output would reach the runner's command parser.
+    await runQuiet(quietExec, 'tar', [...tarArgs, archivePath, '-C', tempDir]);
     const extractedMisePath = path$2.join(tempDir, 'mise', 'bin', 'mise');
-    await exec('mv', [extractedMisePath, miseBinPath]);
+    if (wantSha256) {
+        await verifyExtractedBinary(extractedMisePath, tempDir, wantSha256, sha256File);
+    }
+    await runQuiet(quietExec, 'mv', [extractedMisePath, miseBinPath]);
 }
+const quietExec = (command, args, options) => getExecOutput(command, args, {
+    silent: true,
+    ignoreReturnCode: true,
+    env: options?.env
+});
 async function getInstalledMiseVersion(miseBinPath) {
-    const versionOutput = await getExecOutput(miseBinPath, ['version'], {
+    // @actions/exec splits the command on whitespace, so a path with a space
+    // has to be quoted.
+    const versionOutput = await getExecOutput(`"${miseBinPath}"`, ['version'], {
         silent: true
     });
     const version = versionOutput.stdout.trim().split(/\s+/)[0];
@@ -170191,7 +171702,7 @@ function minimumReleaseAgeCutoff(value, now = new Date()) {
 }
 async function latestMiseVersion(minimumReleaseAge) {
     if (!minimumReleaseAge) {
-        return downloadText('https://mise.jdx.dev/VERSION');
+        return parseVersionFile(await downloadText('https://mise.jdx.dev/VERSION'));
     }
     const cutoff = minimumReleaseAgeCutoff(minimumReleaseAge);
     const index = await downloadText('https://mise.jdx.dev/releases.tsv');
@@ -170321,7 +171832,7 @@ async function post() {
     const cacheKey = getState('SAVE_CACHE_KEY');
     if (cacheKey) {
         try {
-            await saveCache(cacheKey);
+            await withActionPath(() => saveCache(cacheKey));
         }
         catch (err) {
             // The job's work is done; a failed cache save should not fail it.
@@ -170329,7 +171840,7 @@ async function post() {
         }
     }
     try {
-        await saveTaskCache();
+        await withActionPath(() => saveTaskCache());
     }
     catch (err) {
         warning(`Failed to save mise task cache: ${errorMessage(err)}`);
@@ -170367,6 +171878,11 @@ async function resolveTaskCacheDir() {
 async function restoreTaskCache() {
     await group('Restoring mise task cache', async () => {
         const dir = await resolveTaskCacheDir();
+        const skip = taskCacheSkipReason(dir, miseDir());
+        if (skip) {
+            warning(`Skipping the mise task cache: ${skip}`);
+            return;
+        }
         // A fixed-length hash of the whole value (empty included), so one group's
         // restore prefix can't match another's keys.
         const group = crypto$1
@@ -170378,9 +171894,11 @@ async function restoreTaskCache() {
         const { saveKey, restoreKeys } = taskCacheKeys(prefix, process.env.GITHUB_RUN_ID ?? '0', process.env.GITHUB_RUN_ATTEMPT ?? '1', crypto$1.randomBytes(4).toString('hex'));
         saveState('TASK_CACHE_DIR', dir);
         saveState('TASK_CACHE_KEY', saveKey);
-        const restored = await retryCache('restore', () => restoreCache([dir], saveKey, restoreKeys));
+        // Only the restore runs without the mise directory on PATH: mise itself,
+        // run above to find the directory, keeps the full PATH.
+        const restored = await withActionPath(() => restoreChecked(dir, () => retryCache('restore', () => withGuardedStdout(() => restoreCache([dir], saveKey, restoreKeys))), warning));
         info(restored
-            ? `mise task cache restored from key: ${restored}`
+            ? `mise task cache restored from key: ${quoteForLog(restored)}`
             : `mise task cache not found for ${restoreKeys[0]}`);
     });
 }
@@ -170397,40 +171915,28 @@ async function saveTaskCache() {
         info(`No mise task cache to save at ${dir}`);
         return;
     }
+    // Checked again: a link on the way to the directory may have been pointed
+    // into the mise data directory since the restore.
+    const skip = taskCacheSkipReason(dir, miseDir());
+    if (skip) {
+        warning(`Not saving the mise task cache: ${skip}`);
+        return;
+    }
     await group('Saving mise task cache', async () => {
         const id = await retryCache('save', () => saveCache$1([dir], key));
         if (id !== -1)
             info(`Task cache saved from ${dir} with key: ${key}`);
     });
 }
-/**
- * End the process once `work` settles instead of waiting for the event loop to
- * drain. `@actions/cache` leaves a segment timer armed after a failed download
- * (actions/toolkit#2470), which would keep the step open for ten minutes.
- * `process.exit()` keeps the exit code `core.setFailed` set. Queued output is
- * flushed first, but only for a bounded time, so the leaked timer can't hold
- * the step open through a stream that never drains.
- */
-async function exitWhenDone(work) {
-    try {
-        await work;
-    }
-    catch (err) {
-        setFailed(errorMessage(err));
-    }
-    const flush = (stream) => new Promise(resolve => stream.write('', () => resolve()));
-    await Promise.race([
-        Promise.all([flush(process.stdout), flush(process.stderr)]),
-        new Promise(resolve => setTimeout(resolve, 5000))
-    ]);
-    process.exit();
-}
+const exitDeps = { setFailed: setFailed, exit: exitProcess };
+// Before anything can start a child process.
+const actionTokens = takeActionTokens();
 if (getState('IS_POST')) {
-    void exitWhenDone(post());
+    void exitWhenDone(post(), exitDeps);
 }
 else {
     saveState('IS_POST', 'true');
-    void exitWhenDone(run());
+    void exitWhenDone(run(), exitDeps);
 }
 function getCwd() {
     return (getInput('working_directory') ||
@@ -170440,9 +171946,7 @@ function getCwd() {
 async function shouldUseLockedInstall() {
     if (getInput('tool_versions') || getInput('mise_toml'))
         return false;
-    if (!(await miseSupportsLockedInstall()))
-        return false;
-    return hasMiseLockFile(getCwd());
+    return useLockedInstall(hasMiseLockFile(getCwd()), miseSupportsLockedInstall, warning);
 }
 async function miseSupportsLockedInstall() {
     if (supportsLockedInstall !== undefined)
@@ -170455,46 +171959,6 @@ async function miseSupportsLockedInstall() {
     });
     supportsLockedInstall = /(^|\s)--locked(?:[\s,]|$)/m.test(`${stdout}\n${stderr}`);
     return supportsLockedInstall;
-}
-function hasMiseLockFile(startDir) {
-    let dir = path$2.resolve(startDir);
-    while (true) {
-        if (directoryHasMiseLockFile(dir))
-            return true;
-        const parent = path$2.dirname(dir);
-        if (parent === dir)
-            return false;
-        dir = parent;
-    }
-}
-function directoryHasMiseLockFile(dir) {
-    return (hasMatchingLockFile(dir, ROOT_MISE_LOCK_FILE_PATTERNS) ||
-        hasMatchingLockFile(path$2.join(dir, '.config'), CONFIG_DIR_MISE_LOCK_FILE_PATTERNS) ||
-        hasMatchingLockFile(path$2.join(dir, '.config', 'mise'), [
-            ...ROOT_MISE_LOCK_FILE_PATTERNS,
-            ...CONFIG_MISE_LOCK_FILE_PATTERNS
-        ]) ||
-        hasMatchingLockFile(path$2.join(dir, '.mise'), [
-            ...ROOT_MISE_LOCK_FILE_PATTERNS,
-            ...CONFIG_MISE_LOCK_FILE_PATTERNS
-        ]) ||
-        hasMatchingLockFile(path$2.join(dir, 'mise'), [
-            ...ROOT_MISE_LOCK_FILE_PATTERNS,
-            ...CONFIG_MISE_LOCK_FILE_PATTERNS
-        ]));
-}
-function hasMatchingLockFile(dir, patterns) {
-    try {
-        const stat = fs.statSync(dir, { throwIfNoEntry: false });
-        if (!stat?.isDirectory())
-            return false;
-        return fs
-            .readdirSync(dir, { withFileTypes: true })
-            .some(entry => entry.isFile() && patterns.some(pattern => pattern.test(entry.name)));
-    }
-    catch {
-        return false;
-    }
 }
 function miseDir() {
     const dir = getState('MISE_DIR');
@@ -170622,10 +172086,12 @@ async function processCacheKeyTemplate(template) {
 }
 async function isMusl() {
     // `ldd --version` always returns 1 and print to stderr
-    const { stderr } = await getExecOutput('ldd', ['--version'], {
+    // Narrowed here as well as around the callers: the cache key is also worked
+    // out after the mise directory is on PATH, and a cache can hold a `bin/ldd`.
+    const { stderr } = await withActionPath(() => getExecOutput('ldd', ['--version'], {
         failOnStdErr: false,
         ignoreReturnCode: true
-    });
+    }));
     return stderr.indexOf('musl') > -1;
 }
 

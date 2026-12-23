@@ -12,7 +12,15 @@ const BASE_DELAY_MS = 2000
 const MAX_DELAY_MS = 30_000
 
 /** A failure that another attempt cannot fix. */
-export class NonRetryableError extends Error {}
+export class NonRetryableError extends Error {
+  /** HTTP status of the failed download, when it had one. */
+  status?: number
+}
+
+/** Whether `err` is a download that failed with HTTP 404. */
+export function isNotFoundError(err: unknown): boolean {
+  return err instanceof NonRetryableError && err.status === 404
+}
 
 /**
  * Whether another attempt could succeed. `undefined` means no HTTP response; a
@@ -49,6 +57,7 @@ export function describeUrl(url: string): string {
 }
 
 const CURL_EXIT_REASONS: Record<number, string> = {
+  1: 'unsupported protocol',
   5: 'could not resolve proxy',
   6: 'could not resolve host',
   7: 'could not connect',
@@ -61,6 +70,7 @@ const CURL_EXIT_REASONS: Record<number, string> = {
   55: 'send failed',
   56: 'receive failed',
   60: 'TLS certificate not trusted',
+  63: 'larger than the size limit',
   92: 'HTTP/2 stream error'
 }
 
@@ -150,7 +160,38 @@ export function downloadError(failure: DownloadFailure): Error {
   const msg = `Could not download ${describeUrl(failure.url)} (${where})${detail}`
   return isRetryableStatus(failure.status) && !failure.localError
     ? new Error(msg)
-    : new NonRetryableError(msg)
+    : Object.assign(new NonRetryableError(msg), { status: failure.status })
+}
+
+/** Why a response was refused although the tool may have finished. */
+export type Refusal = 'time' | 'size' | 'redirect'
+
+function describeSize(bytes: number): string {
+  const mib = bytes / (1024 * 1024)
+  return mib >= 1024 ? `${mib / 1024} GiB` : `${mib} MiB`
+}
+
+/**
+ * The error for a download stopped by a limit. Running out of time is
+ * retried like any timeout; a body over the size limit or a redirect away
+ * from https will be the same on the next attempt.
+ */
+export function refusalError(
+  url: string,
+  refusal: Refusal,
+  limits: { maxBytes: number; timeoutMs: number }
+): Error {
+  const what = `Could not download ${describeUrl(url)}`
+  if (refusal === 'time') {
+    return new Error(
+      `${what}: it did not finish within ${limits.timeoutMs / 1000} seconds`
+    )
+  }
+  return new NonRetryableError(
+    refusal === 'size'
+      ? `${what}: the response is larger than the ${describeSize(limits.maxBytes)} limit`
+      : `${what}: a redirect left https`
+  )
 }
 
 export interface RetryOptions {
